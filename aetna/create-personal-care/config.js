@@ -158,7 +158,7 @@
 
       { id: 'second-read', au: 'pc_17_second_read.mp3', info: true,
         h: 'Read the message',
-        sub: 'Benefits Hub stops it: <b>Insufficient points: this referral costs 80 points and 0 are available.</b> The first referral already used the member\'s full 80 points for the year. That is the one-referral-per-year rule in action.',
+        sub: 'Benefits Hub stops it: <b>Insufficient points. This service costs 80 points from In-Home Support Personal Care Services, which is more than the current amount of points left.</b> The first referral already used the member\'s full 80 points for the year. That is the one-referral-per-year rule in action.',
         say: 'There\'s the message: insufficient points. The first referral already used the member\'s full eighty points for the year, so there\'s nothing left for a second one. That\'s the one referral per year rule in action. If you ever see this on an In-Home Support Personal Care Services referral, look at the existing referral first.',
         enter: function (H) { if (!blocked(H)) { startSecond(H); H.TM.addToCart(); } },
         target: errBox, tag: 'Insufficient points' }

@@ -1,7 +1,7 @@
 /* Managing a Referral. Follows the SME mock, including the "Keep the referral up to date" scenario.
-   Part 1 (TEST-1001, In-Home Support Personal Care Services): read a referral. Part 2: keep it up to date (narrative, document, email, View SDQ).
+   Part 1 (TEST-1001, In-Home Support Personal Care Services): read a referral. Part 2: keep it up to date (narrative, document, View SDQ).
    Per Aetna (11/20 and 11/24): the tracking link is not available at launch, and THB (not case managers) enters the Recovery at Home Program discharge date.
-   Status meanings come from the validated status glossary in the earlier Aetna Module 5, plus On Hold and Eligibility Failed.
+   Status meanings come from the validated status glossary in the earlier Aetna Module 5, plus Paused and Eligibility Failed.
    `say` = narration script, `sub` = on-screen caption. */
 (function () {
   var MID = 'TEST-1001', PC = 'IHSPC80', RAH = 'RAH60';
@@ -49,7 +49,7 @@
     ['Member Declined Services', 'The member declined the provider that reached out.'],
     ['Completed', 'All rate types have been invoiced and billed for the service.'],
     ['Closed', 'The service was refunded and the referral is now inactive.'],
-    ['On Hold', 'In-Home Support Personal Care Services is paused while a Recovery at Home Program referral is open. It resumes when the Recovery at Home Program referral ends.'],
+    ['Paused', 'In-Home Support Personal Care Services is paused while a Recovery at Home Program referral is active. It resumes the day after the Recovery at Home Program referral ends.'],
     ['Eligibility Failed', 'The referral was closed. On a readmission, Benefits Hub closes the old referral this way when you submit the new one, and its unused hours expire.']
   ].map(function (r) { return '<div class="gi"><b>' + r[0] + '</b>' + r[1] + '</div>'; }).join('') + '</div>';
 
@@ -89,7 +89,7 @@
       { id: 'status', au: 'mr_03_status.mp3', info: true, kicker: 'Part 1 · Read a referral',
         h: 'Understand the status',
         sub: 'The <b>Status</b> shows where the referral is. This one is <b>Accepted By Provider</b>. The card shows what each status means.',
-        say: 'The first thing to check on any referral is its status, because it tells you where things stand. This one says Accepted by Provider, which means a provider has taken the referral, and contact information can be shared with the member. The card shows every status and what it means, so take a moment to read through it. Two are worth noticing. On Hold means In-Home Support Personal Care Services is paused while a Recovery at Home Program referral is open. And Eligibility Failed is what you saw when a readmission closed an older referral.',
+        say: 'The first thing to check on any referral is its status, because it tells you where things stand. This one says Accepted by Provider, which means a provider has taken the referral, and contact information can be shared with the member. The card shows every status and what it means, so take a moment to read through it. Two are worth noticing. Paused means In-Home Support Personal Care Services is on pause while a Recovery at Home Program referral is active, and it resumes on its own afterwards. And Eligibility Failed is what you saw when a readmission closed an older referral.',
         enter: function (H) { freshPC(H, true, true); },
         target: function (H, doc) { return doc.querySelector('.exp .kv .chip'); }, tag: 'Status',
         callout: STATUS_CARD, calloutWidth: 760 },
@@ -118,8 +118,8 @@
       /* ---------------- Part 2: keep it up to date ---------------- */
       { id: 'narrative', au: 'mr_07_narrative.mp3', kicker: 'Part 2 · Keep it up to date',
         h: 'Update the referral narrative',
-        sub: 'You can write and edit the <b>referral narrative</b>, up to 250 characters. Select the <b>pencil</b>, change the text, and select <b>Save</b>. The first line, which points providers to the Service Detail Questions, is added for you and stays in place.',
-        say: 'Now, keeping the referral current. First, the narrative. Care managers can write and edit it, up to two hundred fifty characters. Click the pencil, change the text, and click Save. The first line, which points providers to the service questions, is added for you and stays in place. Use the narrative for context that helps whoever is working the referral, like a change in the member\'s situation.',
+        sub: 'You can write and edit the <b>referral narrative</b>, up to 250 characters. Select the <b>pencil</b>, change the text, and select <b>Save</b>. The first line, which points providers to the Service Detail Questions, is added for you when the referral is created. Leave it there so providers know to check the service questions.',
+        say: 'Now, keeping the referral current. First, the narrative. Care managers can write and edit it, up to two hundred fifty characters. Click the pencil, change the text, and click Save. The first line, which points providers to the service questions, is added for you when the referral is created. Leave it there so providers know to check the service questions. Use the narrative for context that helps whoever is working the referral, like a change in the member\'s situation.',
         enter: function (H) { freshPC(H, true, true); narrBase = pcRef(H).narrative; },
         target: function (H, doc) {
           if (S(H).editNarr == null) return doc.querySelector('[data-edit-narr]');
@@ -136,15 +136,6 @@
         tag: function (H) { return H.q('#saveDoc') ? 'Select Upload' : btnTag('Add', 'Add Document')(H); },
         done: function (H) { return pcRef(H).docs.length > 0; } },
 
-      { id: 'email', au: 'mr_11_email.mp3', kicker: 'Part 2 · Keep it up to date',
-        h: 'Add the member\'s email',
-        sub: 'In the member\'s <b>Overview</b>, select the <b>pencil</b> next to <b>Email</b>, type an address, and select the <b>check mark</b>. You can add or correct a member\'s email at any time.',
-        say: 'You can also keep the member\'s contact details current. In the Overview at the top of the page, click the pencil next to email, type the address, and click the check mark. Care managers can add or correct a member\'s email, so if you notice it\'s missing, this is how you fix it.',
-        enter: function (H) { freshPC(H, true, false); H.member(MID).email = ''; H.TM.render(); },
-        target: function (H, doc) { if (S(H).editing !== MID + ':email') return doc.querySelector('[data-edit-contact="email"]'); var i = doc.querySelector('#ed-email'); return i && i.value.trim() ? doc.querySelector('[data-save-contact="email"]') : i; },
-        tag: function (H) { if (S(H).editing !== MID + ':email') return 'Select the pencil'; var i = H.q('#ed-email'); return i && i.value.trim() ? 'Select the check mark' : 'Type an email address'; },
-        done: function (H) { return !!H.member(MID).email; } },
-
       { id: 'sdq', au: 'mr_21_sdq.mp3', kicker: 'Part 2 · Keep it up to date',
         h: 'See the answers submitted',
         sub: 'Select <b>View</b>, then <b>View SDQ</b> to see the answers submitted with the referral, including the <b>best number to reach the member</b>. Providers use these answers too. <b>View Notes</b> and <b>View Documents</b> in the same menu list the notes and documents on the referral.',
@@ -158,9 +149,9 @@
     outro: {
       eyebrow: 'All set',
       title: 'You can manage a referral.',
-      sub: 'You read an In-Home Support Personal Care Services referral and kept it up to date with a narrative, a document, and the member\'s email, and you checked the answers submitted with it.',
+      sub: 'You read an In-Home Support Personal Care Services referral and kept it up to date with a narrative and a document, and you checked the answers submitted with it.',
       au: 'mr_22_outro.mp3',
-      say: 'You can now read a referral and keep it current with the narrative, documents, and the member\'s email, and you know where to find the answers submitted with it. Next, what to do when something can\'t be solved inside Benefits Hub.'
+      say: 'You can now read a referral and keep it current with the narrative and documents, and you know where to find the answers submitted with it. Next, what to do when something can\'t be solved inside Benefits Hub.'
     }
   };
 })();

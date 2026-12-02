@@ -4,7 +4,6 @@
    Every fact below comes from the SME mockup (Aetna Benefits Hub Training Mock). */
 (function () {
   var MID = 'TEST-1001', RAH = 'RAH60', PC = 'IHSPC80';
-  var CNA = 'N/A - no qualifying chronic condition (choose this one only when referring against a Recovery at Home Diagnosis instead)';
 
   /* ---- state helpers: put the embedded app into the state a step expects (used when the learner goes Back) ---- */
   function S(H) { return H.TM.S; }
@@ -23,7 +22,7 @@
     function put(k, v) { if (!a[k] || (Array.isArray(a[k]) && !a[k].length)) a[k] = v; }
     if (upTo >= 1) { put('bestNumber', '555-0111'); put('pp1_name', 'Pat Sample'); put('pp1_rel', 'Point of Contact (POC) / family'); put('pp1_phi', 'Yes - PHI may be shared'); }
     if (upTo >= 2) { put('hospital', 'Sample Regional Hospital'); put('anticipatedDischarge', '2027-03-11'); put('careNeeded', '2027-03-12'); }
-    if (upTo >= 3) { put('dx', dx[1]); put('conditions', [CNA]); }   /* dx[0] is the N/A option */
+    if (upTo >= 3) { put('dx', dx[0]); }
     if (upTo >= 4) { put('supportNeeds', ['ADL: Bathing & personal hygiene']); }
     if (upTo >= 5 && !f.qty) f.qty = 60;
     f.error = ''; H.TM.render();
@@ -52,7 +51,7 @@
       sub: 'The Recovery at Home Program gives a member in-home help after an acute inpatient stay for a qualifying diagnosis. In this module you will create one for a training member, from search to checkout, on the real Benefits Hub screens.',
       meta: [['~15 minutes', 'self-paced'], ['60 or 80 hours', 'per qualifying diagnosis, by plan']],
       au: 'rah4_00_cover.mp3',
-      say: 'The Recovery at Home Program is for members coming home after an acute hospital stay for a qualifying diagnosis. It\'s the most involved referral you\'ll create, so we\'ll take it step by step. By the end, you\'ll have created one from start to finish: finding the member, setting the service address, answering the questions, checking out, and seeing what happens to the member\'s In-Home Support Personal Care Services. Everything here uses a training member, so nothing is real.'
+      say: 'The Recovery at Home Program is for members coming home after an acute hospital stay for a qualifying diagnosis. It\'s the most involved referral you\'ll create, so we\'ll take it step by step. By the end, you\'ll have created one from start to finish: finding the member, setting the service address, answering the questions, checking out, and learning how the member\'s In-Home Support Personal Care Services pauses during the program. Everything here uses a training member, so nothing is real.'
     },
 
     steps: [
@@ -80,12 +79,6 @@
         target: '[data-add-ref]', tag: 'Select Add Referral',
         done: function (H) { return H.route().name === 'add'; } },
 
-      { id: 'hold-notice', au: 'rah4_04_hold.mp3', info: true,
-        h: 'Read the In-Home Support Personal Care Services notice',
-        sub: 'This member has an open In-Home Support Personal Care Services referral, so Benefits Hub shows a notice. <b>Recovery at Home Program hours apply first.</b> When you submit this referral, the In-Home Support Personal Care Services referral goes on hold and resumes when the Recovery at Home Program referral ends.',
-        say: 'Before anything else, Benefits Hub shows a notice, and it\'s an important one. This member already has an open In-Home Support Personal Care Services referral, and the Recovery at Home Program takes priority. When you submit this referral, the In-Home Support Personal Care Services referral automatically goes on hold, and then picks back up when the Recovery at Home Program referral ends. You won\'t have to manage that yourself, but it\'s good to know, so you can explain it if the member or their family asks.',
-        enter: function (H) { ensureAdd(H, false); },
-        target: '.alert.warn', tag: 'Read this notice' },
 
       { id: 'address', au: 'rah4_04b_address.mp3',
         h: 'Care somewhere other than home?',
@@ -108,8 +101,8 @@
 
       { id: 'service', au: 'rah4_05_service.mp3',
         h: 'Choose the service',
-        sub: 'Select the <b>Search For Services</b> field. The Recovery at Home Program benefit offers two services, <b>Recovery at home - Aetna</b> and <b>Post Discharge</b>. Choose <b>Recovery at home - Aetna</b>.',
-        say: 'Now choose the service. Click the Search For Services box. This benefit lists two services, and for this referral you want Recovery at home, Aetna. As soon as you choose it, the service questions appear below, and those questions are how the Helper Bees get what they need to arrange care for this member.',
+        sub: 'Select the <b>Search For Services</b> field. Choose <b>Recovery at home - Aetna</b>.',
+        say: 'Now choose the service. Click the Search For Services box. Choose Recovery at home, Aetna. As soon as you choose it, the service questions appear below, and those questions are how the Helper Bees get what they need to arrange care for this member.',
         enter: function (H) { ensureAdd(H, false); },
         target: function (H) { return H.form() && H.form().svcOpen ? H.q('[data-pick-svc="RAH"]') : H.q('#svcSearch'); },
         tag: function (H) { return H.form() && H.form().svcOpen ? 'Select Recovery at home - Aetna' : 'Select to search'; },
@@ -134,19 +127,12 @@
 
       { id: 'dx', au: 'rah4_08_dx.mp3',
         h: 'Qualifying diagnosis',
-        sub: 'Choose the <b>qualifying diagnosis</b> for this referral. The Recovery at Home Program allows one referral per qualifying diagnosis, per member, per year. The first option, <b>N/A</b>, is not for a Recovery at Home Program referral.',
-        say: 'Next, the qualifying diagnosis. Pick the diagnosis that applies from the list. The Recovery at Home Program allows one referral per qualifying diagnosis, per member, per year, so this choice matters. If the member already had a referral for that diagnosis this year, Benefits Hub won\'t let you submit another one. You\'ll see an N-A option at the top of the list. That\'s not for this referral, because a Recovery at Home Program referral is always for a qualifying diagnosis.',
+        sub: 'Choose the <b>qualifying diagnosis</b> for this referral. The Recovery at Home Program allows one referral per qualifying diagnosis, per member, per year.',
+        say: 'Next, the qualifying diagnosis. Pick the diagnosis that applies from the list. This is the only qualifying question for this benefit, and it\'s required. The Recovery at Home Program allows one referral per qualifying diagnosis, per member, per year, so this choice matters. If the member already had a referral for that diagnosis this year, Benefits Hub won\'t let you submit another one. That includes readmissions: if the member goes back into the hospital for the same diagnosis, a new Recovery at Home Program referral isn\'t allowed that year.',
         enter: function (H) { ensureForm(H, 2); delete S(H).form.answers.dx; H.TM.render(); },
-        target: '#q-dx', tag: function (H) { return /^N\/A/.test(S(H).form.answers.dx || '') ? 'Choose a diagnosis, not N/A' : 'Choose the diagnosis'; },
-        done: function (H) { var v = S(H).form.answers.dx; return !!v && !/^N\/A/.test(v); } },
+        target: '#q-dx', tag: 'Choose the diagnosis',
+        done: function (H) { return !!S(H).form.answers.dx; } },
 
-      { id: 'conditions', au: 'rah4_08b_conditions.mp3',
-        h: 'Chronic conditions: choose N/A',
-        sub: 'The <b>qualifying chronic condition(s)</b> question is required too. Because this referral is for a Recovery at Home Program diagnosis, open the list and choose the first option, <b>N/A - no qualifying chronic condition</b>. Remember: diagnosis and chronic conditions are both required, and only one of them can be N/A. Never choose N/A for both.',
-        say: 'The next question asks for qualifying chronic conditions, and it\'s required. Chronic conditions are what an In-Home Support Post-Discharge referral is based on. This referral is based on the diagnosis you just picked, so open the list and choose the first option: N-A, no qualifying chronic condition. The option itself says to choose it when you\'re referring against a Recovery at Home diagnosis, which is exactly what you\'re doing. One rule to remember: both of these questions are required, and only one of them can be N-A. A referral always needs either a qualifying diagnosis or at least one chronic condition, so never choose N-A for both.',
-        enter: function (H) { ensureForm(H, 2); var a = S(H).form.answers; if (!a.dx || /^N\/A/.test(a.dx)) a.dx = H.sdqOptions('dx')[1]; delete a.conditions; H.TM.render(); },
-        target: '#q-conditions', tag: function (H) { return S(H).form.msOpen === 'conditions' ? 'Choose N/A' : 'Open the list'; },
-        done: function (H) { var v = S(H).form.answers.conditions; return !!v && v.indexOf(CNA) !== -1; } },
 
       { id: 'support', au: 'rah4_09_support.mp3',
         h: 'Support needs',
@@ -203,28 +189,15 @@
         target: function (H, doc) { return doc.querySelector('.exp') || doc.querySelector('tr[data-expand]'); },
         tag: 'Your new referral' },
 
-      { id: 'pc-tile', au: 'rah4_15_pctile.mp3',
-        h: 'Check the In-Home Support Personal Care Services benefit',
-        sub: 'Select the <b>In-Home Support Personal Care Services</b> tile to see what happened to that referral.',
-        say: 'Now let\'s see what that referral did to the member\'s In-Home Support Personal Care Services. Click that tile.',
-        enter: function (H) { ensureSubmitted(H); H.selectTile(MID, RAH); },
-        target: '.tile[title="In-Home Support Personal Care Services"]', tag: 'Select this benefit',
-        done: function (H) { return S(H).tile[MID] === authSel(H, PC); } },
 
-      { id: 'pc-hold', au: 'rah4_16_pchold.mp3', info: true,
-        h: 'The In-Home Support Personal Care Services referral is on hold',
-        sub: 'Its status is now <b>On Hold</b>, and it resumes when the Recovery at Home Program referral ends. Nothing is lost: the hold is automatic and you do not need to do anything.',
-        say: 'There it is. The In-Home Support Personal Care Services referral now shows On Hold, and the details say it resumes when the Recovery at Home Program ends. That happened automatically, and you don\'t need to touch it. This is worth remembering for conversations with families: the member\'s personal care isn\'t canceled, it\'s paused while the Recovery at Home Program runs.',
-        enter: function (H) { ensureSubmitted(H); H.selectTile(MID, PC); var pc = H.member(MID).referrals.filter(function (r) { return r.program === PC; })[0]; if (pc) S(H).expanded = pc.id; H.TM.render(); },
-        target: '.chip.hold', tag: 'On Hold' }
     ],
 
     outro: {
       eyebrow: 'All set',
       title: 'You created a Recovery at Home Program referral.',
-      sub: 'You searched for the member, chose the benefit, answered the service questions, checked out with one item for the full 60 hours, and saw the In-Home Support Personal Care Services referral go on hold. Next you will create In-Home Support Post-Discharge referrals.',
+      sub: 'You searched for the member, chose the benefit, answered the service questions, and checked out with one item for the full 60 hours. <b>One more thing to know:</b> if the member also has In-Home Support Personal Care Services, nothing changes at checkout. Starting the day after the member is discharged, Personal Care is <b>Paused</b> automatically with its hours kept, and it resumes the day after the Recovery at Home Program referral ends. Next you will create In-Home Support Post-Discharge referrals.',
       au: 'rah4_17_outro.mp3',
-      say: 'You\'ve created a Recovery at Home Program referral from start to finish. You found the member, chose the right benefit, set the service address, answered the questions, checked out with one item for the full sixty hours, and saw how it puts In-Home Support Personal Care Services on hold. Next up, In-Home Support Post-Discharge referrals, which have a couple of twists of their own.'
+      say: 'You\'ve created a Recovery at Home Program referral from start to finish. You found the member, chose the right benefit, set the service address, answered the questions, and checked out with one item for the full sixty hours. One more thing to know. If the member also has In-Home Support Personal Care Services, submitting this referral doesn\'t change it. Starting the day after the member goes home, Personal Care is paused automatically, and its hours are kept. It picks back up on its own the day after the Recovery at Home Program referral ends, with the same provider. You don\'t need to do anything, but it\'s good to know so you can explain it to the member or their family. Next up, In-Home Support Post-Discharge referrals, which have a couple of twists of their own.'
     }
   };
 })();

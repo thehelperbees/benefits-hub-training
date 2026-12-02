@@ -4,7 +4,7 @@
    In-Home Support Post-Discharge (no chronic conditions) is created automatically from Aetna's daily file, so it is not part of case manager training.
    `say` = narration script, `sub` = on-screen caption. */
 (function () {
-  var groups = [['bestNumber', 'pp1_name', 'pp1_rel', 'pp1_phi'], ['hospital', 'anticipatedDischarge', 'dischargeDate', 'careNeeded'], ['dxPd', 'conditions'], ['supportNeeds']];
+  var groups = [['bestNumber', 'pp1_name', 'pp1_rel', 'pp1_phi'], ['hospital', 'anticipatedDischarge', 'dischargeDate', 'careNeeded'], ['conditions'], ['supportNeeds']];
   var A = GuideKit({ member: 'TEST-1002', program: 'PD12', qty: 12, groups: groups });
   var B = GuideKit({ member: 'TEST-1005', program: 'PD12', qty: 12, groups: groups });
   var S = A.S, TILE = 'In-Home Support Post-Discharge';
@@ -93,21 +93,13 @@
         target: '#q-dischargeDate', tag: 'Required date',
         done: function (H) { return A.answered(H, ['dischargeDate']); } },
 
-      { id: 'dx', au: 'pd_07b_dx.mp3',
-        h: 'Qualifying diagnosis: choose N/A',
-        sub: 'The <b>qualifying diagnosis</b> question is required. An In-Home Support Post-Discharge referral is based on chronic conditions, not a diagnosis, so choose the first option, <b>N/A - no qualifying diagnosis</b>.',
-        say: 'Next is the qualifying diagnosis, and it\'s required. Those diagnoses are for Recovery at Home Program referrals. An In-Home Support Post-Discharge referral is based on the member\'s chronic conditions instead, so choose the first option: N-A, no qualifying diagnosis.',
-        enter: function (H) { A.ensureForm(H, 1); A.clear(H, ['dxPd', 'conditions']); },
-        target: '#q-dxPd', tag: 'Choose N/A',
-        done: function (H) { return H.form().answers.dxPd === 'N/A - no qualifying diagnosis'; } },
-
       { id: 'conditions', au: 'pd_08_conditions.mp3',
         h: 'Qualifying chronic conditions',
-        sub: 'Open the <b>qualifying chronic conditions</b> list and select all that apply. This question is required, so choose at least one condition. Skip the N/A option at the top: it is only for Recovery at Home Program referrals. Diagnosis and chronic conditions are both required, and only one of them can be N/A. Never choose N/A for both.',
-        say: 'Now the qualifying chronic conditions. Open the list and select everything that applies to this member. This one is required, so choose at least one condition. Skip the N-A option at the top of the list, because that one is only for Recovery at Home Program referrals. Remember, both of these questions are required, and only one of them can be N-A. Since the diagnosis is N-A, at least one real chronic condition has to be chosen here.',
-        enter: function (H) { A.ensureForm(H, 1); var a = H.form().answers; a.dxPd = 'N/A - no qualifying diagnosis'; A.clear(H, ['conditions']); },
+        sub: 'Open the <b>qualifying chronic conditions</b> list and select all that apply. This question is required, so choose at least one condition.',
+        say: 'Now the qualifying chronic conditions. Open the list and select everything that applies to this member. This one is required, so choose at least one condition.',
+        enter: function (H) { A.ensureForm(H, 1); A.clear(H, ['conditions']); },
         target: '#q-conditions', tag: 'Open and choose',
-        done: function (H) { var v = H.form().answers.conditions; return !!v && v.some(function (c) { return !/^N\/A/.test(c); }); } },
+        done: function (H) { var v = H.form().answers.conditions; return !!v && v.length > 0; } },
 
       { id: 'support', au: 'pd_09_support.mp3',
         h: 'Support needs',

@@ -45,8 +45,8 @@
 
       { id: 'overview', au: 'fm_03_overview.mp3', info: true,
         h: 'Read the Overview',
-        sub: 'The <b>Overview</b> holds the member\'s key details: full name, date of birth, address, phone, email, and preferred language. Check here first. You can add or correct the email with the pencil next to it.',
-        say: 'This is the member\'s landing page. The top card, called Overview, holds their key details: name, date of birth, address, phone, email, and preferred language. Make it a habit to glance here first. Confirming you have the right person before you touch a referral saves a lot of trouble later. You\'ll also see a pencil next to email. Care managers can add or correct a member\'s email right there, and you\'ll practice that in a later module.',
+        sub: 'The <b>Overview</b> holds the member\'s key details: full name, date of birth, address, phone, email, and preferred language. Check here first.',
+        say: 'This is the member\'s landing page. The top card, called Overview, holds their key details: name, date of birth, address, phone, email, and preferred language. Make it a habit to glance here first. Confirming you have the right person before you touch a referral saves a lot of trouble later.',
         enter: function (H) { memberPage(H, null); },
         target: card('.card h2', /^Overview$/), tag: 'Overview' },
 

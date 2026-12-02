@@ -173,7 +173,7 @@
 
       { id: 'second-read', au: 'cc_19_second_read.mp3', info: true,
         h: 'Read the message',
-        sub: 'Benefits Hub stops it: <b>Insufficient points: this referral costs 40 points and 0 are available.</b> The first referral already used the full 40 points for Q1 2027. A new Companion Care referral can be created from April 1, when the next quarter begins.',
+        sub: 'Benefits Hub stops it: <b>Insufficient points. This service costs 40 points from Companion Care, which is more than the current amount of points left.</b> The first referral already used the full 40 points for Q1 2027. A new Companion Care referral can be created from April 1, when the next quarter begins.',
         say: 'There\'s the message: insufficient points. The first referral already used the member\'s full forty points for this quarter, so there\'s nothing left for a second one. That\'s the one active referral per quarter rule in action. A new Companion Care referral can be created starting April first, when the next quarter begins.',
         enter: function (H) { if (!blocked(H)) { startSecond(H); H.TM.addToCart(); } },
         target: errBox, tag: 'Insufficient points' }
