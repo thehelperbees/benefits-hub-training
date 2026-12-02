@@ -8,13 +8,13 @@
   });
   var S = K.S, MID = K.MID;
   /* a second referral in the same year: the first one used the whole 80-point allotment, so Add to Cart is refused */
-  function blocked(H) { var f = S(H).form; return !!(f && /Insufficient points/.test(f.error || '')); }
+  function blocked(H) { var f = S(H).form; return !!(f && /Insufficient Points/i.test(f.error || '')); }
   function startSecond(H) {
     if (!K.newRef(H)) K.submit(H);
     S(H).cart = []; if (S(H).route.name !== 'member') H.openMember(MID); H.selectTile(MID, 'IHSPC80');
     K.begin(H); S(H).form.svc = true; K.fill(H, K.GROUPS.length); H.TM.render();
   }
-  function errBox(H, doc) { return Array.prototype.slice.call(doc.querySelectorAll('.alert.warn')).filter(function (e) { return /Insufficient points/.test(e.textContent); })[0] || doc.querySelector('#addToCart'); }
+  function errBox(H, doc) { return Array.prototype.slice.call(doc.querySelectorAll('.alert.warn')).filter(function (e) { return /Insufficient Points/i.test(e.textContent); })[0] || doc.querySelector('#addToCart'); }
 
   window.GUIDE_CONFIG = {
     engine: '../engine/bh-mock.html',
@@ -158,7 +158,7 @@
 
       { id: 'second-read', au: 'pc_17_second_read.mp3', info: true,
         h: 'Read the message',
-        sub: 'Benefits Hub stops it: <b>Insufficient points. This service costs 80 points from In-Home Support Personal Care Services, which is more than the current amount of points left.</b> The first referral already used the member\'s full 80 points for the year. That is the one-referral-per-year rule in action.',
+        sub: 'Benefits Hub stops it: <b>Insufficient Points: 0.00 available, 80.00 required</b>. The first referral already used the member\'s full 80 points for the year. That is the one-referral-per-year rule in action.',
         say: 'There\'s the message: insufficient points. The first referral already used the member\'s full eighty points for the year, so there\'s nothing left for a second one. That\'s the one referral per year rule in action. If you ever see this on an In-Home Support Personal Care Services referral, look at the existing referral first.',
         enter: function (H) { if (!blocked(H)) { startSecond(H); H.TM.addToCart(); } },
         target: errBox, tag: 'Insufficient points' }

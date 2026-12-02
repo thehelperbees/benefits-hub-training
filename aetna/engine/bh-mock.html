@@ -210,6 +210,8 @@ hr.d { border: 0; border-top: 1px solid #e0e0e0; margin: 20px 0; }
 .alert { border-radius: 6px; padding: 12px 14px; font-size: 14.5px; display: flex; gap: 10px; align-items: flex-start; margin-bottom: 16px; }
 .alert.info { background: #e5f6fd; color: #014361; }
 .alert.warn { background: #fff4e5; color: #663c00; }
+.alert.warn.errbar { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 70; background: #ef6c00; color: #fff; border-radius: 4px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; box-shadow: 0 4px 12px #0004; font-size: 15px; max-width: calc(100vw - 40px); }
+.alert.warn.errbar .btn-x { background: none; border: 0; color: #fff; font-size: 16px; cursor: pointer; margin-left: 8px; }
 .alert svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }
 
 /* cart */
@@ -347,7 +349,7 @@ const CONFIG = {
   ],
 
   lists: {
-    conditions: [["Anemia"], ["Autoimmune disorders"], ["Cancer"], ["Cardiovascular disorders"], ["Chronic alcohol use disorder and other substance use disorders (SUDs)"], ["Chronic and disabling mental health conditions"], ["Chronic conditions that impair vision / hearing (deafness) / taste / touch / smell"], ["Chronic gastrointestinal disease"], ["Chronic heart failure"], ["Chronic kidney disease (CKD)"], ["Chronic lung disorders"], ["Chronic pain"], ["Conditions associated with cognitive impairment"], ["Conditions that require continued therapy services"], ["Conditions with functional challenges"], ["Dementia"], ["Diabetes mellitus"], ["HIV/AIDS"], ["Hyperlipidemia"], ["Hypertension"], ["Immunodeficiency and immunosuppressive disorders"], ["Neurologic disorders"], ["Overweight / obesity / metabolic syndrome"], ["Post-organ transplantation care"], ["Severe hematologic disorders"], ["Stroke"]],
+    conditions: [["Anemia"], ["Autoimmune disorders"], ["Cancer"], ["Cardiovascular disorders"], ["Chronic alcohol use disorder and other substance use disorders (SUDs)"], ["Chronic and disabling mental health conditions"], ["Chronic conditions that impair vision, hearing (deafness), taste, touch and smell"], ["Chronic gastrointestinal disease"], ["Chronic heart failure"], ["Chronic kidney disease (CKD)"], ["Chronic lung disorders"], ["Chronic pain"], ["Conditions associated with cognitive impairment"], ["Conditions that require continued therapy services"], ["Conditions with functional challenges"], ["Dementia"], ["Diabetes mellitus"], ["HIV/AIDS"], ["Hyperlipidemia"], ["Hypertension"], ["Immunodeficiency and immunosuppressive disorders"], ["Neurologic disorders"], ["Overweight, obesity, and metabolic syndrome"], ["Post-organ transplantation care"], ["Severe hematologic disorders"], ["Stroke"]],
     support: [["ADL: Bathing & personal hygiene"], ["ADL: Dressing & grooming"], ["ADL: Toileting & continence"], ["ADL: Transfer assistance (bed / chair)"], ["ADL: Ambulation & mobility"], ["ADL: Feeding assistance"], ["IADL: Meal preparation"], ["IADL: Medication reminders"], ["IADL: Light housekeeping"]],
     pcNeeds: [["ADL: Bathing & personal hygiene"], ["ADL: Dressing & grooming"], ["ADL: Toileting & continence"], ["ADL: Transfer assistance (bed / chair)"], ["ADL: Ambulation & mobility"], ["ADL: Feeding assistance"]],
     ssbci: [["Chronic Alcohol use disorder and other substance use disorders (SUDs)"], ["Chronic and disabling mental health conditions"], ["Chronic heart failure"], ["Chronic kidney disease"], ["Chronic lung disorders"], ["Dementia"], ["Neurologic disorders"]],
@@ -707,7 +709,7 @@ function addView(m, authId) {
           <div class="tp"><b>Total Points</b><span class="num">${f.qty || 0}</span></div>
         </div>
         <div class="alert info newwrap" style="margin-top:20px">${ICONS.info}<div>${exp} ${nb("expiry")}</div></div>
-        ${f.error ? `<div class="alert warn">${ICONS.info}<div>${esc(f.error)}${f.errPts ? `<div style="margin-top:10px;display:flex;gap:10px"><button class="btn" data-err-x type="button">Cancel</button><button class="btn btn-primary" data-err-x type="button">Choose another service</button></div>` : ""}</div></div>` : ""}
+        ${f.error ? `<div class="alert warn errbar" role="alert"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18v.5"/></svg><span>${esc(f.error)}</span><button class="btn-x" data-err-x type="button" aria-label="Close">✕</button></div>` : ""}
         <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn btn-primary" id="addToCart" type="button" ${formValid(svc, f) ? "" : "disabled"}>Add to Cart</button></div>
       ` : ""}
     </section>
@@ -898,7 +900,7 @@ function addToCart() {
   const b = balance(m, a);
   const f = S.form;
   const inCart = S.cart.filter((i) => i.auth === a.id).reduce((s, i) => s + i.qty, 0);
-  if (f.qty > b.remaining - inCart) { f.error = `Insufficient points. This service costs ${f.qty} points from ${CONFIG.programs[a.program].label}, which is more than the current amount of points left.`; f.errPts = true; return render(); }
+  if (f.qty > b.remaining - inCart) { f.error = `Insufficient Points: ${(b.remaining - inCart).toFixed(2)} available, ${f.qty.toFixed(2)} required`; return render(); }
   S.cart.push({ key: `${Date.now()}`, member: m.id, auth: a.id, program: a.program, svc: svcKey(CONFIG.programs[a.program], f.svc), qty: f.qty, unit: f.unit || f.qty, answers: structuredClone(f.answers), narr: f.narr, addr: f.addr, city: f.city, state: f.state, zip: f.zip });
   toast("Added to cart.");
   go({ name: "cart" });
@@ -983,7 +985,7 @@ function bind() {
     const na = $("#narrAdd"); if (na) na.oninput = () => { f.narr = na.value; $("#narrAdd-c").textContent = `${na.value.length}/${na.maxLength}`; };
     // Aetna: each item costs the full allotment. - / + change how many items (UAT shows them); one is the norm.
     app.querySelectorAll("[data-qty]").forEach((bt) => bt.onclick = () => { f.unit = f.unit || f.qty; f.n = Math.max(1, (f.n || 1) + Number(bt.dataset.qty)); f.qty = f.n * f.unit; f.error = ""; render(); });
-    app.querySelectorAll("[data-err-x]").forEach((bt) => bt.onclick = () => { f.error = ""; f.errPts = false; render(); });
+    app.querySelectorAll("[data-err-x]").forEach((bt) => bt.onclick = () => { f.error = ""; render(); });
     const atc = $("#addToCart"); if (atc) atc.onclick = addToCart;
     app.querySelector("[data-addr]").onclick = () => addressDialog();
   }
@@ -1033,7 +1035,7 @@ const SCENARIOS = [
     steps: ["The member was readmitted and has now been discharged again. Open TEST-1005 and select In-Home Support Post-Discharge. The open referral has 7 unused hours, and Remaining is 0.", "Choose Add Referral and answer Yes, new discharge. Hours go back to 12.", "Complete the questions and add the referral to the cart. The cart says the open referral will close as Eligibility Failed and its unused hours expire.", "Checkout and Confirm. The old referral shows Eligibility Failed, and its 7 unused hours don't come back."] },
   { t: "Companion Care: one active referral per quarter", who: "TEST-1003", tile: "CC40",
     why: "Companion Care is 40, 45, or 50 hours per calendar quarter, depending on the plan (this member has 40), and expires at quarter end.",
-    steps: ["Open TEST-1003 and select Companion Care. The open Q1 referral expires 3/31/2027.", "Choose Add Referral, answer the questions, and select Add to Cart.", "Benefits Hub stops it with Insufficient points: the Q1 referral already used the full 40-point allotment. One active Companion Care referral per quarter; try again from April 1."] },
+    steps: ["Open TEST-1003 and select Companion Care. The open Q1 referral expires 3/31/2027.", "Choose Add Referral, answer the questions, and select Add to Cart.", "Benefits Hub stops it with Insufficient Points: the Q1 referral already used the full 40-point allotment. One active Companion Care referral per quarter; try again from April 1."] },
   { t: "Recovery at Home Program: once per diagnosis", who: "TEST-1004", tile: "RAH60",
     why: "60 hours per qualifying diagnosis per year. This member already had a pneumonia (J18.9) referral in February.",
     steps: ["Open TEST-1004 and select Recovery at Home Program. Answer Yes, new discharge.", "Choose diagnosis J18.9 and check out. Checkout fails and names the diagnosis.", "Remove the cart item, start again with a different diagnosis such as S72 (fracture of femur), and it goes through."] },

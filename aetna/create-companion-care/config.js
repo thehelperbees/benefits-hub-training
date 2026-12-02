@@ -9,13 +9,13 @@
   });
   var S = K.S, MID = K.MID;
   /* a second referral in the same quarter: the first one used the whole 40-point allotment, so Add to Cart is refused */
-  function blocked(H) { var f = S(H).form; return !!(f && /Insufficient points/.test(f.error || '')); }
+  function blocked(H) { var f = S(H).form; return !!(f && /Insufficient Points/i.test(f.error || '')); }
   function startSecond(H) {
     if (!K.newRef(H)) K.submit(H);
     S(H).cart = []; if (S(H).route.name !== 'member') H.openMember(MID); H.selectTile(MID, 'CC40');
     K.begin(H); S(H).form.svc = true; K.fill(H, K.GROUPS.length); H.TM.render();
   }
-  function errBox(H, doc) { return Array.prototype.slice.call(doc.querySelectorAll('.alert.warn')).filter(function (e) { return /Insufficient points/.test(e.textContent); })[0] || doc.querySelector('#addToCart'); }
+  function errBox(H, doc) { return Array.prototype.slice.call(doc.querySelectorAll('.alert.warn')).filter(function (e) { return /Insufficient Points/i.test(e.textContent); })[0] || doc.querySelector('#addToCart'); }
 
   window.GUIDE_CONFIG = {
     engine: '../engine/bh-mock.html',
@@ -173,7 +173,7 @@
 
       { id: 'second-read', au: 'cc_19_second_read.mp3', info: true,
         h: 'Read the message',
-        sub: 'Benefits Hub stops it: <b>Insufficient points. This service costs 40 points from Companion Care, which is more than the current amount of points left.</b> The first referral already used the full 40 points for Q1 2027. A new Companion Care referral can be created from April 1, when the next quarter begins.',
+        sub: 'Benefits Hub stops it: <b>Insufficient Points: 0.00 available, 40.00 required</b>. The first referral already used the full 40 points for Q1 2027. A new Companion Care referral can be created from April 1, when the next quarter begins.',
         say: 'There\'s the message: insufficient points. The first referral already used the member\'s full forty points for this quarter, so there\'s nothing left for a second one. That\'s the one active referral per quarter rule in action. A new Companion Care referral can be created starting April first, when the next quarter begins.',
         enter: function (H) { if (!blocked(H)) { startSecond(H); H.TM.addToCart(); } },
         target: errBox, tag: 'Insufficient points' }
