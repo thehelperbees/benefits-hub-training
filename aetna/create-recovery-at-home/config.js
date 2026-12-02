@@ -44,46 +44,46 @@
     engine: '../engine/bh-mock.html',
     logo: '../assets/img/bee-icon.png',
     finishHref: '../Begin-Training.html',
-    scenarios: ['Refer a member to Recovery at Home', 'Recovery at Home: once per diagnosis'],   // SME scenarios that belong to this training: "Refer a member to Recovery at Home" and "Recovery at Home: once per diagnosis"
+    scenarios: ['Refer a member to Recovery at Home Program', 'Recovery at Home Program: once per diagnosis'],   // SME scenarios that belong to this training: "Refer a member to Recovery at Home" and "Recovery at Home: once per diagnosis"
 
     cover: {
       badge: 'Benefits Hub',
-      title: 'Create a Recovery at Home Referral',
-      sub: 'Recovery at Home gives a member in-home help after an acute inpatient stay for a qualifying diagnosis. In this module you will create one for a training member, from search to checkout, on the real Benefits Hub screens.',
-      meta: [['~15 minutes', 'self-paced'], ['60 hours', 'per qualifying diagnosis']],
+      title: 'Create a Recovery at Home Program Referral',
+      sub: 'The Recovery at Home Program gives a member in-home help after an acute inpatient stay for a qualifying diagnosis. In this module you will create one for a training member, from search to checkout, on the real Benefits Hub screens.',
+      meta: [['~15 minutes', 'self-paced'], ['60 or 80 hours', 'per qualifying diagnosis, by plan']],
       au: 'rah4_00_cover.mp3',
-      say: 'Recovery at Home is for members coming home after an acute hospital stay for a qualifying diagnosis. It\'s the most involved referral you\'ll create, so we\'ll take it step by step. By the end, you\'ll have created one from start to finish: finding the member, setting the service address, answering the questions, setting the hours, checking out, and seeing what happens to the member\'s personal care. Everything here uses a training member, so nothing is real.'
+      say: 'The Recovery at Home Program is for members coming home after an acute hospital stay for a qualifying diagnosis. It\'s the most involved referral you\'ll create, so we\'ll take it step by step. By the end, you\'ll have created one from start to finish: finding the member, setting the service address, answering the questions, checking out, and seeing what happens to the member\'s In-Home Support Personal Care Services. Everything here uses a training member, so nothing is real.'
     },
 
     steps: [
       { id: 'search', au: 'rah4_01_search.mp3',
         h: 'Find the member',
-        sub: 'Type the training member number <b>TEST-1001</b> in the search box and press Enter.',
-        say: 'Every referral starts with the member. Click the search box, type the member number, test dash one zero zero one, and press Enter. We\'ll use this same training member for the whole module.',
+        sub: 'Type the training member\'s Aetna Member ID, <b>TEST-1001</b>, in the search box and press Enter.',
+        say: 'Every referral starts with the member. Click the search box, type the Aetna Member ID, test dash one zero zero one, and press Enter. We\'ll use this same training member for the whole module.',
         enter: function (H) { H.TM.reset(); H.TM.go({ name: 'home' }); },
         target: '#memberSearch', tag: 'Type TEST-1001',
         done: function (H) { var r = H.route(); return r.name === 'member' && r.id === MID; } },
 
       { id: 'tile', au: 'rah4_02_tile.mp3',
-        h: 'Open the Recovery at Home benefit',
-        sub: 'This member has two benefits: Personal Care and Recovery at Home. Select the <b>Recovery at Home</b> tile.',
-        say: 'This member has two benefits on their plan, personal care and Recovery at Home. Each has its own tile, and you always create a referral from the tile for the benefit you want. Here we want Recovery at Home, so click that tile.',
+        h: 'Open the Recovery at Home Program benefit',
+        sub: 'This member has two benefits: In-Home Support Personal Care Services and Recovery at Home Program. Select the <b>Recovery at Home Program</b> tile.',
+        say: 'This member has two benefits on their plan, In-Home Support Personal Care Services and the Recovery at Home Program. Each has its own tile, and you always create a referral from the tile for the benefit you want. Here we want the Recovery at Home Program, so click that tile.',
         enter: function (H) { ensureMember(H, false); },
-        target: '.tile[title="Recovery at Home"]', tag: 'Select this benefit',
+        target: '.tile[title="Recovery at Home Program"]', tag: 'Select this benefit',
         done: function (H) { return S(H).tile[MID] === authSel(H, RAH); } },
 
       { id: 'auth', au: 'rah4_03_auth.mp3',
         h: 'Check the authorization, then add a referral',
-        sub: 'The authorization shows the <b>Plan Allowance</b> (60 hours), what is <b>Used</b>, what is <b>Pending</b>, and what is <b>Remaining</b>. This member has no Recovery at Home referrals yet. Select <b>Add Referral</b>.',
-        say: 'Below the tile is the authorization. Recovery at Home allows sixty hours, and none are used or pending, so all sixty are available. Notice there are no Recovery at Home referrals yet, which is what we expect, because we\'re about to create the first one. Click Add Referral.',
+        sub: 'The authorization shows the <b>Plan Allowance</b> (60 hours on this plan; some plans have 80), what is <b>Used</b>, what is <b>Pending</b>, and what is <b>Remaining</b>. This member has no Recovery at Home Program referrals yet. Select <b>Add Referral</b>.',
+        say: 'Below the tile is the authorization. On this member\'s plan, the Recovery at Home Program allows sixty hours per qualifying diagnosis, and some plans allow eighty. None are used or pending, so all sixty are available. Notice there are no Recovery at Home Program referrals yet, which is what we expect, because we\'re about to create the first one. Click Add Referral.',
         enter: function (H) { ensureMember(H, true); },
         target: '[data-add-ref]', tag: 'Select Add Referral',
         done: function (H) { return H.route().name === 'add'; } },
 
       { id: 'hold-notice', au: 'rah4_04_hold.mp3', info: true,
-        h: 'Read the Personal Care notice',
-        sub: 'This member has an open Personal Care referral, so Benefits Hub shows a notice. <b>Recovery at Home hours apply first.</b> When you submit this referral, the Personal Care referral goes on hold and resumes when Recovery at Home ends.',
-        say: 'Before anything else, Benefits Hub shows a notice, and it\'s an important one. This member already has an open personal care referral, and Recovery at Home takes priority. When you submit this referral, the personal care referral automatically goes on hold, and then picks back up when Recovery at Home ends. You won\'t have to manage that yourself, but it\'s good to know, so you can explain it if the member or their family asks.',
+        h: 'Read the In-Home Support Personal Care Services notice',
+        sub: 'This member has an open In-Home Support Personal Care Services referral, so Benefits Hub shows a notice. <b>Recovery at Home Program hours apply first.</b> When you submit this referral, the In-Home Support Personal Care Services referral goes on hold and resumes when the Recovery at Home Program referral ends.',
+        say: 'Before anything else, Benefits Hub shows a notice, and it\'s an important one. This member already has an open In-Home Support Personal Care Services referral, and the Recovery at Home Program takes priority. When you submit this referral, the In-Home Support Personal Care Services referral automatically goes on hold, and then picks back up when the Recovery at Home Program referral ends. You won\'t have to manage that yourself, but it\'s good to know, so you can explain it if the member or their family asks.',
         enter: function (H) { ensureAdd(H, false); },
         target: '.alert.warn', tag: 'Read this notice' },
 
@@ -108,8 +108,8 @@
 
       { id: 'service', au: 'rah4_05_service.mp3',
         h: 'Choose the service',
-        sub: 'Select the <b>Search For Services</b> field. This benefit offers two services, <b>Recovery at home - Aetna</b> and <b>Post Discharge</b>. Choose <b>Recovery at home - Aetna</b>.',
-        say: 'Now choose the service. Click the Search For Services box, and pick Recovery at Home from the list. As soon as you do, the service questions appear below, and those questions are how the Helper Bees get what they need to arrange care for this member.',
+        sub: 'Select the <b>Search For Services</b> field. The Recovery at Home Program benefit offers two services, <b>Recovery at home - Aetna</b> and <b>Post Discharge</b>. Choose <b>Recovery at home - Aetna</b>.',
+        say: 'Now choose the service. Click the Search For Services box. This benefit lists two services, and for this referral you want Recovery at home, Aetna. As soon as you choose it, the service questions appear below, and those questions are how the Helper Bees get what they need to arrange care for this member.',
         enter: function (H) { ensureAdd(H, false); },
         target: function (H) { return H.form() && H.form().svcOpen ? H.q('[data-pick-svc="RAH"]') : H.q('#svcSearch'); },
         tag: function (H) { return H.form() && H.form().svcOpen ? 'Select Recovery at home - Aetna' : 'Select to search'; },
@@ -125,25 +125,25 @@
         done: function (H) { return has(H, ['bestNumber', 'pp1_name', 'pp1_rel', 'pp1_phi']); } },
 
       { id: 'dates', au: 'rah4_07_dates.mp3',
-        h: 'Where is the member, and when is care needed?',
-        sub: 'Enter the <b>current hospital or facility</b> and the <b>anticipated discharge date</b> if you know them. The anticipated date is for planning only. Then enter the <b>date care is needed</b>. It can differ from the discharge date, and THB schedules the first visit for it.',
-        say: 'Now the timing questions. If you know where the member is and when they expect to go home, enter the hospital and the anticipated discharge date. Those two are for planning, and since discharge dates often move, don\'t worry about getting them perfect. The one that\'s required is the date care is needed. It can be different from the discharge date, and it\'s the date the Helper Bees schedule the first visit for, so think about when the member will actually need help.',
+        h: 'When will the member go home?',
+        sub: 'Enter the <b>anticipated discharge date</b>. It is required, and it can change. Add the <b>current hospital or facility</b> if you know it. <b>Date care is needed</b> is optional, so leave it blank if the timing is not known yet. You do not enter the actual discharge date: <b>THB enters it after contacting the member</b>.',
+        say: 'Now the timing. Enter the anticipated discharge date, which is required. It\'s your best estimate of when the member will go home, and it\'s fine if it changes. If you know the hospital or facility, add that too. The date care is needed is optional, so if the timing isn\'t clear yet, you can leave it blank. One thing you won\'t do here is enter the actual discharge date. The Helper Bees confirm and enter that after they contact the member.',
         enter: function (H) { ensureForm(H, 1); },
-        target: '#q-careNeeded', tag: 'Required date',
-        done: function (H) { return has(H, ['careNeeded']); } },
+        target: '#q-anticipatedDischarge', tag: 'Required date',
+        done: function (H) { return has(H, ['anticipatedDischarge']); } },
 
       { id: 'dx', au: 'rah4_08_dx.mp3',
         h: 'Qualifying diagnosis',
-        sub: 'Choose the <b>qualifying diagnosis</b> for this referral. Recovery at Home allows one referral per qualifying diagnosis, per member, per year. The first option, <b>N/A</b>, is not for a Recovery at Home referral.',
-        say: 'Next, the qualifying diagnosis. Pick the diagnosis that applies from the list. Recovery at Home allows one referral per qualifying diagnosis, per member, per year, so this choice matters. If the member has already had a referral for that diagnosis this year, checkout will stop you. You\'ll see an N-A option at the top of the list. That\'s not for a Recovery at Home referral, because a Recovery at Home referral is always for a qualifying diagnosis.',
+        sub: 'Choose the <b>qualifying diagnosis</b> for this referral. The Recovery at Home Program allows one referral per qualifying diagnosis, per member, per year. The first option, <b>N/A</b>, is not for a Recovery at Home Program referral.',
+        say: 'Next, the qualifying diagnosis. Pick the diagnosis that applies from the list. The Recovery at Home Program allows one referral per qualifying diagnosis, per member, per year, so this choice matters. If the member already had a referral for that diagnosis this year, Benefits Hub won\'t let you submit another one. You\'ll see an N-A option at the top of the list. That\'s not for this referral, because a Recovery at Home Program referral is always for a qualifying diagnosis.',
         enter: function (H) { ensureForm(H, 2); delete S(H).form.answers.dx; H.TM.render(); },
         target: '#q-dx', tag: function (H) { return /^N\/A/.test(S(H).form.answers.dx || '') ? 'Choose a diagnosis, not N/A' : 'Choose the diagnosis'; },
         done: function (H) { var v = S(H).form.answers.dx; return !!v && !/^N\/A/.test(v); } },
 
       { id: 'conditions', au: 'rah4_08b_conditions.mp3',
         h: 'Chronic conditions: choose N/A',
-        sub: 'The <b>qualifying chronic condition(s)</b> question is required too. Because this referral is for a Recovery at Home diagnosis, open the list and choose the first option, <b>N/A - no qualifying chronic condition</b>. Remember: diagnosis and chronic conditions are both required, and only one of them can be N/A. Never choose N/A for both.',
-        say: 'The next question asks for qualifying chronic conditions, and it\'s required. Chronic conditions are what a post-discharge referral is based on. This referral is based on the diagnosis you just picked, so open the list and choose the first option: N-A, no qualifying chronic condition. The option itself says to choose it when you\'re referring against a Recovery at Home diagnosis, which is exactly what you\'re doing. One rule to remember: both of these questions are required, and only one of them can be N-A. A referral always needs either a qualifying diagnosis or at least one chronic condition, so never choose N-A for both.',
+        sub: 'The <b>qualifying chronic condition(s)</b> question is required too. Because this referral is for a Recovery at Home Program diagnosis, open the list and choose the first option, <b>N/A - no qualifying chronic condition</b>. Remember: diagnosis and chronic conditions are both required, and only one of them can be N/A. Never choose N/A for both.',
+        say: 'The next question asks for qualifying chronic conditions, and it\'s required. Chronic conditions are what an In-Home Support Post-Discharge referral is based on. This referral is based on the diagnosis you just picked, so open the list and choose the first option: N-A, no qualifying chronic condition. The option itself says to choose it when you\'re referring against a Recovery at Home diagnosis, which is exactly what you\'re doing. One rule to remember: both of these questions are required, and only one of them can be N-A. A referral always needs either a qualifying diagnosis or at least one chronic condition, so never choose N-A for both.',
         enter: function (H) { ensureForm(H, 2); var a = S(H).form.answers; if (!a.dx || /^N\/A/.test(a.dx)) a.dx = H.sdqOptions('dx')[1]; delete a.conditions; H.TM.render(); },
         target: '#q-conditions', tag: function (H) { return S(H).form.msOpen === 'conditions' ? 'Choose N/A' : 'Open the list'; },
         done: function (H) { var v = S(H).form.answers.conditions; return !!v && v.indexOf(CNA) !== -1; } },
@@ -158,15 +158,15 @@
 
       { id: 'narrative', au: 'rah4_09b_narrative.mp3', info: true,
         h: 'Add a referral narrative (optional)',
-        sub: 'You can write a <b>referral narrative</b> of up to 250 characters. Because Recovery at Home has service questions, Benefits Hub adds a first line telling providers to review them. That line counts toward the 250, so the counter stops lower. You can edit the narrative after the referral is created.',
-        say: 'Here\'s something you can do right on this form: write a referral narrative, up to two hundred fifty characters. Use it for anything that helps whoever picks up this referral and isn\'t covered by the questions above. Because Recovery at Home has service questions, Benefits Hub adds a first line for you, telling providers to review those answers. That line counts toward the two hundred fifty, which is why your counter stops lower. It\'s optional, and you can edit it later.',
+        sub: 'You can write a <b>referral narrative</b> of up to 250 characters. Because the Recovery at Home Program has service questions, Benefits Hub adds a first line telling providers to review them. That line counts toward the 250, so the counter stops lower. You can edit the narrative after the referral is created.',
+        say: 'Here\'s something you can do right on this form: write a referral narrative, up to two hundred fifty characters. Use it for anything that helps whoever picks up this referral and isn\'t covered by the questions above. Because the Recovery at Home Program has service questions, Benefits Hub adds a first line for you, telling providers to review those answers. That line counts toward the two hundred fifty, which is why your counter stops lower. It\'s optional, and you can edit it later.',
         enter: function (H) { ensureForm(H, 4); },
         target: '#narrAdd', tag: 'Optional' },
 
       { id: 'hours', au: 'rah4_10_hours.mp3', info: true,
         h: 'Check the order details',
-        sub: 'Under <b>Order Details</b>, <b>Quantity</b> is <b>1</b> and <b>Total Points</b> is <b>60</b>. Every Aetna referral is one item that costs the full allotment, here all 60 hours for this diagnosis, so there is nothing to type. Read the note below: until a discharge date is recorded, the referral expires 30 days after submission. It never runs past 12/31.',
-        say: 'Look at Order Details. The quantity is one, and total points is sixty. That\'s how every Aetna referral works: you add one item, and it costs the member\'s full allotment. Think of it like a gift card. The member has sixty hours to spend, and this referral uses all sixty, so there\'s nothing for you to type. Now read the note under the order details, because it answers a common question: when does this referral expire? Until a discharge date is recorded, it expires thirty days after you submit it, and never later than December thirty-first. When you record the discharge date later, the expiration moves to thirty days after the member goes home.',
+        sub: 'Under <b>Order Details</b>, <b>Quantity</b> is <b>1</b> and <b>Total Points</b> is <b>60</b>. Every Aetna referral is one item that costs the full allotment, here all 60 hours for this diagnosis, so there is nothing to type. Read the note below: until THB enters the actual discharge date, the referral expires 30 days after submission. It never runs past 12/31.',
+        say: 'Look at Order Details. The quantity is one, and total points is sixty. That\'s how every Aetna referral works: you add one item, and it costs the member\'s full allotment. Think of it like a gift card. The member has sixty hours to spend, and this referral uses all sixty, so there\'s nothing for you to type. Now read the note under the order details, because it answers a common question: when does this referral expire? Until the actual discharge date is entered, it expires thirty days after you submit it, and never later than December thirty-first. Once the Helper Bees enter the actual discharge date, the expiration moves to thirty days after the member goes home.',
         enter: function (H) { ensureForm(H, 4); },
         target: function (H, doc) { return doc.querySelector('.order'); }, tag: '1 item, 60 points' },
 
@@ -197,35 +197,34 @@
 
       { id: 'after', au: 'rah4_14_after.mp3', info: true,
         h: 'See the new referral',
-        sub: 'The referral is on the member page with status <b>New</b> and no provider yet. <b>Expires</b> shows a date 30 days after submission. When you record the discharge date in the Managing a Referral module, it moves to 30 days after discharge.',
-        say: 'Your referral now appears on the member page with the status New, which means it\'s been created and is waiting to move forward. No provider is assigned yet. Look at the expiration date: for now, it\'s thirty days after submission. When you record the discharge date, that changes to thirty days after the member goes home. Recording that date is what you\'ll learn to do in the Managing a Referral module.',
+        sub: 'The referral is on the member page with status <b>New</b> and no provider yet. <b>Expires</b> shows a date 30 days after submission. After THB contacts the member and enters the <b>actual discharge date</b>, it moves to 30 days after discharge. You will see that date under <b>Key Dates</b>.',
+        say: 'Your referral now appears on the member page with the status New, which means it\'s been created and is waiting to move forward. No provider is assigned yet. Look at the expiration date: for now, it\'s thirty days after submission. After the Helper Bees reach the member and enter the actual discharge date, the expiration changes to thirty days after the member goes home, and you\'ll see that date under Key Dates. You don\'t need to enter it yourself.',
         enter: function (H) { ensureSubmitted(H); H.selectTile(MID, RAH); S(H).expanded = newRef(H).id; H.TM.render(); },
         target: function (H, doc) { return doc.querySelector('.exp') || doc.querySelector('tr[data-expand]'); },
         tag: 'Your new referral' },
 
       { id: 'pc-tile', au: 'rah4_15_pctile.mp3',
-        h: 'Check the Personal Care benefit',
-        sub: 'Select the <b>Personal Care</b> tile to see what happened to that referral.',
-        say: 'Now let\'s see what that referral did to the member\'s personal care. Click the personal care tile.',
+        h: 'Check the In-Home Support Personal Care Services benefit',
+        sub: 'Select the <b>In-Home Support Personal Care Services</b> tile to see what happened to that referral.',
+        say: 'Now let\'s see what that referral did to the member\'s In-Home Support Personal Care Services. Click that tile.',
         enter: function (H) { ensureSubmitted(H); H.selectTile(MID, RAH); },
-        target: '.tile[title="Personal Care"]', tag: 'Select this benefit',
+        target: '.tile[title="In-Home Support Personal Care Services"]', tag: 'Select this benefit',
         done: function (H) { return S(H).tile[MID] === authSel(H, PC); } },
 
       { id: 'pc-hold', au: 'rah4_16_pchold.mp3', info: true,
-        h: 'The Personal Care referral is on hold',
-        sub: 'Its status is now <b>On Hold</b>, and it resumes when Recovery at Home ends. Nothing is lost: the hold is automatic and you do not need to do anything.',
-        say: 'There it is. The personal care referral now shows On Hold, and the details say it resumes when Recovery at Home ends. That happened automatically, and you don\'t need to touch the personal care referral. This is worth remembering for conversations with families: personal care isn\'t canceled, it\'s paused while Recovery at Home runs.',
+        h: 'The In-Home Support Personal Care Services referral is on hold',
+        sub: 'Its status is now <b>On Hold</b>, and it resumes when the Recovery at Home Program referral ends. Nothing is lost: the hold is automatic and you do not need to do anything.',
+        say: 'There it is. The In-Home Support Personal Care Services referral now shows On Hold, and the details say it resumes when the Recovery at Home Program ends. That happened automatically, and you don\'t need to touch it. This is worth remembering for conversations with families: the member\'s personal care isn\'t canceled, it\'s paused while the Recovery at Home Program runs.',
         enter: function (H) { ensureSubmitted(H); H.selectTile(MID, PC); var pc = H.member(MID).referrals.filter(function (r) { return r.program === PC; })[0]; if (pc) S(H).expanded = pc.id; H.TM.render(); },
         target: '.chip.hold', tag: 'On Hold' }
     ],
 
     outro: {
       eyebrow: 'All set',
-      title: 'You created a Recovery at Home referral.',
-      sub: 'You searched for the member, chose the benefit, answered the service questions, set 60 hours, checked out, and saw the Personal Care referral go on hold. Next you will create Post-Discharge referrals. Later, in Managing a Referral, you will record the discharge date, which moves the expiration to 30 days after discharge.',
-      links: [{ href: '../resources/Adding a Referral - Job Aid.pdf', label: 'Job aid: Adding a Referral' },{ href: '../resources/Aetna Benefits at a Glance - Job Aid.pdf', label: 'Job aid: Aetna Benefits at a Glance' }],
+      title: 'You created a Recovery at Home Program referral.',
+      sub: 'You searched for the member, chose the benefit, answered the service questions, checked out with one item for the full 60 hours, and saw the In-Home Support Personal Care Services referral go on hold. Next you will create In-Home Support Post-Discharge referrals.',
       au: 'rah4_17_outro.mp3',
-      say: 'You\'ve created a Recovery at Home referral from start to finish. You found the member, chose the right benefit, set the service address, answered the questions, set sixty hours, checked out, and saw how it puts personal care on hold. The Adding a Referral job aid and the Aetna Benefits at a Glance sheet are linked here, to keep handy. Next up, post-discharge referrals, which have a couple of twists of their own.'
+      say: 'You\'ve created a Recovery at Home Program referral from start to finish. You found the member, chose the right benefit, set the service address, answered the questions, checked out with one item for the full sixty hours, and saw how it puts In-Home Support Personal Care Services on hold. Next up, In-Home Support Post-Discharge referrals, which have a couple of twists of their own.'
     }
   };
 })();

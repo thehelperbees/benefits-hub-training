@@ -328,7 +328,7 @@ var RECOGNIZE_STEP = { t:'step',
 var TROUBLESHOOT_CATEGORIES = [
   { title:"Verify and search", au:'02b_troubleshoot_verify.mp3', items:[
       "Confirm the member's identity — name, address, and date of birth.",
-      "Confirm the benefit first \u2014 Personal Care, Post-Discharge, Recovery at Home, or Companion Care.",
+      "Confirm the benefit first \u2014 In-Home Support Personal Care Services, In-Home Support Post-Discharge, Recovery at Home Program, or Companion Care.",
       "Check all referrals — not just the first result."
   ]},
   { title:"Read before you escalate", au:'02b_troubleshoot_read.mp3', items:[
@@ -411,7 +411,7 @@ var AFTERSUBMIT_STEP = { t:'step',
   au:'06_after_submit.mp3' };
 
 var TIP_STEP = { t:'tip',
-  scenario:"A member calls to say their scheduled Personal Care visit didn't happen today.",
+  scenario:"A member calls to say their scheduled In-Home Support Personal Care Services visit didn't happen today.",
   prompt:"What's the right move?",
   reveal:"Log a support ticket with the details — that's it. A missed visit, a referral issue, or a benefit access problem all work the same way: submit the ticket with the right Issue Type and you're done. Only email your account manager with the ticket number if the situation is urgent and needs faster attention — that's the exception, not the norm.",
   au:'07a_tip_prompt.mp3', auReveal:'07b_tip_reveal.mp3' };
@@ -905,7 +905,7 @@ function render(){
       '<div class="wrap">'+
       '<div class="eyebrow"><span class="dot"></span>All set</div>'+
       '<h1 class="hl">You\'re ready to manage exceptions and escalations.</h1>'+
-      '<p class="sub">You now know how to recognize when to escalate, submit a support ticket, and understand how tickets get routed once you submit. Head to the Knowledge Check next — you\'ll handle four scenarios, one for each benefit, take a short quiz, and earn your certificate of completion.</p>'+
+      '<p class="sub">You now know how to recognize when to escalate, submit a support ticket, and understand how tickets get routed once you submit. Most of the time, submitting the ticket is the whole job.</p>'+
       '</div>';
     stage.appendChild(d3);
     next.disabled = false;

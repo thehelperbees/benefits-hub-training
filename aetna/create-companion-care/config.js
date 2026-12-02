@@ -21,22 +21,22 @@
     engine: '../engine/bh-mock.html',
     logo: '../assets/img/bee-icon.png',
     finishHref: '../Begin-Training.html',
-    scenarios: ['Create a Companion Care referral', 'Companion care: one referral per quarter'],
+    scenarios: ['Create a Companion Care referral', 'Companion Care: one active referral per quarter'],
 
     cover: {
       badge: 'Benefits Hub',
       title: 'Create a Companion Care Referral',
       sub: 'Companion Care provides a certified companion for members who live in a partner facility. In this module you will create one for a training member. Most of its questions are about the facility, and every facility question is required.',
-      meta: [['~15 minutes', 'self-paced'], ['40 hours', 'per calendar quarter']],
+      meta: [['~15 minutes', 'self-paced'], ['40, 45, or 50 hours', 'per calendar quarter, by plan']],
       au: 'cc_00_cover.mp3',
-      say: 'Companion care is a different kind of referral. It provides a certified companion for members who live in a partner facility, so instead of hospital and discharge questions, you\'ll be answering questions about the facility itself. Every one of them is required, and you\'ll see why that helps the provider. You\'ll also meet a limit: one companion care referral per member, per calendar quarter. It\'s another training member, so nothing here is real.'
+      say: 'Companion Care is a different kind of referral. It provides a certified companion for members who live in a partner facility, so instead of hospital and discharge questions, you\'ll be answering questions about the facility itself. Every one of them is required, and you\'ll see why that helps the provider. You\'ll also meet a limit: one active Companion Care referral per member, per calendar quarter. It\'s another training member, so nothing here is real.'
     },
 
     steps: [
       { id: 'search', au: 'cc_01_search.mp3',
         h: 'Find the member',
-        sub: 'Type the training member number <b>TEST-1006</b> in the search box and press Enter.',
-        say: 'Search for the member: test dash one zero zero six. Type it in, and press Enter.',
+        sub: 'Type the training member\'s Aetna Member ID, <b>TEST-1006</b>, in the search box and press Enter.',
+        say: 'Search for the member by their Aetna Member ID: test dash one zero zero six. Type it in, and press Enter.',
         enter: function (H) { H.TM.reset(); H.TM.go({ name: 'home' }); },
         target: '#memberSearch', tag: 'Type TEST-1006',
         done: function (H) { var r = H.route(); return r.name === 'member' && r.id === MID; } },
@@ -44,15 +44,15 @@
       { id: 'tile', au: 'cc_02_tile.mp3',
         h: 'Open the Companion Care benefit',
         sub: 'This member has one benefit. Select the <b>Companion Care</b> tile.',
-        say: 'This member has one benefit, companion care. Click its tile.',
+        say: 'This member has one benefit, Companion Care. Click its tile.',
         enter: function (H) { K.ensureMember(H, false); },
         target: '.tile[title="Companion Care"]', tag: 'Select this benefit',
         done: function (H) { return S(H).tile[MID] === H.authId(MID, K.PROG); } },
 
       { id: 'auth', au: 'cc_03_auth.mp3',
         h: 'Check the authorization, then add a referral',
-        sub: 'Companion Care is up to <b>40 hours per calendar quarter</b>, and allows one referral per member per calendar quarter. This member has no Companion Care referral yet. Select <b>Add Referral</b>.',
-        say: 'Below the tile is the authorization. Companion care is up to forty hours per calendar quarter, and a member can have one referral per calendar quarter. This member doesn\'t have one yet, so we\'re good to go. Click Add Referral.',
+        sub: 'Companion Care is <b>40, 45, or 50 hours per calendar quarter</b>, depending on the member\'s plan. This training member has a 40-hour plan. A member can have <b>one active referral per calendar quarter</b>, and this member has none yet. Select <b>Add Referral</b>.',
+        say: 'Below the tile is the authorization. Companion Care is forty, forty-five, or fifty hours per calendar quarter, depending on the member\'s plan, and this training member has a forty-hour plan. A member can have one active Companion Care referral per calendar quarter. This member doesn\'t have one yet, so we\'re good to go. Click Add Referral.',
         enter: function (H) { K.ensureMember(H, true); },
         target: '[data-add-ref]', tag: 'Select Add Referral',
         done: function (H) { return H.route().name === 'add'; } },
@@ -67,7 +67,7 @@
       { id: 'service', au: 'cc_04_service.mp3',
         h: 'Choose the service',
         sub: 'Select the <b>Search For Services</b> field, then choose <b>Companion Care</b>.',
-        say: 'Click Search For Services, and choose companion care.',
+        say: 'Click Search For Services, and choose Companion Care.',
         enter: function (H) { K.ensureAdd(H, false); },
         target: K.svcTarget, tag: K.svcTag('Companion Care'),
         done: function (H) { return !!(H.form() && H.form().svc); } },
@@ -107,7 +107,7 @@
       { id: 'ssbci', au: 'cc_09_ssbci.mp3',
         h: 'SSBCI chronic conditions',
         sub: 'Companion Care is an SSBCI benefit, so choose the member\'s <b>SSBCI – Companion Care Chronic Conditions</b>. This question is required: select at least one of the seven.',
-        say: 'Last of the required questions: the S-S-B-C-I chronic conditions. Companion care is an S-S-B-C-I benefit, so you record at least one qualifying chronic condition for the member. Open the list and select at least one. The seven choices are chronic alcohol use disorder and other substance use disorders, chronic and disabling mental health conditions, chronic heart failure, chronic kidney disease, chronic lung disorders, dementia, and neurologic disorders.',
+        say: 'Last of the required questions: the S-S-B-C-I chronic conditions. Companion Care is an S-S-B-C-I benefit, so you record at least one qualifying chronic condition for the member. Open the list and select at least one. The seven choices are chronic alcohol use disorder and other substance use disorders, chronic and disabling mental health conditions, chronic heart failure, chronic kidney disease, chronic lung disorders, dementia, and neurologic disorders.',
         enter: function (H) { K.ensureForm(H, 3); K.clear(H, ['ssbci']); },
         target: '#q-ssbci', tag: 'Open and choose',
         done: function (H) { return K.answered(H, ['ssbci']); } },
@@ -121,8 +121,8 @@
 
       { id: 'hours', au: 'cc_11_hours.mp3', info: true,
         h: 'Check the order details',
-        sub: 'Under <b>Order Details</b>, <b>Quantity</b> is <b>1</b> and <b>Total Points</b> is <b>40</b>. Every Aetna referral is one item that costs the full allotment, so this referral covers the member\'s 40 hours for the quarter. There is nothing to type. Read the note below: the referral expires at the end of the quarter, 3/31/2027, and hours don\'t roll over to the next quarter.',
-        say: 'Look at Order Details. The quantity is one, and total points is forty. Every Aetna referral is one item that costs the full allotment, so this referral covers the member\'s forty hours for the quarter, and there\'s nothing to type. Read the note under the order details: this referral expires at the end of the quarter, and hours don\'t roll over to the next one.',
+        sub: 'Under <b>Order Details</b>, <b>Quantity</b> is <b>1</b> and <b>Total Points</b> is <b>40</b>. Every Aetna referral is one item that costs the full allotment, so this referral covers the member\'s 40 hours for the quarter. On a 45- or 50-hour plan, it would be 45 or 50. There is nothing to type. Read the note below: the referral expires at the end of the quarter, 3/31/2027, and hours don\'t roll over to the next quarter.',
+        say: 'Look at Order Details. The quantity is one, and total points is forty. Every Aetna referral is one item that costs the full allotment, so this referral covers the member\'s forty hours for the quarter. On a forty-five or fifty-hour plan, the points would match that plan. There\'s nothing to type. Read the note under the order details: this referral expires at the end of the quarter, and hours don\'t roll over to the next one.',
         enter: function (H) { K.ensureForm(H, 4); },
         target: function (H, doc) { return doc.querySelector('.order'); }, tag: '1 item, 40 points' },
 
@@ -150,15 +150,15 @@
 
       { id: 'after', au: 'cc_15_after.mp3', info: true,
         h: 'See the new referral',
-        sub: 'The referral is on the member page with status <b>New</b> and no provider yet. <b>Expires</b> shows 3/31/2027, the end of Q1 2027. Companion Care has no discharge date to record.',
-        say: 'The referral is on the member page with the status New and no provider yet. It expires at the end of the quarter, March thirty-first in this example. And like personal care, companion care has no discharge date to record.',
+        sub: 'The referral is on the member page with status <b>New</b> and no provider yet. <b>Expires</b> shows 3/31/2027, the end of Q1 2027. Companion Care has no discharge date.',
+        say: 'The referral is on the member page with the status New and no provider yet. It expires at the end of the quarter, March thirty-first in this example. And like In-Home Support Personal Care Services, Companion Care has no discharge date.',
         enter: function (H) { K.expandNew(H); },
         target: K.newRefTarget, tag: 'Your new referral' },
 
       { id: 'second-add', au: 'cc_16_second_add.mp3',
         h: 'Try a second referral this quarter',
-        sub: 'Companion Care allows one referral per member per calendar quarter. To see what happens when you try for a second one, select <b>Add Referral</b> again.',
-        say: 'Now the quarter rule. A member can have only one companion care referral per calendar quarter. Click Add Referral again, to see what happens if you try for a second.',
+        sub: 'Companion Care allows one active referral per member per calendar quarter. To see what happens when you try for a second one, select <b>Add Referral</b> again.',
+        say: 'Now the quarter rule. A member can have only one active Companion Care referral per calendar quarter. Click Add Referral again, to see what happens if you try for a second.',
         enter: function (H) { if (!K.newRef(H)) K.submit(H); if (S(H).route.name !== 'member') H.openMember(MID); H.selectTile(MID, 'CC40'); S(H).expanded = null; H.TM.render(); },
         target: '[data-add-ref]', tag: 'Select Add Referral',
         done: function (H) { return H.route().name === 'add'; } },
@@ -174,7 +174,7 @@
       { id: 'second-read', au: 'cc_19_second_read.mp3', info: true,
         h: 'Read the message',
         sub: 'Benefits Hub stops it: <b>Insufficient points: this referral costs 40 points and 0 are available.</b> The first referral already used the full 40 points for Q1 2027. A new Companion Care referral can be created from April 1, when the next quarter begins.',
-        say: 'There\'s the message: insufficient points. The first referral already used the member\'s full forty points for this quarter, so there\'s nothing left for a second one. That\'s the one referral per quarter rule in action. A new companion care referral can be created starting April first, when the next quarter begins.',
+        say: 'There\'s the message: insufficient points. The first referral already used the member\'s full forty points for this quarter, so there\'s nothing left for a second one. That\'s the one active referral per quarter rule in action. A new Companion Care referral can be created starting April first, when the next quarter begins.',
         enter: function (H) { if (!blocked(H)) { startSecond(H); H.TM.addToCart(); } },
         target: errBox, tag: 'Insufficient points' }
     ],
@@ -183,9 +183,8 @@
       eyebrow: 'All set',
       title: 'You created a Companion Care referral.',
       sub: 'You searched for the member, answered the six facility questions and the SSBCI condition, added the referral for the full allotment, and checked out. You also saw Benefits Hub stop a second Companion Care referral in the same quarter.',
-      links: [{ href: '../resources/Adding a Referral - Job Aid.pdf', label: 'Job aid: Adding a Referral' },{ href: '../resources/Aetna Benefits at a Glance - Job Aid.pdf', label: 'Job aid: Aetna Benefits at a Glance' }],
       au: 'cc_20_outro.mp3',
-      say: 'You\'ve created a companion care referral, answered all six facility questions and the S-S-B-C-I condition, and seen Benefits Hub stop a second referral in the same quarter. The Adding a Referral job aid and the benefits at a glance sheet are linked here. Next, managing a referral once it exists.'
+      say: 'You\'ve created a Companion Care referral, answered all six facility questions and the S-S-B-C-I condition, and seen Benefits Hub stop a second referral in the same quarter. Next, managing a referral once it exists.'
     }
   };
 })();

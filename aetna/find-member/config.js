@@ -29,16 +29,16 @@
 
     steps: [
       { id: 'advanced', au: 'fm_01_advanced.mp3', info: true,
-        h: 'Search by member number',
-        sub: 'The fastest way to find a member is the <b>member number</b>. No number handy? Use <b>Advanced Search</b> instead: first name, last name, and date of birth. <b>All three are required.</b> Case managers can\'t search by just one or two of them.',
-        say: 'There are two ways to find a member. The fastest is by member number, so if you have it, use it. If you don\'t, there\'s Advanced Search, where you enter the member\'s first name, last name, and date of birth. All three are required, so you can\'t search with just a name or just a birthday. That keeps the results specific, so you land on the right person.',
+        h: 'Search by Aetna Member ID',
+        sub: 'The fastest way to find a member is the <b>Aetna Member ID</b>. No ID handy? Use <b>Advanced Search</b> instead: first name, last name, and date of birth. <b>All three are required.</b> Case managers can\'t search by just one or two of them.',
+        say: 'There are two ways to find a member. The fastest is by Aetna Member ID, so if you have it, use it. If you don\'t, there\'s Advanced Search, where you enter the member\'s first name, last name, and date of birth. All three are required, so you can\'t search with just a name or just a birthday. That keeps the results specific, so you land on the right person.',
         enter: function (H) { H.TM.closeDialog(); H.TM.reset(); H.TM.go({ name: 'home' }); },
-        target: '#searchForm', tag: 'Search by member number' },
+        target: '#searchForm', tag: 'Search by Aetna Member ID' },
 
       { id: 'search', au: 'fm_02_search.mp3',
         h: 'Find the member',
-        sub: 'Type the training member number <b>TEST-1001</b> in the search box and press Enter.',
-        say: 'Let\'s try it. Click the search box, type the member number, test dash one zero zero one, and press Enter. This is a training member, so go ahead.',
+        sub: 'Type the training member\'s Aetna Member ID, <b>TEST-1001</b>, in the search box and press Enter.',
+        say: 'Let\'s try it. Click the search box, type the Aetna Member ID, test dash one zero zero one, and press Enter. This is a training member, so go ahead.',
         enter: function (H) { H.TM.closeDialog(); H.TM.reset(); H.TM.go({ name: 'home' }); },
         target: '#memberSearch', tag: 'Type TEST-1001',
         done: function (H) { var r = H.route(); return r.name === 'member' && r.id === MID; } },
@@ -59,38 +59,38 @@
 
       { id: 'tiles', au: 'fm_05_tiles.mp3', info: true,
         h: 'See the benefit tiles',
-        sub: 'Each <b>tile</b> is one benefit the member is eligible for. This member has two: <b>Personal Care</b> and <b>Recovery at Home</b>. Aetna has four benefits in all, and a member does not have all four.',
-        say: 'Now the heart of this page: the benefit tiles. Each tile is one benefit this member is eligible for. This member has two, personal care and Recovery at Home. Aetna has four benefits in all: personal care, post-discharge, Recovery at Home, and companion care. But a member won\'t have all four, so you only see the tiles that apply to the person in front of you.',
+        sub: 'Each <b>tile</b> is one benefit the member is eligible for. This member has two: <b>In-Home Support Personal Care Services</b> and <b>Recovery at Home Program</b>. Case managers refer members for four Aetna benefits, and a member does not have all four.',
+        say: 'Now the heart of this page: the benefit tiles. Each tile is one benefit this member is eligible for. This member has two, In-Home Support Personal Care Services and the Recovery at Home Program. As a case manager, you\'ll refer members for four Aetna benefits: In-Home Support Personal Care Services, In-Home Support Post-Discharge, the Recovery at Home Program, and Companion Care. But a member won\'t have all four, so you only see the tiles that apply to the person in front of you.',
         enter: function (H) { memberPage(H, null); },
         target: function (H, doc) { var t = doc.querySelector('.tile'); return t ? t.parentElement : null; }, tag: 'Benefit tiles' },
 
       { id: 'tile-pc', au: 'fm_06_tilepc.mp3',
-        h: 'Open the Personal Care tile',
-        sub: 'Select the <b>Personal Care</b> tile to see that benefit\'s authorization.',
-        say: 'Let\'s open one. Click the personal care tile. When you select a tile, everything below it changes to show that benefit\'s authorization and its referrals.',
+        h: 'Open the In-Home Support Personal Care Services tile',
+        sub: 'Select the <b>In-Home Support Personal Care Services</b> tile to see that benefit\'s authorization.',
+        say: 'Let\'s open one. Click the In-Home Support Personal Care Services tile. When you select a tile, everything below it changes to show that benefit\'s authorization and its referrals.',
         enter: function (H) { memberPage(H, null); },
-        target: '.tile[title="Personal Care"]', tag: 'Select this benefit',
+        target: '.tile[title="In-Home Support Personal Care Services"]', tag: 'Select this benefit',
         done: function (H) { return S(H).tile[MID] === H.authId(MID, PC); } },
 
       { id: 'auth', au: 'fm_07_auth.mp3', info: true,
         h: 'Read the authorization',
-        sub: 'The authorization shows <b>Plan Allowance</b> (80), <b>Used</b> (18), <b>Pending</b> (62), and <b>Remaining</b> (0) hours. <b>Pending</b> counts hours already reserved by open referrals on this authorization. It does not mean a referral hasn\'t been entered yet. This benefit\'s referrals are listed below.',
-        say: 'Here\'s the authorization, which works like the member\'s balance for this benefit. Four numbers matter. Plan allowance is the total hours. Used is what\'s been used so far. Pending is hours already set aside for open referrals. And remaining is what\'s left. In this example, eighty hours are allowed, eighteen are used, sixty-two are pending, and none are remaining. Pending trips people up. It doesn\'t mean a referral is waiting to be entered. It means hours are already reserved for referrals that exist. And below the numbers, you\'ll see this benefit\'s referrals.',
+        sub: 'The authorization shows <b>Plan Allowance</b> (80), <b>Used</b> (18), <b>Pending</b> (62), and <b>Remaining</b> (0) hours. <b>Pending</b> counts hours already reserved by open referrals. The authorization covers the <b>plan year</b>, so its dates run through 12/31. That is <b>not</b> when a referral expires: each referral has its own expiration, shown on the referral.',
+        say: 'Here\'s the authorization, which works like the member\'s balance for this benefit. Four numbers matter. Plan allowance is the total hours. Used is what\'s been used so far. Pending is hours already set aside for open referrals. And remaining is what\'s left. In this example, eighty hours are allowed, eighteen are used, sixty-two are pending, and none are remaining. Pending trips people up. It doesn\'t mean a referral is waiting to be entered. It means hours are already reserved for referrals that exist. One more thing that\'s easy to mix up: the authorization covers the plan year, so its dates run through December thirty-first. That\'s not when a referral expires. Each referral has its own expiration date, which you\'ll see on the referral itself, listed below.',
         enter: function (H) { memberPage(H, PC); },
         target: '.authrow', tag: 'Hours' },
 
       { id: 'tile-rah', au: 'fm_08_tilerah.mp3',
-        h: 'Compare the Recovery at Home tile',
-        sub: 'Select the <b>Recovery at Home</b> tile to compare.',
-        say: 'Now click the Recovery at Home tile, so you can compare the two.',
+        h: 'Compare the Recovery at Home Program tile',
+        sub: 'Select the <b>Recovery at Home Program</b> tile to compare.',
+        say: 'Now click the Recovery at Home Program tile, so you can compare the two.',
         enter: function (H) { memberPage(H, PC); },
-        target: '.tile[title="Recovery at Home"]', tag: 'Select this benefit',
+        target: '.tile[title="Recovery at Home Program"]', tag: 'Select this benefit',
         done: function (H) { return S(H).tile[MID] === H.authId(MID, RAH); } },
 
       { id: 'compare', au: 'fm_09_compare.mp3', info: true,
         h: 'Each benefit has its own authorization',
-        sub: 'Recovery at Home has its own authorization: <b>60</b> hours, none used, and no referrals yet. Each benefit has its own hours and its own referrals, so <b>open the tile for the benefit you are working on</b> before you add or review a referral.',
-        say: 'Notice what changed. Recovery at Home has its own authorization: sixty hours, none used, and no referrals yet. That\'s the key idea. Every benefit has its own hours and its own referrals. So before you add or review a referral, always open the tile for the benefit you\'re working on. It\'s the easiest way to avoid working in the wrong place.',
+        sub: 'The Recovery at Home Program has its own authorization: <b>60</b> hours, none used, and no referrals yet. Each benefit has its own hours and its own referrals, so <b>open the tile for the benefit you are working on</b> before you add or review a referral.',
+        say: 'Notice what changed. The Recovery at Home Program has its own authorization: sixty hours, none used, and no referrals yet. That\'s the key idea. Every benefit has its own hours and its own referrals. So before you add or review a referral, always open the tile for the benefit you\'re working on. It\'s the easiest way to avoid working in the wrong place.',
         enter: function (H) { memberPage(H, RAH); },
         target: '.authrow', tag: 'A separate authorization' }
     ],
@@ -99,9 +99,8 @@
       eyebrow: 'All set',
       title: 'You can find and review a member.',
       sub: 'You searched for a member, read the landing page, and compared two benefit tiles and their authorizations. Next you will create referrals, one benefit at a time.',
-      links: [{ href: '../resources/Finding Your Member - Job Aid.pdf', label: 'Job aid: Finding Your Member' }],
       au: 'fm_10_outro.mp3',
-      say: 'Now you can find a member, read their landing page, and tell their benefits apart. That\'s the foundation for everything else. Next, you\'ll start creating referrals, one benefit at a time, beginning with Recovery at Home. The Finding Your Member job aid is linked on this screen if you want it handy.'
+      say: 'Now you can find a member, read their landing page, and tell their benefits apart. That\'s the foundation for everything else. Next, you\'ll start creating referrals, one benefit at a time, beginning with the Recovery at Home Program.'
     }
   };
 })();

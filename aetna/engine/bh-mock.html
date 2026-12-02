@@ -89,9 +89,9 @@ h1.member { font-family: var(--display); font-weight: 600; font-size: 34px; lett
 .recent p { margin: 0 0 3px; color: var(--ink-2); }
 
 .tiles { display: flex; flex-wrap: wrap; gap: 10px; }
-.tile { width: 190px; height: 98px; background: var(--paper); border: 1px solid #d6d6d6; border-radius: 4px; display: grid; place-items: center; align-content: center; gap: 10px; padding: 8px; font-size: 14.5px; box-shadow: 0 1px 2px #0000000d; }
+.tile { width: 200px; min-height: 98px; background: var(--paper); border: 1px solid #d6d6d6; border-radius: 4px; display: grid; place-items: center; align-content: center; gap: 10px; padding: 8px; font-size: 14.5px; box-shadow: 0 1px 2px #0000000d; }
 .tile svg { width: 30px; height: 30px; color: #2b2b2b; }
-.tile span { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile span { max-width: 100%; text-align: center; line-height: 1.25; }   /* full Aetna benefit names wrap to two lines (Aetna 11/20) */
 .tile.on { background: var(--tile-on); border-color: var(--green); }
 .tile:hover:not(.on) { background: #fafaf3; }
 .hint { color: var(--ink-2); text-align: center; padding: 26px 0 30px; }
@@ -271,6 +271,7 @@ body.notes .newwrap { outline: 2px dashed #b99be9; outline-offset: 4px; border-r
     THE HELPER BEES<sup style="font-size:9px">®</sup>
   </button>
   <div class="hicons">
+    <button class="hicon" id="homeBtn" type="button" aria-label="Home" title="Home: back to member search"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3L12 3z"/></svg></button>
     <button class="hicon" id="cartBtn" type="button" aria-label="Cart"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6-1.4 2.4A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5A1 1 0 0 0 20.4 4H5.2l-.9-2H1zm16 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg><span class="badge" id="cartBadge" hidden>0</span></button>
     <button class="hicon" type="button" aria-label="Account"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 14a8 8 0 0 1-6.2-3c.9-1.9 3.6-3 6.2-3s5.3 1.1 6.2 3A8 8 0 0 1 12 20z"/></svg></button>
   </div>
@@ -293,18 +294,18 @@ const CONFIG = {
 
   // One tile per program on a member's plan. expiry: yearEnd | quarterEnd | submitPlus30 | dischargePlus30
   programs: {
-    IHSPC80: { label: "Personal Care", code: "Aetna-2027_IHSPC_80", hours: 80, period: "Yearly", expiry: "yearEnd", onePer: "year", service: "IHSPC", icon: "home" },
-    IHSPC40: { label: "Personal Care", code: "Aetna-2027_Group_IHSPC_40", hours: 40, period: "Yearly", expiry: "yearEnd", onePer: "year", service: "IHSPC", icon: "home" },
+    IHSPC80: { label: "In-Home Support Personal Care Services", code: "Aetna-2027_IHSPC_80", hours: 80, period: "Yearly", expiry: "yearEnd", onePer: "year", service: "IHSPC", icon: "home" },
+    IHSPC40: { label: "In-Home Support Personal Care Services", code: "Aetna-2027_Group_IHSPC_40", hours: 40, period: "Yearly", expiry: "yearEnd", onePer: "year", service: "IHSPC", icon: "home" },
     PD12:    { label: "In-Home Support Post-Discharge", code: "Aetna-2027_Group_PD_12", hours: 12, period: "Per discharge", expiry: "submitPlus30", topUp: true, failPrior: true, service: "PD", icon: "hospital" },
-    RAH60:   { label: "Recovery at Home", code: "Aetna-2027_RAH_60", hours: 60, period: "Per qualifying diagnosis", expiry: "dischargePlus30", topUp: true, failPrior: true, oncePerDx: true, pausesIHSPC: true, service: "RAH", services: ["RAH", "PD"], icon: "heart" },
+    RAH60:   { label: "Recovery at Home Program", code: "Aetna-2027_RAH_60", hours: 60, period: "Per qualifying diagnosis", expiry: "dischargePlus30", topUp: true, failPrior: true, oncePerDx: true, pausesIHSPC: true, service: "RAH", services: ["RAH", "PD"], icon: "heart" },
     CC40:    { label: "Companion Care", code: "Aetna-Longevity-2027_Companion_40q", hours: 40, period: "Quarterly", expiry: "quarterEnd", onePer: "quarter", service: "CC", icon: "people" },
   },
 
   services: {
     // UAT (Nov 2026): names, IDs, categories, descriptions and question lists match UAT. RAH service ID/description not yet captured (assumed).
     IHSPC: { id: 25803, name: "Personal Care", category: "In Home Support", desc: "Assistance with bathing, dressing, walking, feeding, and light housekeeping", sdqs: ["bestNumber", "pp", "primaryNeed", "secondaryNeeds", "careInterest", "notes"], pp1Order: ["name", "rel", "phi", "email", "time", "mobile"] },
-    PD:    { id: 25795, name: "Post Discharge", category: "In Home Support", desc: "In home support services for members who will be discharged from an acute hospital stay. Members have allotted service hours to assist with daily living.", sdqs: ["bestNumber", "pp", "hospital", "anticipatedDischarge", "careNeeded", "dxPd", "conditions", "supportNeeds", "careInterest", "notes"] },
-    RAH:   { id: 25794, name: "Recovery at home - Aetna", category: "In Home Support", desc: "In home support services for members recovering at home after an acute inpatient stay for a qualifying diagnosis.", sdqs: ["bestNumber", "pp", "hospital", "anticipatedDischarge", "careNeeded", "dx", "conditions", "supportNeeds", "careInterest", "notes"] },
+    PD:    { id: 25796, name: "Post Discharge", category: "In Home Support", desc: "In home support services for members who will be discharged from an acute hospital stay. Members have allotted service hours to assist with daily living.", sdqs: ["bestNumber", "pp", "hospital", "dischargeDate", "careNeeded", "dxPd", "conditions", "supportNeeds", "careInterest", "notes"] },
+    RAH:   { id: 25795, name: "Recovery at home - Aetna", category: "In Home Support", desc: "In home support services for members recovering at home after an acute inpatient stay for a qualifying diagnosis.", sdqs: ["bestNumber", "pp", "hospital", "anticipatedDischarge", "careNeeded", "dx", "conditions", "supportNeeds", "careInterest", "notes"] },
     CC:    { id: 25804, name: "Companion Care", category: "Companionship", desc: "Companions are available to spend time and help with tasks like planning appointments.", sdqs: ["facility", "facilityContact", "facilityPhone", "prefDates", "prefTimes", "facilityRules", "ssbci"] },
   },
 
@@ -313,15 +314,16 @@ const CONFIG = {
     bestNumber: { q: "Best number to reach member", type: "Text", required: true },
     pp: { group: true },
     hospital: { q: "Current hospital / facility", type: "Text" },
-    anticipatedDischarge: { q: "Anticipated discharge date (may change)", type: "Date" },
-    careNeeded: { q: "Date care is needed", type: "Date", required: true },
+    anticipatedDischarge: { q: "Anticipated discharge date (may change)", type: "Date", required: true },
+    dischargeDate: { q: "Discharge date", type: "Date", required: true },
+    careNeeded: { q: "Date care is needed", type: "Date" },
     dx: { q: "Qualifying diagnosis - Recovery at Home (one per referral)", type: "DropDown", required: true,
-      options: ["N/A - No qualifying Recovery at Home diagnosis", "Pneumonia: J09 Influenza due to identified novel influenza virus", "Pneumonia: J12 Viral pneumonia, not elsewhere classified", "Pneumonia: J13 Pneumonia due to Streptococcus pneumoniae", "Pneumonia: J14 Pneumonia due to Haemophilus influenzae", "Pneumonia: J15 Bacterial pneumonia, not elsewhere classified", "Pneumonia: J18.9 Pneumonia, unspecified organism", "Urologic: N30 Cystitis", "Urologic: N31 Neuromuscular dysfunction of bladder", "Urologic: N32 Other disorders of bladder", "Urologic: N34 Urethritis and urethral syndrome", "Urologic: N35 Urethral stricture", "Urologic: N39.0 Urinary tract infection, site not specified", "Urologic: N39.3 Stress incontinence", "Fracture: S32 Fracture of lumbar spine and pelvis", "Fracture: S42 Fracture of forearm", "Fracture: S62 Fracture of wrist and hand level", "Fracture: S72 Fracture of femur", "Fracture: S82 Fracture of lower leg including ankle", "Neurologic: G90 Disorders of autonomic nervous system", "Neurologic: G91 Hydrocephalus", "Neurologic: G93 Other disorders of brain", "Neurologic: G96 Other disorders of central nervous system", "Neurologic: G99 Other disorders of nervous system in diseases classified elsewhere", "MSK: M95.0 Acquired deformity of nose", "MSK: M95.2 Other acquired deformity of head", "MSK: M95.3 Other acquired deformity of neck", "MSK: M95.8 Other specified acquired deformities", "MSK: M95.9 Acquired deformity, unspecified", "CHF: I50.2 Systolic (congestive) heart failure", "CHF: I50.21 Acute systolic (congestive) heart failure", "CHF: I50.22 Chronic systolic (congestive) heart failure", "CHF: I50.23 Acute on chronic systolic (congestive) heart failure", "CHF: I50.9 Heart failure, unspecified"] },
+      options: ["N/A - no qualifying Recovery at Home diagnosis", "Pneumonia: J09 Influenza due to identified novel influenza virus", "Pneumonia: J12 Viral pneumonia, not elsewhere classified", "Pneumonia: J13 Pneumonia due to Streptococcus pneumoniae", "Pneumonia: J14 Pneumonia due to Haemophilus influenzae", "Pneumonia: J15 Bacterial pneumonia, not elsewhere classified", "Pneumonia: J18.9 Pneumonia, unspecified organism", "Urologic: N30 Cystitis", "Urologic: N31 Neuromuscular dysfunction of bladder", "Urologic: N32 Other disorders of bladder", "Urologic: N34 Urethritis and urethral syndrome", "Urologic: N35 Urethral stricture", "Urologic: N39.0 Urinary tract infection, site not specified", "Urologic: N39.3 Stress incontinence", "Fracture: S32 Fracture of lumbar spine and pelvis", "Fracture: S42 Fracture of forearm", "Fracture: S62 Fracture of wrist and hand level", "Fracture: S72 Fracture of femur", "Fracture: S82 Fracture of lower leg including ankle", "Neurologic: G90 Disorders of autonomic nervous system", "Neurologic: G91 Hydrocephalus", "Neurologic: G93 Other disorders of brain", "Neurologic: G96 Other disorders of central nervous system", "Neurologic: G99 Other disorders of nervous system in diseases classified elsewhere", "MSK: M95.0 Acquired deformity of nose", "MSK: M95.2 Other acquired deformity of head", "MSK: M95.3 Other acquired deformity of neck", "MSK: M95.8 Other specified acquired deformities", "MSK: M95.9 Acquired deformity, unspecified", "CHF: I50.2 Systolic (congestive) heart failure", "CHF: I50.21 Acute systolic (congestive) heart failure", "CHF: I50.22 Chronic systolic (congestive) heart failure", "CHF: I50.23 Acute on chronic systolic (congestive) heart failure", "CHF: I50.9 Heart failure, unspecified"] },
     dxPd: { q: "Qualifying diagnosis - (one per referral)", type: "DropDown", required: true,
       options: ["N/A - no qualifying diagnosis", "Pneumonia: J09 Influenza due to identified novel influenza virus", "Pneumonia: J12 Viral pneumonia, not elsewhere classified", "Pneumonia: J13 Pneumonia due to Streptococcus pneumoniae", "Pneumonia: J14 Pneumonia due to Haemophilus influenzae", "Pneumonia: J15 Bacterial pneumonia, not elsewhere classified", "Pneumonia: J18.9 Pneumonia, unspecified organism", "Urologic: N30 Cystitis", "Urologic: N31 Neuromuscular dysfunction of bladder", "Urologic: N32 Other disorders of bladder", "Urologic: N34 Urethritis and urethral syndrome", "Urologic: N35 Urethral stricture", "Urologic: N39.0 Urinary tract infection, site not specified", "Urologic: N39.3 Stress incontinence", "Fracture: S32 Fracture of lumbar spine and pelvis", "Fracture: S42 Fracture of forearm", "Fracture: S62 Fracture of wrist and hand level", "Fracture: S72 Fracture of femur", "Fracture: S82 Fracture of lower leg including ankle", "Neurologic: G90 Disorders of autonomic nervous system", "Neurologic: G91 Hydrocephalus", "Neurologic: G93 Other disorders of brain", "Neurologic: G96 Other disorders of central nervous system", "Neurologic: G99 Other disorders of nervous system in diseases classified elsewhere", "MSK: M95.0 Acquired deformity of nose", "MSK: M95.2 Other acquired deformity of head", "MSK: M95.3 Other acquired deformity of neck", "MSK: M95.8 Other specified acquired deformities", "MSK: M95.9 Acquired deformity, unspecified", "CHF: I50.2 Systolic (congestive) heart failure", "CHF: I50.21 Acute systolic (congestive) heart failure", "CHF: I50.22 Chronic systolic (congestive) heart failure", "CHF: I50.23 Acute on chronic systolic (congestive) heart failure", "CHF: I50.9 Heart failure, unspecified"] },
     conditions: { q: "Qualifying chronic condition(s) (Aetna 26-condition list — select all that apply)", type: "Multiple", required: true, list: "conditions" },
     supportNeeds: { q: "Support needs (select at least one)", type: "Multiple", required: true, list: "support" },
-    primaryNeed: { q: "Please choose the primary support need:", type: "DropDown", required: true, options: ["ADL: Bathing & personal hygiene", "ADL: Dressing & grooming", "ADL: Toileting & continence", "ADL: Transfer assistance (bed / chair)", "ADL: Ambulation & mobility", "ADL: Feeding assistance", "IADL: Meal preparation", "IADL: Medication reminders"] },
+    primaryNeed: { q: "Please choose the primary support need:", type: "DropDown", required: true, options: ["ADL: Bathing & personal hygiene", "ADL: Dressing & grooming", "ADL: Toileting & continence", "ADL: Transfer assistance (bed / chair)", "ADL: Ambulation & mobility", "ADL: Feeding assistance"] },
     secondaryNeeds: { q: "Please choose at least 1 secondary support need (must be different from primary selection):", type: "Multiple", required: true, list: "pcNeeds", notPrimary: true },
     notes: { q: "Notes for the THB coordinator (Language needs, mobility considerations, contact constraints, anything that helps land the first visit faster)", type: "Text" },
     adlNeeds: { q: "Support needs - activities of daily living (select at least two)", type: "Multiple", required: true, list: "adl", min: 2, rule: true, help: "Personal Care requires help with at least two ADLs." },
@@ -347,9 +349,9 @@ const CONFIG = {
   ],
 
   lists: {
-    conditions: [["N/A - no qualifying chronic condition (choose this one only when referring against a Recovery at Home Diagnosis instead)"], ["Anemia"], ["Autoimmune disorders"], ["Cancer"], ["Cardiovascular disorders"], ["Chronic alcohol use disorder and other substance use disorders (SUDs)"], ["Chronic and disabling mental health conditions"], ["Chronic conditions that impair vision, hearing (deafness), taste, touch and smell"], ["Chronic gastrointestinal disease"], ["Chronic heart failure"], ["Chronic kidney disease (CKD)"], ["Chronic lung disorders"], ["Chronic pain"], ["Conditions associated with cognitive impairment"], ["Conditions that require continued therapy services to maintain or retain functioning"], ["Conditions with functional challenges requiring similar services"], ["Dementia"], ["Diabetes mellitus"], ["HIV/AIDS"], ["Hyperlipidemia"], ["Hypertension"], ["Immunodeficiency and immunosuppressive disorders"], ["Neurologic disorders"], ["Overweight, obesity, and metabolic syndrome"], ["Post-organ transplantation care"], ["Severe hematologic disorders"], ["Stroke"]],
+    conditions: [["N/A - no qualifying chronic condition (choose this one only when referring against a Recovery at Home Diagnosis instead)"], ["Anemia"], ["Autoimmune disorders"], ["Cancer"], ["Cardiovascular disorders"], ["Chronic alcohol use disorder and other substance use disorders (SUDs)"], ["Chronic and disabling mental health conditions"], ["Chronic conditions that impair vision, hearing (deafness), taste, touch and smell"], ["Chronic gastrointestinal disease"], ["Chronic heart failure"], ["Chronic kidney disease (CKD)"], ["Chronic lung disorders"], ["Chronic pain"], ["Conditions associated with cognitive impairment"], ["Conditions that require continued therapy services"], ["Conditions with functional challenges"], ["Dementia"], ["Diabetes mellitus"], ["HIV/AIDS"], ["Hyperlipidemia"], ["Hypertension"], ["Immunodeficiency and immunosuppressive disorders"], ["Neurologic disorders"], ["Overweight, obesity, and metabolic syndrome"], ["Post-organ transplantation care"], ["Severe hematologic disorders"], ["Stroke"]],
     support: [["ADL: Bathing & personal hygiene"], ["ADL: Dressing & grooming"], ["ADL: Toileting & continence"], ["ADL: Transfer assistance (bed / chair)"], ["ADL: Ambulation & mobility"], ["ADL: Feeding assistance"], ["IADL: Meal preparation"], ["IADL: Medication reminders"], ["IADL: Light housekeeping"]],
-    pcNeeds: [["ADL: Bathing & personal hygiene"], ["ADL: Dressing & grooming"], ["ADL: Toileting & continence"], ["ADL: Transfer assistance (bed / chair)"], ["ADL: Ambulation & mobility"], ["ADL: Feeding assistance"], ["IADL: Meal preparation"], ["IADL: Medication reminders"]],
+    pcNeeds: [["ADL: Bathing & personal hygiene"], ["ADL: Dressing & grooming"], ["ADL: Toileting & continence"], ["ADL: Transfer assistance (bed / chair)"], ["ADL: Ambulation & mobility"], ["ADL: Feeding assistance"]],
     ssbci: [["Chronic Alcohol use disorder and other substance use disorders (SUDs)"], ["Chronic and disabling mental health conditions"], ["Chronic heart failure"], ["Chronic kidney disease"], ["Chronic lung disorders"], ["Dementia"], ["Neurologic disorders"]],
     iadl: [["Meal preparation"], ["Medication reminders"], ["Light housekeeping"], ["Laundry"], ["Errands & shopping"], ["Transportation assistance"], ["Companion care & supervision"], ["In-home safety assessment"], ["Other (describe in referral narrative)"]],
     adl: [["Bathing & personal hygiene"], ["Dressing & grooming"], ["Toileting & continence"], ["Transfer assistance (bed / chair)"], ["Ambulation & mobility"], ["Feeding assistance"]],
@@ -524,11 +526,11 @@ function homeView() {
   return `<div class="home">
     <h1>Welcome to Benefits Hub, ${esc(CONFIG.caseManager.first)}</h1>
     <form class="search" id="searchForm" role="search">
-      <label for="memberSearch" class="sr" hidden>Search by Member #</label>
-      <input id="memberSearch" placeholder="Search by Member #" value="${esc(S.search)}" autocomplete="off">
+      <label for="memberSearch" class="sr" hidden>Search by Aetna Member ID</label>
+      <input id="memberSearch" placeholder="Search by Aetna Member ID" value="${esc(S.search)}" autocomplete="off">
       <button type="submit" aria-label="Search">${ICONS.search}</button>
     </form>
-    ${q ? `<div class="results card"><div class="tscroll"><table><thead><tr><th>Member #</th><th>Name</th><th>Date of Birth</th><th>Plan</th></tr></thead><tbody>
+    ${q ? `<div class="results card"><div class="tscroll"><table><thead><tr><th>Aetna Member ID</th><th>Name</th><th>Date of Birth</th><th>Plan</th></tr></thead><tbody>
       ${hits.map((m) => `<tr class="click" data-open="${m.id}"><td>${m.id}</td><td>${esc(m.first)} ${esc(m.last)}</td><td>${fmt(m.dob)}</td><td>${esc(m.plan)}</td></tr>`).join("") || `<tr><td colspan="4" class="c">No members found for "${esc(S.search)}".</td></tr>`}
     </tbody></table></div></div>` : ""}
     <div class="trainees" aria-label="Training members">
@@ -543,7 +545,7 @@ function memberView(m) {
   const lastRef = [...m.referrals].sort((a, b) => b.received.localeCompare(a.received))[0];
   return `<div class="wrap">
     <h1 class="member">${esc(m.first)} ${esc(m.last)}</h1>
-    <div class="sub">Member #: ${m.id}</div>
+    <div class="sub">Aetna Member ID: ${m.id}</div>
     <div class="grid-member">
       <div class="stack">
         <section class="card"><h2>Overview</h2>
@@ -623,7 +625,7 @@ function expanded(m, r) {
     <div>
       <h3>Service Details (Ref ID ${r.id})</h3>
       <div class="kv">
-        <div class="k">Status</div><div class="v">${chip(r.status)} ${r.holdUntil ? `<span style="color:var(--ink-2);font-size:13.5px">Resumes ${r.holdUntil === "rah" ? "when Recovery at Home ends" : fmt(r.holdUntil)}</span>` : ""}</div>
+        <div class="k">Status</div><div class="v">${chip(r.status)} ${r.holdUntil ? `<span style="color:var(--ink-2);font-size:13.5px">Resumes ${r.holdUntil === "rah" ? "when Recovery at Home Program ends" : fmt(r.holdUntil)}</span>` : ""}</div>
         <div class="k">Source</div><div class="v">Benefits Hub</div>
         <div class="k">Service</div><div class="v">${esc(svc.name)}</div>
         <div class="k">Service Provider</div><div class="v">${esc(r.provider)}</div>
@@ -648,7 +650,7 @@ function expanded(m, r) {
         <div><span class="k">Date Accepted:</span><span>${r.status === "New" ? "-" : fmt(addDays(r.received, 1))}</span></div>
         <div><span class="k">Date Assigned:</span><span>${r.status === "New" ? "-" : fmt(addDays(r.received, 1))}</span></div>
         <div><span class="k">Date Declined:</span><span>-</span></div>
-        ${needsDischarge ? `<div class="newwrap"><span class="k">Date Discharged: ${nb("discharge")}</span><span>${r.discharge ? fmt(r.discharge) : `<button class="link" data-discharge="${r.id}" type="button">Record</button>`}</span></div>` : ""}
+        ${needsDischarge ? `<div class="newwrap"><span class="k">Date Discharged: ${nb("discharge")}</span><span>${r.discharge ? fmt(r.discharge) : "Entered by THB"}</span></div>` : ""}
         ${r.answers.careNeeded ? `<div><span class="k">Care needed:</span><span>${fmt(r.answers.careNeeded)}</span></div>` : ""}
       </div>
     </div>
@@ -672,7 +674,7 @@ function addView(m, authId) {
   const exp = previewExpiry(p, f);
   return `<div class="narrow">
     <div class="pagehead"><button class="back" data-back="${m.id}" aria-label="Back to member">${ICONS.back}</button>
-      <div><h1>Add Referral</h1><div class="sub">${esc(m.first)} ${esc(m.last)} | Member #: ${m.id}</div></div></div>
+      <div><h1>Add Referral</h1><div class="sub">${esc(m.first)} ${esc(m.last)} | Aetna Member ID: ${m.id}</div></div></div>
     <div class="ar-top">
       <section class="card"><h2>Authorization Information</h2>
         <div class="tscroll"><table><thead><tr><th>Auth ID</th><th>Client Program</th><th>Plan Code</th><th>Plan Option</th><th>Status</th><th>Expires</th></tr></thead>
@@ -685,7 +687,7 @@ function addView(m, authId) {
     </div>
     <section class="card" style="padding:22px 38px 28px">
       <div class="svc-title">Available Services for ${esc(m.first)} ${esc(m.last)} in ${esc(f.zip)} <button class="link" data-addr type="button">(change service address)</button></div>
-      ${openIHSPC ? `<div class="alert warn newwrap">${ICONS.info}<div>This member has an open Personal Care referral (#${openIHSPC.id}). Recovery at Home hours apply first: when you submit this referral, the personal care referral goes on hold and resumes when Recovery at Home ends. ${nb("pause", "Discovery")}</div></div>` : ""}
+      ${openIHSPC ? `<div class="alert warn newwrap">${ICONS.info}<div>This member has an open In-Home Support Personal Care Services referral (#${openIHSPC.id}). Recovery at Home Program hours apply first: when you submit this referral, the In-Home Support Personal Care Services referral goes on hold and resumes when the Recovery at Home Program referral ends. ${nb("pause", "Discovery")}</div></div>` : ""}
       <div class="filters">
         <div class="fld"><label class="float" for="catSel">Service Category</label><select id="catSel"><option>All Categories</option><option>${esc(svc.category)}</option></select></div>
         <div class="fld"><label class="float" for="svcSearch" ${f.svc ? "" : "hidden"}>Search For Services</label>
@@ -815,9 +817,9 @@ function onAddReferral(m, authId) {
   const p = CONFIG.programs[a.program];
   const b = balance(m, a);
   if (!p.topUp || b.remaining >= p.hours) return startAdd(m, authId);
-  dialog(`<h2>Does this member need a new post-discharge referral? ${nb("topUp")}</h2>
+  dialog(`<h2>Does this member need a new ${esc(p.label)} referral? ${nb("topUp")}</h2>
     <div class="body"><p style="margin-top:4px">${esc(m.first)} ${esc(m.last)} has <b>${b.remaining} of ${p.hours} hours</b> left on ${esc(p.label)}.</p>
-    <p>If the member needs a new post-discharge referral, their hours go back to <b>${p.hours}</b>. Leftover hours from the earlier discharge don't add on top.</p></div>
+    <p>If the member needs a new ${esc(p.label)} referral, their hours go back to <b>${p.hours}</b>. Leftover hours from the earlier discharge don't add on top.</p></div>
     <div class="acts">${b.remaining > 0 ? `<button class="btn btn-text" data-tu="no" type="button">No, use remaining ${b.remaining} hours</button>` : ""}<button class="btn btn-primary" data-tu="yes" type="button">Yes, new discharge</button></div>`, (el) => {
     el.querySelector('[data-tu="yes"]').onclick = () => { a.allowance += p.hours - b.remaining; a.topUps++; closeDialog(); toast(`Hours topped up to ${p.hours} for this new discharge.`); startAdd(m, authId); };
     el.querySelector('[data-tu="no"]') && (el.querySelector('[data-tu="no"]').onclick = () => { closeDialog(); startAdd(m, authId); });
@@ -831,10 +833,9 @@ function refMenu(btn) {
   const p = CONFIG.programs[r.program];
   const isOpen = OPEN.has(r.status);
   const items = btn.dataset.menu === "add"
-    ? [["note", "Add Note"], ["doc", "Add Document"],
-       ...(p.expiry === "dischargePlus30" && isOpen ? [["discharge", `Discharge date ${nb("discharge")}`]] : []),
+    ? [["doc", "Add Document"],
        ["narr", `Edit Referral Narrative ${nb("narrative")}`]]
-    : [["notes", "View Notes"], ["docs", "View Documents"], ["sdq", "View SDQ"], ["track", "Copy Tracking Link"]];
+    : [["notes", "View Notes"], ["docs", "View Documents"], ["sdq", "View SDQ"]];
   const menu = document.createElement("div");
   menu.className = "menu"; menu.setAttribute("role", "menu");
   menu.innerHTML = items.map(([k, t]) => `<button type="button" role="menuitem" data-act="${k}">${t}</button>`).join("");
@@ -923,7 +924,7 @@ function checkoutErrors() {
     }
     if (p.oncePerDx && it.answers.dx && !/^N\/A/.test(it.answers.dx)) {
       const hit = same.find((r) => r.answers.dx === it.answers.dx && r.received.slice(0, 4) === CONFIG.today.slice(0, 4));
-      if (hit) errs.push(`Auth ${it.auth}: Recovery at Home allows one referral per qualifying diagnosis per year. "${it.answers.dx.split(": ").pop()}" was already used on referral #${hit.id} in ${CONFIG.today.slice(0, 4)}.`);
+      if (hit) errs.push(`Auth ${it.auth}: Recovery at Home Program allows one referral per qualifying diagnosis per year. "${it.answers.dx.split(": ").pop()}" was already used on referral #${hit.id} in ${CONFIG.today.slice(0, 4)}.`);
     }
   });
   return errs;
@@ -1026,24 +1027,24 @@ function addressDialog() {
 
 /* ------------------------------ training guide ------------------------------ */
 const SCENARIOS = [
-  { t: "Refer a member to Recovery at Home", who: "TEST-1001", tile: "RAH60",
-    why: "Member has personal care and Recovery at Home on the same plan. Recovery at Home hours come first.",
-    steps: ["Search TEST-1001 and open the member.", "Select the Recovery at Home tile, then Add Referral.", "Pick the Recovery at Home service and answer the questions: point person, care needed date, a qualifying diagnosis, N/A for chronic conditions, support needs.", "Add to Cart (one item for the full 60 points), then Checkout and Confirm.", "Back on the member page, the personal care referral now shows On Hold.", "Expand the new referral and choose Add > Discharge date. The dialog shows the new expiration (discharge + 30 days) before you save."] },
+  { t: "Refer a member to Recovery at Home Program", who: "TEST-1001", tile: "RAH60",
+    why: "Member has In-Home Support Personal Care Services and Recovery at Home Program on the same plan. Recovery at Home Program hours come first.",
+    steps: ["Search TEST-1001 and open the member.", "Select the Recovery at Home Program tile, then Add Referral.", "Pick the Recovery at home - Aetna service and answer the questions: point person, anticipated discharge date, a qualifying diagnosis, N/A for chronic conditions, support needs.", "Add to Cart (one item for the full 60 points), then Checkout and Confirm.", "Back on the member page, the In-Home Support Personal Care Services referral now shows On Hold.", "The referral expires 30 days after submission until THB enters the actual discharge date. Then it expires 30 days after discharge."] },
   { t: "A second discharge in the same year", who: "TEST-1002", tile: "PD12",
-    why: "Group post-discharge gives 12 hours per discharge. The member used all 12 in January.",
-    steps: ["Open TEST-1002 and select In-Home Support Post-Discharge.", "Note Remaining is 0. Choose Add Referral.", "Answer Yes, new discharge. Hours go back to 12.", "Complete the questions and submit the referral (one item, 12 points). It expires 30 days after today."] },
+    why: "Group In-Home Support Post-Discharge gives 12 hours per discharge. The member used all 12 in January.",
+    steps: ["Open TEST-1002 and select In-Home Support Post-Discharge.", "Note Remaining is 0. Choose Add Referral.", "Answer Yes, new discharge. Hours go back to 12.", "Complete the questions, including the discharge date, and submit the referral (one item, 12 points). It expires 30 days after today."] },
   { t: "Readmission during an open window", who: "TEST-1005", tile: "PD12",
     why: "Aetna's rule: a readmission closes the open referral as eligibility fail, and a new referral is required.",
-    steps: ["Open TEST-1005 and select In-Home Support Post-Discharge. The open referral has 7 unused hours, and Remaining is 0.", "Choose Add Referral and answer Yes, new discharge. Hours go back to 12.", "Complete the questions and add the referral to the cart. The cart says the open referral will close as Eligibility Failed and its unused hours expire.", "Checkout and Confirm. The old referral shows Eligibility Failed, and its 7 unused hours don't come back."] },
-  { t: "Companion care: one referral per quarter", who: "TEST-1003", tile: "CC40",
-    why: "Companion care is 40 hours per calendar quarter and expires at quarter end.",
-    steps: ["Open TEST-1003 and select Companion Care. The open Q1 referral expires 3/31/2027.", "Choose Add Referral, answer the questions, and select Add to Cart.", "Benefits Hub stops it with Insufficient points: the Q1 referral already used the full 40-point allotment. One Companion Care referral per quarter; try again from April 1."] },
-  { t: "Recovery at Home: once per diagnosis", who: "TEST-1004", tile: "RAH60",
+    steps: ["The member was readmitted and has now been discharged again. Open TEST-1005 and select In-Home Support Post-Discharge. The open referral has 7 unused hours, and Remaining is 0.", "Choose Add Referral and answer Yes, new discharge. Hours go back to 12.", "Complete the questions and add the referral to the cart. The cart says the open referral will close as Eligibility Failed and its unused hours expire.", "Checkout and Confirm. The old referral shows Eligibility Failed, and its 7 unused hours don't come back."] },
+  { t: "Companion Care: one active referral per quarter", who: "TEST-1003", tile: "CC40",
+    why: "Companion Care is 40, 45, or 50 hours per calendar quarter, depending on the plan (this member has 40), and expires at quarter end.",
+    steps: ["Open TEST-1003 and select Companion Care. The open Q1 referral expires 3/31/2027.", "Choose Add Referral, answer the questions, and select Add to Cart.", "Benefits Hub stops it with Insufficient points: the Q1 referral already used the full 40-point allotment. One active Companion Care referral per quarter; try again from April 1."] },
+  { t: "Recovery at Home Program: once per diagnosis", who: "TEST-1004", tile: "RAH60",
     why: "60 hours per qualifying diagnosis per year. This member already had a pneumonia (J18.9) referral in February.",
-    steps: ["Open TEST-1004 and select Recovery at Home. Answer Yes, new discharge.", "Choose diagnosis J18.9 and check out. Checkout fails and names the diagnosis.", "Remove the cart item, start again with a different diagnosis such as S72 (fracture of femur), and it goes through."] },
+    steps: ["Open TEST-1004 and select Recovery at Home Program. Answer Yes, new discharge.", "Choose diagnosis J18.9 and check out. Checkout fails and names the diagnosis.", "Remove the cart item, start again with a different diagnosis such as S72 (fracture of femur), and it goes through."] },
   { t: "Keep the referral up to date", who: "TEST-1001", tile: "IHSPC80",
     why: "Everyday actions on an existing referral.",
-    steps: ["Open TEST-1001, select Personal Care and expand the referral.", "Edit the Referral Narrative (250 characters).", "Add > Add Document to attach POA paperwork.", "View > Copy Tracking Link to share status with the family.", "In Overview, add the member's email address."] },
+    steps: ["Open TEST-1001, select In-Home Support Personal Care Services and expand the referral.", "Edit the Referral Narrative (250 characters).", "Add > Add Document to attach POA paperwork.", "In Overview, add the member's email address."] },
 ];
 function openGuide() {
   const el = document.createElement("aside");
@@ -1066,6 +1067,7 @@ function openGuide() {
 
 $("#logoBtn").onclick = () => go({ name: "home" });
 $("#cartBtn").onclick = () => go({ name: "cart" });
+$("#homeBtn").onclick = () => go({ name: "home" });
 
 S = buildState();
 render();
@@ -1075,11 +1077,11 @@ const NOTE_TYPES = ["Visit Scheduled Within 1 Week", "Visit Scheduled Within 2 W
 
 /* Added by the training team: the SME mock has no "create" scenario for these two benefits. */
 SCENARIOS.push(
-  { t: "Create a Personal Care referral", who: "TEST-1002", tile: "IHSPC80",
-    why: "Personal Care is help with activities of daily living at home, 80 hours for the year on this plan. This member has no Personal Care referral yet.",
-    steps: ["Search TEST-1002 and select Personal Care.", "Choose Add Referral and select the Personal Care service.", "Answer the questions: best number, point person, a primary support need and at least one different secondary need. Care interest and notes are optional.", "Add to Cart (one item for the full allotment), then Checkout and Confirm.", "The new referral expires on 12/31/2027, the end of the plan year."] },
+  { t: "Create an In-Home Support Personal Care Services referral", who: "TEST-1002", tile: "IHSPC80",
+    why: "In-Home Support Personal Care Services is help with activities of daily living at home, 80 hours for the year on this plan. This member has no referral for it yet.",
+    steps: ["Search TEST-1002 and select In-Home Support Personal Care Services.", "Choose Add Referral and select the Personal Care service.", "Answer the questions: best number, point person, a primary ADL and at least one different secondary ADL. Care interest and notes are optional.", "Add to Cart (one item for the full allotment), then Checkout and Confirm.", "The new referral expires on 12/31/2027, the end of the plan year."] },
   { t: "Create a Companion Care referral", who: "TEST-1006", tile: "CC40",
-    why: "Companion Care is for members who live in a partner facility, up to 40 hours per calendar quarter. This member has no Companion Care referral yet.",
+    why: "Companion Care is for members who live in a partner facility, 40, 45, or 50 hours per calendar quarter depending on the plan (this member has 40). This member has no Companion Care referral yet.",
     steps: ["Search TEST-1006 and select Companion Care.", "Choose Add Referral and select the Companion Care service.", "Answer the six facility questions and choose at least one SSBCI chronic condition. Every question is required.", "Add to Cart (one item for the full allotment), then Checkout and Confirm.", "The new referral expires on 3/31/2027, the end of Q1 2027."] }
 );
 

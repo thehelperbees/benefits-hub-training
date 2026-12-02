@@ -12,7 +12,7 @@ window.GuideKit = function (o) {
     var L = H.TM.CONFIG.lists, first = function (l, n) { return L[l].slice(0, n).map(function (x) { return x[0]; }); };
     var map = {
       bestNumber: '555-0111', pp1_name: 'Pat Sample', pp1_rel: 'Point of Contact (POC) / family', pp1_phi: 'Yes - PHI may be shared',
-      hospital: 'Sample Regional Hospital', anticipatedDischarge: '2027-03-11', careNeeded: '2027-03-12',
+      hospital: 'Sample Regional Hospital', anticipatedDischarge: '2027-03-11', dischargeDate: '2027-03-09', careNeeded: '2027-03-12',
       facility: 'Sample Partner Facility', facilityContact: 'Jordan Sample, Activities Director', facilityPhone: '555-0150, sample@example.test',
       prefDates: 'Any weekday next week', prefTimes: 'Mornings between 9 and 11 AM', facilityRules: 'Visitors check in at the front desk. Visiting hours are 9 AM to 5 PM.'
     };
@@ -52,8 +52,10 @@ window.GuideKit = function (o) {
 
   /* fill any still-empty answers with samples, for question groups 0..upTo. upTo >= GROUPS.length also sets the hours. */
   K.fill = function (H, upTo) {
-    var f = S(H).form, a = f.answers;
+    var f = S(H).form, a = f.answers, C = H.TM.CONFIG, p = C.programs[PROG];
+    var svcQs = (C.services[typeof f.svc === 'string' ? f.svc : p.service] || {}).sdqs || [];
     for (var g = 0; g <= upTo && g < GROUPS.length; g++) GROUPS[g].forEach(function (k) {
+      if (C.sdqs[k] && svcQs.indexOf(k) < 0) return;   /* this service doesn't ask it (e.g. Post Discharge asks Discharge date, not Anticipated) */
       var v = a[k]; if (!v || (Array.isArray(v) && !v.length)) { var sv = K.sample(H, k); if (sv !== undefined) a[k] = sv; }
     });
     if (upTo >= GROUPS.length && !f.qty) f.qty = QTY;

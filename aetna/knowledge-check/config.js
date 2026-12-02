@@ -4,7 +4,7 @@
    `say` = narration script. */
 (function () {
   function pcSecondaryOk(a) { var s = a.secondaryNeeds; return !!(s && s.some(function (x) { return x !== a.primaryNeed; })); }
-  var contact = ['bestNumber', 'pp1_name', 'pp1_rel', 'pp1_phi'], dates = ['hospital', 'anticipatedDischarge', 'careNeeded'];
+  var contact = ['bestNumber', 'pp1_name', 'pp1_rel', 'pp1_phi'], dates = ['hospital', 'anticipatedDischarge', 'dischargeDate', 'careNeeded'];
   var R = GuideKit({ member: 'TEST-1001', program: 'RAH60', qty: 60, groups: [contact, dates, ['dx', 'conditions'], ['supportNeeds']] });
   var B = GuideKit({ member: 'TEST-1005', program: 'PD12', qty: 12, groups: [contact, dates, ['dxPd', 'conditions'], ['supportNeeds']] });
   var P = GuideKit({ member: 'TEST-1002', program: 'IHSPC80', qty: 80, groups: [contact, ['primaryNeed', 'secondaryNeeds']] });
@@ -58,7 +58,7 @@
   function dischargeTarget(H, doc) {
     if (doc.querySelector('#dDate')) return doc.querySelector('#dDate').value ? doc.querySelector('#saveD') : doc.querySelector('#dDate');
     if (doc.querySelector('.menu [data-act="discharge"]')) return doc.querySelector('.menu [data-act="discharge"]');
-    if (S(H).tile[R.MID] !== H.authId(R.MID, 'RAH60')) return doc.querySelector('.tile[title="Recovery at Home"]');
+    if (S(H).tile[R.MID] !== H.authId(R.MID, 'RAH60')) return doc.querySelector('.tile[title="Recovery at Home Program"]');
     if (S(H).expanded !== rahRef(H).id) return doc.querySelector('[data-expand]');
     return doc.querySelector('.actbtn.add'); }
   function dischargeTag(H) {
@@ -69,46 +69,16 @@
     return 'Select Add'; }
 
   var Q = [
-    { eyebrow: 'Recovery at Home', q: 'You submit a Recovery at Home referral for a member who has an open Personal Care referral. What happens to the Personal Care referral?',
-      opts: ['It is closed as Eligibility Failed.', 'It goes On Hold, and resumes when Recovery at Home ends.', 'It keeps running alongside Recovery at Home.', 'Its unused hours move to the Recovery at Home referral.'], ok: 1,
-      explain: 'Recovery at Home hours apply first. The Personal Care referral goes on hold automatically and resumes when Recovery at Home ends. You do not need to do anything.',
-      say: 'Question one. You submit a Recovery at Home referral for a member who has an open personal care referral. What happens to the personal care referral?' },
-    { eyebrow: 'Recovery at Home', q: 'A Recovery at Home referral was submitted on March 2, and no discharge date has been recorded. When does it expire?',
-      opts: ['30 days after submission, on April 1.', '30 days after the anticipated discharge date.', 'At the end of the quarter, on March 31.', 'On December 31.'], ok: 0,
-      explain: 'Until a discharge date is recorded, a Recovery at Home referral expires 30 days after submission, and never later than 12/31. When the discharge date is recorded, it moves to 30 days after discharge.',
-      say: 'Question two. A Recovery at Home referral was submitted on March 2, and no discharge date has been recorded. When does it expire?' },
-    { eyebrow: 'Recovery at Home', q: 'Where do you record a discharge date, and on which referrals does that option appear?',
-      opts: ['Under View, on every referral.', 'In the member\'s Overview, on every referral.', 'Under Add > Discharge date, on Recovery at Home referrals only.', 'Under Add > Discharge date, on Post-Discharge referrals only.'], ok: 2,
-      explain: 'Discharge date is under the Add menu and appears on Recovery at Home referrals only. It stays in the menu so the date can be corrected later. Benefits Hub blocks a date that would make the referral already expired.',
-      say: 'Question three. Where do you record a discharge date, and on which referrals does that option appear?' },
-    { eyebrow: 'Post-Discharge', q: 'A member has used all 12 post-discharge hours and has a new discharge. Benefits Hub asks, "Does this member need a new post-discharge referral?" What do you answer?',
-      opts: ['Close the old referral first, then answer.', 'Yes, new discharge. Hours go back to 12, and leftover hours do not add on top.', 'No, use remaining hours.', 'Neither. Submit a Zendesk ticket.'], ok: 1,
-      explain: 'Answer Yes, new discharge. The hours go back to 12 for the new discharge. When no hours are left, the option to use remaining hours is hidden.',
-      say: 'Question four. A member has used all 12 post-discharge hours and has a new discharge. Benefits Hub asks whether this member needs a new post-discharge referral. What do you answer?' },
-    { eyebrow: 'Post-Discharge', q: 'A member is readmitted while a post-discharge referral is still open. You submit the new referral. What happens to the old one?',
-      opts: ['It stays open next to the new one.', 'You must close it yourself before you submit.', 'It is marked Completed, and the unused hours return to the member.', 'Benefits Hub closes it as Eligibility Failed. Its unused hours expire.'], ok: 3,
-      explain: 'You do not close the old referral. The cart warns you, and when you submit, Benefits Hub closes it as Eligibility Failed. Its unused hours expire and do not go back to the member.',
-      say: 'Question five. A member is readmitted while a post-discharge referral is still open. You submit the new referral. What happens to the old one?' },
-    { eyebrow: 'Personal Care', q: 'What does a Personal Care referral require for support needs?',
-      opts: ['A primary support need and at least one different secondary need.', 'At least one ADL. Everything else is optional.', 'All six ADLs.', 'Nothing. Support needs are optional.'], ok: 0,
-      explain: 'Personal Care asks for one primary support need and at least one secondary need, which must be different from the primary. So every Personal Care referral records at least two different needs.',
-      say: 'Question six. What does a personal care referral require for support needs?' },
-    { eyebrow: 'Companion Care', q: 'Which statement about Companion Care is true?',
-      opts: ['A member can have one referral per month, and the facility questions are optional.', 'The facility questions are required, but the SSBCI condition is optional.', 'A member can have several referrals in a quarter if the hours add up to 40 or fewer.', 'A member can have one referral per calendar quarter. Every facility question is required, and at least one SSBCI chronic condition must be chosen.'], ok: 3,
-      explain: 'Companion Care allows one referral per member per calendar quarter, and that referral uses the full 40-point allotment, so a second one is stopped. All six facility questions are required open text, and at least one SSBCI condition must be chosen.',
-      say: 'Question seven. Which statement about companion care is true?' },
-    { eyebrow: 'Service address', q: 'Care will take place at a relative\'s home, not the address on file. When and how do you set that address?',
-      opts: ['After checkout, by editing the referral.', 'By updating the address in the member\'s Overview.', 'On Add Referral, select (change service address) and enter it before you add to cart.', 'In the referral narrative.'], ok: 2,
-      explain: 'Use (change service address) on the Add Referral page, before you add to cart. You cannot edit the address on the checkout screen, and the member\'s address on file does not change. After checkout the address cannot be edited, and any change then takes a Zendesk ticket.',
-      say: 'Question eight. Care will take place at a relative\'s home, not the address on file. When and how do you set that address?' },
-    { eyebrow: 'Notes', q: 'You add a note to a referral because a provider has not responded. What happens?',
-      opts: ['The provider is notified.', 'The note is recorded on the referral, but it does not alert The Helper Bees. If something needs action, submit a Zendesk ticket.', 'The Helper Bees are alerted right away.', 'The referral is escalated automatically.'], ok: 1,
-      explain: 'Notes record information within the referral. Adding a note does not alert The Helper Bees. If something needs action, submit a Zendesk ticket.',
-      say: 'Question nine. You add a note to a referral because a provider has not responded. What happens?' },
-    { eyebrow: 'Recovery at Home & Post-Discharge', q: 'On a Recovery at Home or Post-Discharge referral, the qualifying diagnosis and the chronic conditions questions both offer an N/A option. Which is correct?',
-      opts: ['Choose N/A for both when you are not sure.', 'Both questions are required, and only one can be N/A. Choose a real diagnosis or at least one real chronic condition.', 'Only the diagnosis question is required.', 'Leave both blank and explain in the narrative.'], ok: 1,
-      explain: 'Both questions are required, and a referral must be based on something real: a qualifying diagnosis (Recovery at Home service) or at least one chronic condition (Post Discharge service). Choose N/A for one of them, never for both.',
-      say: 'Question ten. Which statement about the diagnosis and chronic conditions questions is correct?' }
+    { eyebrow: 'Recovery at Home Program', q: 'You submit a Recovery at Home Program referral for a member who has an open In-Home Support Personal Care Services referral. What happens to the In-Home Support Personal Care Services referral?', opts: ['It is closed as Eligibility Failed.', 'It goes On Hold, and resumes when the Recovery at Home Program referral ends.', 'It keeps running alongside the Recovery at Home Program referral.', 'Its unused hours move to the Recovery at Home Program referral.'], ok: 1, explain: 'Recovery at Home Program hours apply first. The In-Home Support Personal Care Services referral goes on hold automatically and resumes when the Recovery at Home Program referral ends. You do not need to do anything.', say: 'Question one. You submit a Recovery at Home Program referral for a member who has an open In-Home Support Personal Care Services referral. What happens to the In-Home Support Personal Care Services referral?' },
+    { eyebrow: 'Recovery at Home Program', q: 'A Recovery at Home Program referral was submitted on March 2, and THB has not entered the actual discharge date yet. When does it expire?', opts: ['30 days after submission, on April 1.', '30 days after the anticipated discharge date.', 'At the end of the quarter, on March 31.', 'On December 31.'], ok: 0, explain: 'Until THB enters the actual discharge date, a Recovery at Home Program referral expires 30 days after submission, and never later than 12/31. Once THB enters the actual discharge date, it moves to 30 days after discharge.', say: 'Question two. A Recovery at Home Program referral was submitted on March 2, and the actual discharge date has not been entered yet. When does it expire?' },
+    { eyebrow: 'Recovery at Home Program', q: 'Who enters the actual discharge date on a Recovery at Home Program referral?', opts: ['The case manager, under Add > Discharge date, after the member goes home.', 'The case manager, by editing the anticipated discharge date.', 'The Helper Bees, after contacting the member. The referral then expires 30 days after discharge.', 'No one. The anticipated discharge date sets the expiration.'], ok: 2, explain: 'You enter the anticipated discharge date when you submit the referral. The Helper Bees confirm the actual discharge date with the member and enter it. That date moves the expiration to 30 days after discharge. You do not enter it yourself.', say: 'Question three. Who enters the actual discharge date on a Recovery at Home Program referral?' },
+    { eyebrow: 'In-Home Support Post-Discharge', q: 'A member has used all 12 In-Home Support Post-Discharge hours and has a new discharge. Benefits Hub asks, "Does this member need a new In-Home Support Post-Discharge referral?" What do you answer?', opts: ['Close the old referral first, then answer.', 'Yes, new discharge. Hours go back to 12, and leftover hours do not add on top.', 'No, use remaining hours.', 'Neither. Submit a Zendesk ticket.'], ok: 1, explain: 'Answer Yes, new discharge. The hours go back to 12 for the new discharge. When no hours are left, the option to use remaining hours is hidden.', say: 'Question four. A member has used all 12 In-Home Support Post-Discharge hours and has a new discharge. Benefits Hub asks whether this member needs a new referral. What do you answer?' },
+    { eyebrow: 'In-Home Support Post-Discharge', q: 'A member was readmitted while an In-Home Support Post-Discharge referral was still open, and has now been discharged again. You submit the new referral. What happens to the old one?', opts: ['It stays open next to the new one.', 'You must close it yourself before you submit.', 'It is marked Completed, and the unused hours return to the member.', 'Benefits Hub closes it as Eligibility Failed. Its unused hours expire.'], ok: 3, explain: 'You do not close the old referral. The cart warns you, and when you submit, Benefits Hub closes it as Eligibility Failed. Its unused hours expire and do not go back to the member.', say: 'Question five. A member was readmitted while an In-Home Support Post-Discharge referral was still open, and has now been discharged again. You submit the new referral. What happens to the old one?' },
+    { eyebrow: 'In-Home Support Personal Care Services', q: 'What does an In-Home Support Personal Care Services referral require for support needs?', opts: ['A primary ADL and at least one different secondary ADL, so at least two ADLs.', 'At least one ADL. Everything else is optional.', 'All six ADLs.', 'Nothing. Support needs are optional.'], ok: 0, explain: 'The member must need help with at least two activities of daily living (ADLs). In-Home Support Personal Care Services asks for one primary ADL and at least one secondary ADL, which must be different from the primary.', say: 'Question six. What does an In-Home Support Personal Care Services referral require for support needs?' },
+    { eyebrow: 'Companion Care', q: 'Which statement about Companion Care is true?', opts: ['A member can have one referral per month, and the facility questions are optional.', 'The facility questions are required, but the SSBCI condition is optional.', 'A member can have several active referrals in a quarter if the hours add up to their plan\'s allotment.', 'A member can have one active referral per calendar quarter. Every facility question is required, and at least one SSBCI chronic condition must be chosen.'], ok: 3, explain: 'Companion Care allows one active referral per member per calendar quarter, and that referral uses the plan\'s full quarterly allotment (40, 45, or 50 hours, depending on the plan), so a second one is stopped. All six facility questions are required open text, and at least one SSBCI condition must be chosen.', say: 'Question seven. Which statement about Companion Care is true?' },
+    { eyebrow: 'Service address', q: 'Care will take place at a relative\'s home, not the address on file. When and how do you set that address?', opts: ['After checkout, by editing the referral.', 'By updating the address in the member\'s Overview.', 'On Add Referral, select (change service address) and enter it before you add to cart.', 'In the referral narrative.'], ok: 2, explain: 'Use (change service address) on the Add Referral page, before you add to cart. You cannot edit the address on the checkout screen, and the member\'s address on file does not change. After checkout the address cannot be edited, and any change then takes a Zendesk ticket.', say: 'Question eight. Care will take place at a relative\'s home, not the address on file. When and how do you set that address?' },
+    { eyebrow: 'Notes', q: 'You add a note to a referral because a provider has not responded. What happens?', opts: ['The provider is notified.', 'The note is recorded on the referral, but it does not alert The Helper Bees. If something needs action, submit a Zendesk ticket.', 'The Helper Bees are alerted right away.', 'The referral is escalated automatically.'], ok: 1, explain: 'Notes record information within the referral. Adding a note does not alert The Helper Bees. If something needs action, submit a Zendesk ticket.', say: 'Question nine. You add a note to a referral because a provider has not responded. What happens?' },
+    { eyebrow: 'Recovery at Home Program & In-Home Support Post-Discharge', q: 'On a Recovery at Home Program or In-Home Support Post-Discharge referral, the qualifying diagnosis and the chronic conditions questions both offer an N/A option. Which is correct?', opts: ['Choose N/A for both when you are not sure.', 'Both questions are required, and only one can be N/A. Choose a real diagnosis or at least one real chronic condition.', 'Only the diagnosis question is required.', 'Leave both blank and explain in the narrative.'], ok: 1, explain: 'Both questions are required, and a referral must be based on something real: a qualifying diagnosis (Recovery at Home Program) or at least one chronic condition (In-Home Support Post-Discharge). Choose N/A for one of them, never for both.', say: 'Question ten. Which statement about the diagnosis and chronic conditions questions is correct?' }
   ];
   var quizScreens = Q.map(function (q, n) {
     return { t: 'quiz', eyebrow: q.eyebrow, q: q.q, opts: q.opts.map(function (o, k) { return { label: o, correct: k === q.ok }; }), explain: q.explain };   // questions read on screen (no narration clip per question)
@@ -139,23 +109,23 @@
       { t: 'intro', eyebrow: 'Put it all together', h: 'Four scenarios, then a quiz',
         sub: 'In each scenario you will do the task in Benefits Hub yourself. The screens stay in front of you, and the pointer stays off. If you get stuck, select <b>Need a hint</b>. The forms are partly filled in, so the test is about the decisions, not the typing.',
         cards: [
-          { n: 1, b: 'Recovery at Home', s: 'Refer a member who is in the hospital, then record the discharge date.' },
-          { n: 2, b: 'Post-Discharge', s: 'Handle a readmission while a referral is open.' },
-          { n: 3, b: 'Personal Care', s: 'Set up care at a different address, with the right support needs.' },
+          { n: 1, b: 'Recovery at Home Program', s: 'Refer a member who is still in the hospital.' },
+          { n: 2, b: 'In-Home Support Post-Discharge', s: 'Handle a readmission while a referral is open.' },
+          { n: 3, b: 'In-Home Support Personal Care Services', s: 'Set up care at a different address, with the right support needs.' },
           { n: 4, b: 'Companion Care', s: 'Answer the facility questions for a member who lives in a partner facility.' }],
         au: 'kc_02_intro.mp3',
         say: 'Here\'s how this works. You\'ll handle four scenarios, one for each benefit. In each one, you do the task in Benefits Hub yourself, and the pointer stays off, so it\'s up to you to decide where to click. If you get stuck, select Need a hint, and the pointer will appear. Using a hint doesn\'t affect your result. The forms are partly filled in for you, so the point isn\'t typing. It\'s the decisions: which benefit, which choices, and what to watch for.' },
 
       /* ---------- Scenario 1: Recovery at Home ---------- */
-      { id: 's1-start', blind: true, label: 'Scenario 1 of 4 · Task 1 of 4', kicker: 'Scenario 1 · Recovery at Home', au: 'kc_03_s1_start.mp3',
+      { id: 's1-start', blind: true, label: 'Scenario 1 of 4 · Task 1 of 3', kicker: 'Scenario 1 · Recovery at Home Program', au: 'kc_03_s1_start.mp3',
         h: 'Start the referral',
         sub: '<b>TEST-1001</b> was just admitted to the hospital with pneumonia and will need help at home afterward. Find the member and start a referral for the benefit that fits. Stop when you reach the Add Referral page.',
         say: 'Scenario one. A member has just been admitted to the hospital with pneumonia, and the care team expects they\'ll need help at home afterward. Find the member, then start a referral for the benefit that fits. Stop when you reach the Add Referral page.',
         enter: function (H) { H.TM.reset(); H.TM.go({ name: 'home' }); },
-        target: startTarget(R, 'Recovery at Home'), tag: startTag(R),
+        target: startTarget(R, 'Recovery at Home Program'), tag: startTag(R),
         done: function (H) { var r = H.route(); return r.name === 'add' && r.id === R.MID && r.auth === H.authId(R.MID, 'RAH60'); } },
 
-      { id: 's1-service', blind: true, label: 'Scenario 1 of 4 · Task 2 of 4', kicker: 'Scenario 1 · Recovery at Home', au: 'kc_04_s1_service.mp3',
+      { id: 's1-service', blind: true, label: 'Scenario 1 of 4 · Task 2 of 3', kicker: 'Scenario 1 · Recovery at Home Program', au: 'kc_04_s1_service.mp3',
         h: 'Choose the service and the diagnosis',
         sub: 'Choose the service, then the qualifying diagnosis: <b>pneumonia</b>. The other questions are filled in for you.',
         say: 'Choose the service, and then choose the qualifying diagnosis, which here is pneumonia. We\'ve filled in the other questions for you, so you can focus on those two.',
@@ -164,7 +134,7 @@
         tag: function (H) { return !(H.form() && H.form().svc) ? R.svcTag('Recovery at home - Aetna')(H) : 'Choose the diagnosis'; },
         done: function (H) { var f = H.form(); return !!(f && f.svc && f.svc !== 'PD' && /^Pneumonia/.test(f.answers.dx || '')); } },
 
-      { id: 's1-submit', blind: true, label: 'Scenario 1 of 4 · Task 3 of 4', kicker: 'Scenario 1 · Recovery at Home', au: 'kc_05_s1_submit.mp3',
+      { id: 's1-submit', blind: true, label: 'Scenario 1 of 4 · Task 3 of 3', kicker: 'Scenario 1 · Recovery at Home Program', au: 'kc_05_s1_submit.mp3',
         h: 'Add to cart and submit',
         sub: 'Check the order details (one item, <b>60</b> points), then add to cart, check out, and confirm.',
         say: 'Check the order details. It\'s one item for the full sixty points. Then add the referral to the cart, check out, and confirm.',
@@ -172,24 +142,15 @@
         target: finishTarget, tag: finishTag,
         done: function (H) { var r = R.newRef(H); return R.submittedDone(H) && !!r && r.hours === 60; } },
 
-      { id: 's1-discharge', blind: true, label: 'Scenario 1 of 4 · Task 4 of 4', kicker: 'Scenario 1 · Recovery at Home', au: 'kc_06_s1_discharge.mp3',
-        h: 'Record the discharge date',
-        sub: 'A few days later, the member goes home on <b>3/8/2027</b>. Record the discharge date on the referral.',
-        say: 'A few days later, the member goes home. They were discharged on March eighth. Record that on the referral. Think about where that option lives, and which benefit it applies to.',
-        enter: function (H) { ensureRah(H); },
-        target: dischargeTarget, tag: dischargeTag,
-        done: function (H) { return rahRef(H).discharge === '2027-03-08'; } },
-
-      /* ---------- Scenario 2: Post Discharge readmission ---------- */
-      { id: 's2-start', blind: true, label: 'Scenario 2 of 4 · Task 1 of 2', kicker: 'Scenario 2 · Post-Discharge', au: 'kc_07_s2_start.mp3',
+      { id: 's2-start', blind: true, label: 'Scenario 2 of 4 · Task 1 of 2', kicker: 'Scenario 2 · In-Home Support Post-Discharge', au: 'kc_07_s2_start.mp3',
         h: 'Start the new referral',
-        sub: '<b>TEST-1005</b> has an open post-discharge referral and was just <b>readmitted</b> to the hospital. They will need help again after this discharge. Open the member and start a new referral for the benefit that fits. Answer any prompt that appears. Stop when you reach the Add Referral page.',
-        say: 'Scenario two. This member has an open post-discharge referral, and was just readmitted to the hospital. They\'ll need help again after this discharge. Open the member, and start a new referral for the benefit that fits. If a question appears along the way, answer it based on what you\'ve learned. Stop when you reach the Add Referral page.',
+        sub: '<b>TEST-1005</b> had an open In-Home Support Post-Discharge referral, was <b>readmitted</b> to the hospital, and has now been <b>discharged again</b>. They need help at home. Open the member and start a new referral for the benefit that fits. Answer any prompt that appears. Stop when you reach the Add Referral page.',
+        say: 'Scenario two. This member had an open In-Home Support Post-Discharge referral, went back into the hospital, and has now been discharged again. They need help at home. Open the member, and start a new referral for the benefit that fits. If a question appears along the way, answer it based on what you\'ve learned. Stop when you reach the Add Referral page.',
         enter: function (H) { H.TM.reset(); H.TM.go({ name: 'home' }); },
         target: startTarget(B, 'In-Home Support Post-Discharge'), tag: startTag(B),
         done: function (H) { var r = H.route(); return r.name === 'add' && r.id === B.MID && r.auth === H.authId(B.MID, 'PD12') && (B.auth(H).topUps || 0) >= 1; } },
 
-      { id: 's2-submit', blind: true, label: 'Scenario 2 of 4 · Task 2 of 2', kicker: 'Scenario 2 · Post-Discharge', au: 'kc_08_s2_submit.mp3',
+      { id: 's2-submit', blind: true, label: 'Scenario 2 of 4 · Task 2 of 2', kicker: 'Scenario 2 · In-Home Support Post-Discharge', au: 'kc_08_s2_submit.mp3',
         h: 'Submit the new referral',
         sub: 'The questions are filled in for you. Add to cart, and read the cart notice. Then check out and confirm.',
         say: 'The questions are filled in, so go straight to the cart. Add the referral to the cart, and read the cart carefully before you check out, because there\'s something in there worth noticing. Then check out and confirm.',
@@ -198,15 +159,15 @@
         done: B.submittedDone },
 
       /* ---------- Scenario 3: Personal Care, different address ---------- */
-      { id: 's3-start', blind: true, label: 'Scenario 3 of 4 · Task 1 of 3', kicker: 'Scenario 3 · Personal Care', au: 'kc_09_s3_start.mp3',
+      { id: 's3-start', blind: true, label: 'Scenario 3 of 4 · Task 1 of 3', kicker: 'Scenario 3 · In-Home Support Personal Care Services', au: 'kc_09_s3_start.mp3',
         h: 'Start the referral',
         sub: '<b>TEST-1002</b> needs help with <b>bathing</b> and <b>dressing</b>. Find the member and start a referral for the benefit that fits. Stop when you reach the Add Referral page.',
         say: 'Scenario three. This member needs help with bathing and dressing. Find the member, and start a referral for the benefit that fits. Stop when you reach the Add Referral page.',
         enter: function (H) { H.TM.reset(); H.TM.go({ name: 'home' }); },
-        target: startTarget(P, 'Personal Care'), tag: startTag(P),
+        target: startTarget(P, 'In-Home Support Personal Care Services'), tag: startTag(P),
         done: function (H) { var r = H.route(); return r.name === 'add' && r.id === P.MID && r.auth === H.authId(P.MID, 'IHSPC80'); } },
 
-      { id: 's3-address', blind: true, label: 'Scenario 3 of 4 · Task 2 of 3', kicker: 'Scenario 3 · Personal Care', au: 'kc_10_s3_address.mp3',
+      { id: 's3-address', blind: true, label: 'Scenario 3 of 4 · Task 2 of 3', kicker: 'Scenario 3 · In-Home Support Personal Care Services', au: 'kc_10_s3_address.mp3',
         h: 'Set where care will take place',
         sub: 'For the next few weeks she is staying at her daughter\'s home: <b>12 Sample Road, Faketon, FL 33101</b>. Make sure care is set up at that address.',
         say: 'Here\'s a detail from the call: for the next few weeks, she\'s staying at her daughter\'s home, at twelve Sample Road, Faketon, Florida, three three one zero one. Make sure care is set up at that address.',
@@ -214,7 +175,7 @@
         target: addrTarget(P), tag: function (H) { return H.q('#saveAddr') ? 'Enter the new address' : 'Select to change'; },
         done: function (H) { var f = H.form(); return !!(f && /12 sample road/i.test(f.addr || '') && f.zip === '33101'); } },
 
-      { id: 's3-submit', blind: true, label: 'Scenario 3 of 4 · Task 3 of 3', kicker: 'Scenario 3 · Personal Care', au: 'kc_11_s3_submit.mp3',
+      { id: 's3-submit', blind: true, label: 'Scenario 3 of 4 · Task 3 of 3', kicker: 'Scenario 3 · In-Home Support Personal Care Services', au: 'kc_11_s3_submit.mp3',
         h: 'Answer the support needs and submit',
         sub: 'The contact questions are filled in. Choose the service, then record her support needs: <b>bathing</b> as the primary need and <b>dressing</b> as a secondary need. Then add to cart, check out, and confirm.',
         say: 'Now choose the service, and record her support needs: bathing as the primary need, and dressing as a secondary need. The contact questions are filled in. Then add the referral to the cart, check out, and confirm.',
