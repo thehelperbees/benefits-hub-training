@@ -298,7 +298,7 @@ const CONFIG = {
   programs: {
     IHSPC80: { label: "In-Home Support Personal Care Services", code: "Aetna-2027_IHSPC_80", hours: 80, period: "Yearly", expiry: "yearEnd", onePer: "year", service: "IHSPC", icon: "home" },
     IHSPC40: { label: "In-Home Support Personal Care Services", code: "Aetna-2027_Group_IHSPC_40", hours: 40, period: "Yearly", expiry: "yearEnd", onePer: "year", service: "IHSPC", icon: "home" },
-    PD12:    { label: "In-Home Support Post-Discharge", code: "Aetna-2027_Group_PD_12", hours: 12, period: "Per discharge", expiry: "submitPlus30", topUp: true, failPrior: true, service: "PD", icon: "hospital" },
+    PD12:    { label: "In-Home Support Post-Discharge", code: "Aetna-2027_Group_PD_12", hours: 12, period: "Per discharge", expiry: "submitPlus30", topUp: true, failPrior: true, service: "PD", dlg: "post-discharge", icon: "hospital" },
     RAH60:   { label: "Recovery at Home Program", code: "Aetna-2027_RAH_60", hours: 60, period: "Per qualifying diagnosis", expiry: "dischargePlus30", topUp: true, failPrior: true, oncePerDx: true, pausesIHSPC: true, service: "RAH", services: ["RAH"], icon: "heart" },
     CC40:    { label: "Companion Care", code: "Aetna-Longevity-2027_Companion_40q", hours: 40, period: "Quarterly", expiry: "quarterEnd", onePer: "quarter", service: "CC", icon: "people" },
   },
@@ -320,7 +320,7 @@ const CONFIG = {
     dischargeDate: { q: "Discharge date", type: "Date", required: true },
     careNeeded: { q: "Date care is needed", type: "Date" },
     dx: { q: "Qualifying diagnosis", type: "DropDown", required: true,
-      options: ["Pneumonia: J09 Influenza due to identified novel influenza virus", "Pneumonia: J12 Viral pneumonia, not elsewhere classified", "Pneumonia: J13 Pneumonia due to Streptococcus pneumoniae", "Pneumonia: J14 Pneumonia due to Haemophilus influenzae", "Pneumonia: J15 Bacterial pneumonia, not elsewhere classified", "Pneumonia: J18.9 Pneumonia, unspecified organism", "Urologic: N30 Cystitis", "Urologic: N31 Neuromuscular dysfunction of bladder", "Urologic: N32 Other disorders of bladder", "Urologic: N34 Urethritis and urethral syndrome", "Urologic: N35 Urethral stricture", "Urologic: N39.0 Urinary tract infection, site not specified", "Urologic: N39.3 Stress incontinence", "Fracture: S32 Fracture of lumbar spine and pelvis", "Fracture: S42 Fracture of forearm", "Fracture: S62 Fracture of wrist and hand level", "Fracture: S72 Fracture of femur", "Fracture: S82 Fracture of lower leg including ankle", "Neurologic: G90 Disorders of autonomic nervous system", "Neurologic: G91 Hydrocephalus", "Neurologic: G93 Other disorders of brain", "Neurologic: G96 Other disorders of central nervous system", "Neurologic: G99 Other disorders of nervous system in diseases classified elsewhere", "MSK: M95.0 Acquired deformity of nose", "MSK: M95.2 Other acquired deformity of head", "MSK: M95.3 Other acquired deformity of neck", "MSK: M95.8 Other specified acquired deformities", "MSK: M95.9 Acquired deformity, unspecified", "CHF: I50.2 Systolic (congestive) heart failure", "CHF: I50.21 Acute systolic (congestive) heart failure", "CHF: I50.22 Chronic systolic (congestive) heart failure", "CHF: I50.23 Acute on chronic systolic (congestive) heart failure", "CHF: I50.9 Heart failure, unspecified"] },
+      options: ["Pneumonia: J09 Influenza due to identified novel influenza virus", "Pneumonia: J12 Viral pneumonia, not elsewhere classified", "Pneumonia: J13 Pneumonia due to Streptococcus pneumoniae", "Pneumonia: J14 Pneumonia due to Haemophilus influenzae", "Pneumonia: J15 Bacterial pneumonia, not elsewhere classified", "Pneumonia: J18.9 Pneumonia, unspecified organism", "Urologic: N30 Cystitis", "Urologic: N31 Neuromuscular dysfunction of bladder", "Urologic: N32 Other disorders of bladder", "Urologic: N34 Urethritis and urethral syndrome", "Urologic: N35 Urethral stricture", "Urologic: N39.0 Urinary tract infection, site not specified", "Urologic: N39.3 Stress incontinence", "Fracture: S32 Fracture of lumbar spine and pelvis", "Fracture: S42 Fracture of shoulder and upper arm", "Fracture: S62 Fracture of wrist and hand level", "Fracture: S72 Fracture of femur", "Fracture: S82 Fracture of lower leg including ankle", "Neurologic: G90 Disorders of autonomic nervous system", "Neurologic: G91 Hydrocephalus", "Neurologic: G93 Other disorders of brain", "Neurologic: G96 Other disorders of central nervous system", "Neurologic: G99 Other disorders of nervous system in diseases classified elsewhere", "MSK: M95.0 Acquired deformity of nose", "MSK: M95.2 Other acquired deformity of head", "MSK: M95.3 Other acquired deformity of neck", "MSK: M95.8 Other specified acquired deformities", "MSK: M95.9 Acquired deformity, unspecified", "CHF: I50.2 Systolic (congestive) heart failure", "CHF: I50.21 Acute systolic (congestive) heart failure", "CHF: I50.22 Chronic systolic (congestive) heart failure", "CHF: I50.23 Acute on chronic systolic (congestive) heart failure", "CHF: I50.9 Heart failure, unspecified"] },
     conditions: { q: "Qualifying chronic condition(s)", type: "Multiple", required: true, list: "conditions" },
     supportNeeds: { q: "Support needs (select at least one)", type: "Multiple", required: true, list: "support" },
     primaryNeed: { q: "Please choose the primary support need:", type: "DropDown", required: true, options: ["ADL: Bathing & personal hygiene", "ADL: Dressing & grooming", "ADL: Toileting & continence", "ADL: Transfer assistance (bed / chair)", "ADL: Ambulation & mobility", "ADL: Feeding assistance"] },
@@ -349,7 +349,7 @@ const CONFIG = {
   ],
 
   lists: {
-    conditions: [["Anemia"], ["Autoimmune disorders"], ["Cancer"], ["Cardiovascular disorders"], ["Chronic alcohol use disorder and other substance use disorders (SUDs)"], ["Chronic and disabling mental health conditions"], ["Chronic conditions that impair vision, hearing (deafness), taste, touch and smell"], ["Chronic gastrointestinal disease"], ["Chronic heart failure"], ["Chronic kidney disease (CKD)"], ["Chronic lung disorders"], ["Chronic pain"], ["Conditions associated with cognitive impairment"], ["Conditions that require continued therapy services"], ["Conditions with functional challenges"], ["Dementia"], ["Diabetes mellitus"], ["HIV/AIDS"], ["Hyperlipidemia"], ["Hypertension"], ["Immunodeficiency and immunosuppressive disorders"], ["Neurologic disorders"], ["Overweight, obesity, and metabolic syndrome"], ["Post-organ transplantation care"], ["Severe hematologic disorders"], ["Stroke"]],
+    conditions: [["Anemia"], ["Autoimmune disorders"], ["Cancer"], ["Cardiovascular disorders"], ["Chronic alcohol use disorder and other substance use disorders (SUDs)"], ["Chronic and disabling mental health conditions"], ["Chronic conditions that impair vision/hearing (deafness)/taste/touch/smell"], ["Chronic gastrointestinal disease"], ["Chronic heart failure"], ["Chronic kidney disease (CKD)"], ["Chronic lung disorders"], ["Chronic pain"], ["Conditions associated with cognitive impairment"], ["Conditions that require continued therapy services"], ["Conditions with functional challenges"], ["Dementia"], ["Diabetes mellitus"], ["HIV/AIDS"], ["Hyperlipidemia"], ["Hypertension"], ["Immunodeficiency and immunosuppressive disorders"], ["Neurologic disorders"], ["Overweight/obesity/metabolic syndrome"], ["Post-organ transplantation care"], ["Severe hematologic disorders"], ["Stroke"]],
     support: [["ADL: Bathing & personal hygiene"], ["ADL: Dressing & grooming"], ["ADL: Toileting & continence"], ["ADL: Transfer assistance (bed / chair)"], ["ADL: Ambulation & mobility"], ["ADL: Feeding assistance"], ["IADL: Meal preparation"], ["IADL: Medication reminders"], ["IADL: Light housekeeping"]],
     pcNeeds: [["ADL: Bathing & personal hygiene"], ["ADL: Dressing & grooming"], ["ADL: Toileting & continence"], ["ADL: Transfer assistance (bed / chair)"], ["ADL: Ambulation & mobility"], ["ADL: Feeding assistance"]],
     ssbci: [["Chronic Alcohol use disorder and other substance use disorders (SUDs)"], ["Chronic and disabling mental health conditions"], ["Chronic heart failure"], ["Chronic kidney disease"], ["Chronic lung disorders"], ["Dementia"], ["Neurologic disorders"]],
@@ -401,7 +401,7 @@ const NOTES = {
   ssbci: "Companion Care is an SSBCI benefit, so the CM records at least one qualifying chronic condition.",
   adlMin: "Personal Care requires help with at least two activities of daily living. BH won't let you continue with fewer.",
   sdqAssumed: "Placeholder question, not from Aetna. Confirm or remove before training.",
-  narrative: "Care managers write the referral narrative on Add Referral and can edit it later (180 characters). When the service has questions, it starts with a pointer telling providers to review them.",
+  narrative: "Care managers write the referral narrative on Add Referral and can edit it later (180 characters). When the service has questions, it starts with a pointer telling providers to review them. That first line stays in place: it can't be edited or removed, when you create the referral or when you edit it later.",
   contact: "Care managers can update the member's email address. Today only internal staff can.",
 };
 
@@ -412,6 +412,7 @@ const nb = (key, label) => `<span class="nb" tabindex="0" data-tip="${esc(NOTES[
 const D = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
 const iso = (dt) => dt.toISOString().slice(0, 10);
 const addDays = (s, n) => { const d = D(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
+const mdy = (s) => { const d = D(s); return `${String(d.getUTCMonth() + 1).padStart(2, "0")}/${String(d.getUTCDate()).padStart(2, "0")}/${d.getUTCFullYear()}`; };
 const fmt = (s) => { if (!s) return "-"; const d = D(s); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}/${d.getUTCFullYear()}`; };
 const quarterEnd = (s) => { const d = D(s); const q = Math.floor(d.getUTCMonth() / 3); return iso(new Date(Date.UTC(d.getUTCFullYear(), q * 3 + 3, 0))); };
 const quarterOf = (s) => `Q${Math.floor(D(s).getUTCMonth() / 3) + 1} ${D(s).getUTCFullYear()}`;
@@ -624,7 +625,7 @@ function expanded(m, r) {
     <div>
       <h3>Service Details (Ref ID ${r.id})</h3>
       <div class="kv">
-        <div class="k">Status</div><div class="v">${chip(r.status)} ${r.holdUntil ? `<span style="color:var(--ink-2);font-size:13.5px">Resumes ${r.holdUntil === "rah" ? "when Recovery at Home Program ends" : fmt(r.holdUntil)}</span>` : ""}</div>
+        <div class="k">Status</div><div class="v">${chip(r.status)} ${r.holdUntil ? `<span style="color:var(--ink-2);font-size:13.5px">Paused from ${fmt(r.holdFrom)}. Active again ${fmt(r.holdUntil)}, the day after Recovery at Home ends.</span>` : ""}</div>
         <div class="k">Source</div><div class="v">Benefits Hub</div>
         <div class="k">Service</div><div class="v">${esc(svc.name)}</div>
         <div class="k">Service Provider</div><div class="v">${esc(r.provider)}</div>
@@ -795,6 +796,7 @@ function cartView() {
         <td class="c"><button class="iconbtn" data-sdqview="${it.key}" aria-label="Review SDQ answers" title="Review SDQs">${ICONS.eye}</button><button class="iconbtn" data-remove="${it.key}" aria-label="Remove item">${ICONS.trash}</button></td></tr>`).join("")}
       </tbody></table></div>`; }).join("")}</section>
       ${closingNotice()}
+      ${S.cartErr ? `<div class="alert warn errbar" role="alert"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18v.5"/></svg><span>${esc(S.cartErr)}</span><button class="btn-x" data-err-x type="button" aria-label="Close">✕</button></div>` : ""}
       <section class="card" style="margin-top:28px"><h2 style="margin-bottom:10px">Service Address</h2><div>${esc(S.cart[0].addr)}<br>${esc(S.cart[0].city)}, ${esc(S.cart[0].state)} ${esc(S.cart[0].zip)}</div></section>
       <div class="cart-tot"><h3>Total Points: ${total.toFixed(2)}</h3><div class="btns"><button class="btn btn-danger" id="clearCart" type="button">Clear Cart</button><button class="btn btn-outline" data-back="${m.id}" type="button">Continue Shopping</button><button class="btn btn-primary" id="checkout" type="button">Checkout</button></div></div>`
     : `<section class="card"><p style="margin:0">Your cart is empty. Open a member, pick a benefit tile and choose Add Referral.</p></section>`}
@@ -814,11 +816,12 @@ function onAddReferral(m, authId) {
   const p = CONFIG.programs[a.program];
   const b = balance(m, a);
   if (!p.topUp || b.remaining >= p.hours) return startAdd(m, authId);
-  dialog(`<h2>Does this member need a new ${esc(p.label)} referral? ${nb("topUp")}</h2>
+  dialog(`<h2>Does this member need a new ${esc(p.dlg || p.label)} referral? ${nb("topUp")}</h2>
     <div class="body"><p style="margin-top:4px">${esc(m.first)} ${esc(m.last)} has <b>${b.remaining} of ${p.hours} hours</b> left on ${esc(p.label)}.</p>
     <p>If the member needs a new ${esc(p.label)} referral, their hours go back to <b>${p.hours}</b>. Leftover hours from the earlier discharge don't add on top.</p></div>
-    <div class="acts">${b.remaining > 0 ? `<button class="btn btn-text" data-tu="no" type="button">No, use remaining ${b.remaining} hours</button>` : ""}<button class="btn btn-primary" data-tu="yes" type="button">Yes, new discharge</button></div>`, (el) => {
+    <div class="acts">${b.remaining > 0 ? `<button class="btn btn-text" data-tu="no" type="button">No, use remaining ${b.remaining} hours</button>` : `<button class="btn btn-text" data-tu="cancel" type="button">Cancel</button>`}<button class="btn btn-primary" data-tu="yes" type="button">Yes, new discharge</button></div>`, (el) => {
     el.querySelector('[data-tu="yes"]').onclick = () => { a.allowance += p.hours - b.remaining; a.topUps++; closeDialog(); toast(`Hours topped up to ${p.hours} for this new discharge.`); startAdd(m, authId); };
+    el.querySelector('[data-tu="cancel"]') && (el.querySelector('[data-tu="cancel"]').onclick = closeDialog);
     el.querySelector('[data-tu="no"]') && (el.querySelector('[data-tu="no"]').onclick = () => { closeDialog(); startAdd(m, authId); });
   });
 }
@@ -831,7 +834,7 @@ function refMenu(btn) {
   const isOpen = OPEN.has(r.status);
   const items = btn.dataset.menu === "add"
     ? [["doc", "Add Document"],
-       ["narr", `Edit Referral Narrative ${nb("narrative")}`]]
+       ["narr", `Edit Referral Narrative ${nb("narrative")}`]].concat(p.pausesIHSPC && isOpen ? [["discharge", `Discharge date ${nb("discharge")}`]] : [])
     : [["notes", "View Notes"], ["docs", "View Documents"], ["sdq", "View SDQ"]];
   const menu = document.createElement("div");
   menu.className = "menu"; menu.setAttribute("role", "menu");
@@ -861,12 +864,12 @@ function refAction(m, r, act) {
       const base = `<div class="alert info">${ICONS.info}<div>Expiration will change from <b>${fmt(cur)}</b> to <b>${fmt(next)}</b>.</div></div>`;
       if (cur && next < cur) return { html: base + `<div class="alert warn">${ICONS.info}<div>This moves the expiration earlier than it is today. Save only if the member was discharged before the referral was created.</div></div>`, ok: true, warn: true };
       return { html: base, ok: true, warn: false }; };
-    dialog(`<h2>Discharge date ${nb("discharge")}</h2><div class="body"><p style="margin-top:0">Record the date the member was discharged to home. The referral expires 30 days after it.</p><div class="q"><label for="dDate">Discharged to home<span class="req">*</span></label><input type="date" id="dDate" max="${CONFIG.today}" value="${esc(r.discharge || "")}"></div><div id="dPrev"></div></div><div class="acts"><button class="btn btn-text" data-x type="button">Cancel</button><button class="btn btn-primary" id="saveD" type="button" disabled>Save</button></div>`, (el) => {
+    dialog(`<h2>Discharge date ${nb("discharge")}</h2><div class="body"><p style="margin-top:0">Record the date the member was discharged to home. The referral expires 30 days after it.</p><div class="q"><label for="dDate">Discharged to home<span class="req">*</span></label><input type="date" id="dDate" max="${CONFIG.today}" value="${esc(r.discharge || S.dischargeDefault || "")}"></div><div id="dPrev"></div></div><div class="acts"><button class="btn btn-text" data-x type="button">Cancel</button><button class="btn btn-primary" id="saveD" type="button" disabled>Save</button></div>`, (el) => {
       el.querySelector("[data-x]").onclick = closeDialog;
       const inp = el.querySelector("#dDate"), btn = el.querySelector("#saveD");
       const upd = () => { const pv = preview(inp.value); el.querySelector("#dPrev").innerHTML = pv.html; btn.disabled = !pv.ok; btn.textContent = pv.warn ? "Save anyway" : "Save"; };
       inp.oninput = inp.onchange = upd; upd();
-      btn.onclick = () => { const v = inp.value; if (!preview(v).ok) return; r.discharge = v; r.expires = computeExpiry(r); refreshHold(m, r); closeDialog(); toast(`Discharge date saved. Referral expires ${fmt(r.expires)}.`); S.expanded = r.id; render(); };
+      btn.onclick = () => { const v = inp.value; if (!preview(v).ok) return; r.discharge = v; r.expires = computeExpiry(r); refreshHold(m, r); closeDialog(); toast(`Discharge date saved. Referral expires ${fmt(r.expires)}.${m.referrals.some((x) => x.status === "Paused") ? ` Personal Care pauses starting ${fmt(addDays(r.discharge, 1))}.` : ""}`); S.expanded = r.id; render(); };
     });
   }
   if (act === "narr") { S.expanded = r.id; S.editNarr = r.id; render(); $("#narrInput") && $("#narrInput").focus(); bindNarr(); }
@@ -890,8 +893,13 @@ function showSdq(svc, answers, title) {
   dialog(`<h2>${esc(title)}</h2><div class="body">${rows.length ? rows.map(([q, a]) => `<div style="margin-bottom:12px"><div style="color:var(--ink-2);font-size:13.5px;font-weight:500">${esc(q)}</div><div>${esc(a)}</div></div>`).join("") : '<p style="color:var(--ink-2)">No answers recorded.</p>'}</div><div class="acts"><button class="btn btn-primary" data-x type="button">Close</button></div>`, (el) => el.querySelector("[data-x]").onclick = closeDialog);
 }
 function refreshHold(m, rah) {
-  if (!CONFIG.programs[rah.program].pausesIHSPC || !rah.expires) return;
-  m.referrals.forEach((x) => { if (x.status === "Paused") x.holdUntil = addDays(rah.expires, 1); });
+  if (!CONFIG.programs[rah.program].pausesIHSPC || !rah.expires || !rah.discharge) return;
+  const from = addDays(rah.discharge, 1), until = addDays(rah.expires, 1);
+  m.referrals.forEach((x) => {
+    if (CONFIG.programs[x.program].service !== "IHSPC") return;
+    if (x.status === "Accepted By Provider" || x.status === "New" || x.status === "Pending Assignment") x.status = "Paused";
+    if (x.status === "Paused") { x.holdFrom = from; x.holdUntil = until; }
+  });
 }
 
 function addToCart() {
@@ -919,6 +927,10 @@ function checkoutErrors() {
       const hit = same.find((r) => OPEN.has(r.status) && r.received.slice(0, 4) === CONFIG.today.slice(0, 4));
       if (hit) errs.push(`Auth ${it.auth}: Eligibility fail. ${p.label} allows one referral per member per year on this plan. Referral #${hit.id} is already open for ${CONFIG.today.slice(0, 4)}.`);
     }
+    if (p.service === "PD" && it.answers.dischargeDate) {
+      const hit = same.find((r) => r.discharge && r.discharge === it.answers.dischargeDate);
+      if (hit) errs.push({ dup: true, text: `This member already has a Post-Discharge referral for discharge date ${mdy(it.answers.dischargeDate)}. Only one Post-Discharge referral is allowed per discharge.` });
+    }
     if (p.oncePerDx && it.answers.dx && !/^N\/A/.test(it.answers.dx)) {
       const hit = same.find((r) => r.answers.dx === it.answers.dx && r.received.slice(0, 4) === CONFIG.today.slice(0, 4));
       if (hit) errs.push(`Auth ${it.auth}: Recovery at Home Program allows one referral per qualifying diagnosis per year. "${it.answers.dx.split(": ").pop()}" was already used on referral #${hit.id} in ${CONFIG.today.slice(0, 4)}.`);
@@ -931,18 +943,19 @@ function doCheckout() {
     el.querySelector("[data-x]").onclick = closeDialog;
     el.querySelector("#confirmCo").onclick = () => {
       const errs = checkoutErrors();
-      if (errs.length) { closeDialog(); toast(`Checkout failed:\n${errs.join("\n")}`, "err"); return; }
+      if (errs.length) { closeDialog(); const dup = errs.find((e) => e.dup); if (dup) { S.cartErr = dup.text; return render(); } toast(`Checkout failed:\n${errs.join("\n")}`, "err"); return; }
       let lastMember, lastAuth; const failed = [];
       S.cart.forEach((it) => {
         const m = member(it.member); const a = authOf(m, it.auth); const p = CONFIG.programs[it.program];
         const r = newReferral(m, a, CONFIG.today, it.qty, it.answers);
         const svcN = CONFIG.services[it.svc || p.service]; r.svc = it.svc;
+        if (it.answers.dischargeDate) r.discharge = it.answers.dischargeDate;
         r.narrative = it.narr || svcN.sdqs.length ? narrPrefix(svcN) + (it.narr || "") : ""; r.expires = computeExpiry(r);
         if (p.failPrior) m.referrals.forEach((x) => { if (x.program === it.program && OPEN.has(x.status)) { x.expiredHours = Math.max(0, x.hours - x.used); x.status = "Eligibility Failed"; x.closeReason = `Closed on readmission: new referral #${r.id}`; failed.push(x.id); } });
         m.referrals.push(r);
         lastMember = m; lastAuth = a.id; S.expanded = r.id;
       });
-      S.cart = []; closeDialog(); toast(failed.length ? `Referrals submitted successfully. Referral #${failed.join(", #")} closed as Eligibility Failed.` : "Referrals submitted successfully");
+      S.cartErr = ""; S.cart = []; closeDialog(); toast(failed.length ? `Referrals submitted successfully. Referral #${failed.join(", #")} closed as Eligibility Failed.` : "Referrals submitted successfully");
       S.tile[lastMember.id] = lastAuth;
       go({ name: "member", id: lastMember.id });
     };
@@ -985,13 +998,14 @@ function bind() {
     const na = $("#narrAdd"); if (na) na.oninput = () => { f.narr = na.value; $("#narrAdd-c").textContent = `${na.value.length}/${na.maxLength}`; };
     // Aetna: each item costs the full allotment. - / + change how many items (UAT shows them); one is the norm.
     app.querySelectorAll("[data-qty]").forEach((bt) => bt.onclick = () => { f.unit = f.unit || f.qty; f.n = Math.max(1, (f.n || 1) + Number(bt.dataset.qty)); f.qty = f.n * f.unit; f.error = ""; render(); });
-    app.querySelectorAll("[data-err-x]").forEach((bt) => bt.onclick = () => { f.error = ""; render(); });
+    app.querySelectorAll("[data-err-x]").forEach((bt) => bt.onclick = () => { if (f) f.error = ""; S.cartErr = ""; render(); });
     const atc = $("#addToCart"); if (atc) atc.onclick = addToCart;
     app.querySelector("[data-addr]").onclick = () => addressDialog();
   }
   if (S.route.name === "cart") {
-    app.querySelectorAll("[data-remove]").forEach((b) => b.onclick = () => { S.cart = S.cart.filter((i) => i.key !== b.dataset.remove); render(); });
+    app.querySelectorAll("[data-remove]").forEach((b) => b.onclick = () => { S.cartErr = ""; S.cart = S.cart.filter((i) => i.key !== b.dataset.remove); render(); });
     app.querySelectorAll("[data-sdqview]").forEach((b) => b.onclick = () => { const it = S.cart.find((i) => i.key === b.dataset.sdqview); const svc = CONFIG.services[it.svc || CONFIG.programs[it.program].service]; showSdq(svc, it.answers, `SDQ Answers - ${svc.name}`); });
+    app.querySelectorAll("[data-err-x]").forEach((bt) => bt.onclick = () => { S.cartErr = ""; render(); });
     const cc = $("#clearCart"); if (cc) cc.onclick = () => { S.cart = []; toast("Cart cleared.", "info"); render(); };
     const co = $("#checkout"); if (co) co.onclick = doCheckout;
   }
@@ -1026,7 +1040,7 @@ function addressDialog() {
 const SCENARIOS = [
   { t: "Refer a member to Recovery at Home Program", who: "TEST-1001", tile: "RAH60",
     why: "Member has In-Home Support Personal Care Services and Recovery at Home Program on the same plan. Personal Care pauses after discharge while Recovery at Home runs.",
-    steps: ["Search TEST-1001 and open the member.", "Select the Recovery at Home Program tile, then Add Referral.", "Pick the Recovery at home - Aetna service and answer the questions: point person, anticipated discharge date, the qualifying diagnosis, support needs.", "Add to Cart (one item for the full 60 points), then Checkout and Confirm.", "Personal Care does not change at checkout. It pauses automatically the day after the member is discharged.", "The referral expires 30 days after submission until THB enters the actual discharge date. Then it expires 30 days after discharge."] },
+    steps: ["Search TEST-1001 and open the member.", "Select the Recovery at Home Program tile, then Add Referral.", "Pick the Recovery at home - Aetna service and answer the questions: point person, anticipated discharge date, the qualifying diagnosis, support needs.", "Add to Cart (one item for the full 60 points), then Checkout and Confirm.", "Personal Care does not change at checkout. When the confirmed discharge date is recorded (Add menu, Discharge date), Personal Care shows Paused from the day after discharge, with the same provider and hours. It is active again the day after Recovery at Home ends.", "The referral expires 30 days after submission until THB enters the actual discharge date. Then it expires 30 days after discharge."] },
   { t: "A second discharge in the same year", who: "TEST-1002", tile: "PD12",
     why: "Group In-Home Support Post-Discharge gives 12 hours per discharge. The member used all 12 in January.",
     steps: ["Open TEST-1002 and select In-Home Support Post-Discharge.", "Note Remaining is 0. Choose Add Referral.", "Answer Yes, new discharge. Hours go back to 12.", "Complete the questions, including the discharge date, and submit the referral (one item, 12 points). It expires 30 days after today."] },
@@ -1095,6 +1109,8 @@ window.TM = {
   addToCart: typeof addToCart === "function" ? addToCart : undefined,
   doCheckout: typeof doCheckout === "function" ? doCheckout : undefined,
   onAddReferral: typeof onAddReferral === "function" ? onAddReferral : undefined,
+  computeExpiry: typeof computeExpiry === "function" ? computeExpiry : undefined,
+  refreshHold: typeof refreshHold === "function" ? refreshHold : undefined,
   refAction: typeof refAction === "function" ? refAction : undefined,
   closeDialog: typeof closeDialog === "function" ? closeDialog : undefined,
   formValid: typeof formValid === "function" ? formValid : undefined,

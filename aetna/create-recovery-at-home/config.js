@@ -34,6 +34,18 @@
     if (hasRAH(H) && S(H).cart.length === 0) { if (S(H).route.name !== 'member') H.openMember(MID); return; }
     buildCart(H); H.TM.doCheckout(); H.q('#confirmCo').click();
   }
+  function pcRef(H) { return H.member(MID).referrals.filter(function (r) { return r.program === PC; })[0]; }
+  function undoDischarge(H) {
+    var r = newRef(H), pc = pcRef(H), TM = H.TM;
+    if (r && r.discharge) { r.discharge = ''; r.expires = TM.computeExpiry(r); }
+    if (pc && pc.status === 'Paused') { pc.status = 'Accepted By Provider'; pc.holdUntil = ''; pc.holdFrom = ''; }
+  }
+  function applyDischarge(H) {
+    var r = newRef(H), TM = H.TM;
+    if (!r.discharge) { r.discharge = '2027-03-09'; r.expires = TM.computeExpiry(r); TM.refreshHold(H.member(MID), r); }
+  }
+  function showPC(H) { H.openMember(MID); H.selectTile(MID, PC); S(H).expanded = pcRef(H).id; H.TM.render(); }
+  function statusChip(H, doc) { return doc.querySelector('.exp .kv .chip'); }
   function newRef(H) { return H.member(MID).referrals.filter(function (r) { return r.program === RAH; })[0]; }
   function missingFirst(H, keys, sels) { var a = S(H).form.answers; for (var k = 0; k < keys.length; k++) { var v = a[keys[k]]; if (!v || (Array.isArray(v) && !v.length)) return H.q(sels[k]); } return null; }
   function has(H, keys) { var a = S(H).form.answers; return keys.every(function (k) { var v = a[k]; return v && (!Array.isArray(v) || v.length); }); }
@@ -188,6 +200,29 @@
         enter: function (H) { ensureSubmitted(H); H.selectTile(MID, RAH); S(H).expanded = newRef(H).id; H.TM.render(); },
         target: function (H, doc) { return doc.querySelector('.exp') || doc.querySelector('tr[data-expand]'); },
         tag: 'Your new referral' },
+
+      { id: 'pc-active', au: 'rah4_14b_pcactive.mp3', info: true,
+        h: 'Check Personal Care',
+        sub: 'This member also has In-Home Support Personal Care Services. Select the Personal Care tile and open the referral. <b>Nothing changed at checkout.</b> It is still <b>Accepted By Provider</b>, with the same provider and hours.',
+        say: 'This member also has In-Home Support Personal Care Services, so let\'s check on it. Checking out a Recovery at Home Program referral does not change Personal Care. It is still active, with the same provider and the same hours. The pause happens later, and we\'ll look at that next.',
+        enter: function (H) { ensureSubmitted(H); undoDischarge(H); showPC(H); },
+        target: statusChip, tag: 'Still active' },
+
+      { id: 'discharge', au: 'rah4_14c_discharge.mp3',
+        h: 'Record the confirmed discharge date',
+        sub: 'When the member is discharged, the <b>confirmed discharge date</b> is recorded on the Recovery at Home Program referral. This is not the anticipated date from the service questions. Open the referral\'s <b>Add</b> menu, choose <b>Discharge date</b>, and select <b>Save</b>. The date is filled in for training.',
+        say: 'Personal Care pauses when the confirmed discharge date is recorded on the Recovery at Home Program referral. That is the real date the member went home, not the anticipated date you entered in the service questions. Open the Add menu on the Recovery at Home referral, choose Discharge date, and click Save. We\'ve filled in a date for practice.',
+        enter: function (H) { ensureSubmitted(H); undoDischarge(H); H.selectTile(MID, RAH); S(H).expanded = newRef(H).id; S(H).dischargeDate = '2027-03-09'; S(H).dischargeDefault = '2027-03-09'; H.TM.render(); },
+        target: function (H, doc) { return doc.querySelector('#saveD') || doc.querySelector('.menu [data-act="discharge"]') || doc.querySelector('[data-menu="add"][data-ref="' + newRef(H).id + '"]'); },
+        tag: function (H) { return H.q('#saveD') ? 'Select Save' : (H.q('.menu') ? 'Select Discharge date' : 'Select Add'); },
+        done: function (H) { return !!newRef(H).discharge; } },
+
+      { id: 'pc-paused', au: 'rah4_14d_pcpaused.mp3', info: true,
+        h: 'Personal Care is now paused',
+        sub: 'Starting the <b>day after the discharge date</b>, Personal Care shows <b>Paused</b>. The same provider and hours are kept. It is active again the day after the Recovery at Home Program referral ends or closes early.',
+        say: 'Now look at Personal Care again. It shows Paused, starting the day after the discharge date. The provider and the hours are kept, so nothing is lost. When the Recovery at Home Program referral ends, or closes early, Personal Care becomes active again the next day.',
+        enter: function (H) { ensureSubmitted(H); applyDischarge(H); showPC(H); },
+        target: statusChip, tag: 'Paused' },
 
 
     ],

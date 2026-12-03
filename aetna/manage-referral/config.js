@@ -42,6 +42,7 @@
   var narrBase = '';
   var STATUS_CARD = '<span class="ct">What each status means</span><div class="gg">' + [
     ['New', 'Referral has been created and is awaiting approval.'],
+    ['Outreach in Progress', 'The Helper Bees is contacting the member to go over the benefit before a provider is assigned. No action needed.'],
     ['Approved', 'The system recognizes the referral but it hasn\'t been assigned to a local provider yet.'],
     ['Assigned to Provider', 'A provider was found in the service area and alerted (they have 3 days to respond).'],
     ['Accepted By Provider', 'The provider has accepted. Contact info can be shared with the member.'],
@@ -49,7 +50,8 @@
     ['Member Declined Services', 'The member declined the provider that reached out.'],
     ['Completed', 'All rate types have been invoiced and billed for the service.'],
     ['Closed', 'The service was refunded and the referral is now inactive.'],
-    ['Paused', 'In-Home Support Personal Care Services is paused while a Recovery at Home Program referral is active. It resumes the day after the Recovery at Home Program referral ends.'],
+    ['Expired', 'The referral has passed its expiration date and can\'t be reopened. If the member still needs care, create a new referral.'],
+    ['Paused', 'In-Home Support Personal Care Services is paused from the day after the member is discharged while a Recovery at Home Program referral is active. The same provider and hours are kept, and it is active again the day after the Recovery at Home Program referral ends.'],
     ['Eligibility Failed', 'The referral was closed. On a readmission, Benefits Hub closes the old referral this way when you submit the new one, and its unused hours expire.']
   ].map(function (r) { return '<div class="gi"><b>' + r[0] + '</b>' + r[1] + '</div>'; }).join('') + '</div>';
 
@@ -118,8 +120,8 @@
       /* ---------------- Part 2: keep it up to date ---------------- */
       { id: 'narrative', au: 'mr_07_narrative.mp3', kicker: 'Part 2 · Keep it up to date',
         h: 'Update the referral narrative',
-        sub: 'You can write and edit the <b>referral narrative</b>, up to 180 characters. Select the <b>pencil</b>, change the text, and select <b>Save</b>. The first line, which points providers to the Service Detail Questions, is added for you when the referral is created. Leave it there so providers know to check the service questions.',
-        say: 'Now, keeping the referral current. First, the narrative. Care managers can write and edit it, up to one hundred eighty characters. Click the pencil, change the text, and click Save. The first line, which points providers to the service questions, is added for you when the referral is created. Leave it there so providers know to check the service questions. Use the narrative for context that helps whoever is working the referral, like a change in the member\'s situation.',
+        sub: 'You can write and edit the <b>referral narrative</b>, up to 180 characters. Select the <b>pencil</b>, change the text, and select <b>Save</b>. The first line, which points providers to the Service Detail Questions, is added for you when the referral is created. It stays in place so providers know to check the service questions, and you can\'t edit or remove it.',
+        say: 'Now, keeping the referral current. First, the narrative. Care managers can write and edit it, up to one hundred eighty characters. Click the pencil, change the text, and click Save. The first line, which points providers to the service questions, is added for you when the referral is created. It stays in place so providers know to check the service questions, and you can\'t edit or remove it. Use the narrative for context that helps whoever is working the referral, like a change in the member\'s situation.',
         enter: function (H) { freshPC(H, true, true); narrBase = pcRef(H).narrative; },
         target: function (H, doc) {
           if (S(H).editNarr == null) return doc.querySelector('[data-edit-narr]');
