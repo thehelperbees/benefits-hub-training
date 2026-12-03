@@ -111,8 +111,8 @@
 
       { id: 'narrative', au: 'pd_10_narrative.mp3', info: true,
         h: 'Add a referral narrative (optional)',
-        sub: 'You can write a <b>referral narrative</b> of up to 250 characters. Because In-Home Support Post-Discharge has service questions, Benefits Hub adds a first line telling providers to review them. That line counts toward the 250, so the counter stops lower. You can edit the narrative after the referral is created.',
-        say: 'The referral narrative is optional, up to two hundred fifty characters. Use it for anything the questions don\'t capture. Because In-Home Support Post-Discharge has service questions, Benefits Hub starts it with a line telling providers to review them, and that line uses part of your characters. You can always edit the narrative later.',
+        sub: 'You can write a <b>referral narrative</b> of up to 180 characters. Because In-Home Support Post-Discharge has service questions, Benefits Hub adds a first line above yours telling providers to review them. You can edit the narrative after the referral is created.',
+        say: 'The referral narrative is optional, up to one hundred eighty characters. Use it for anything the questions don\'t capture. Because In-Home Support Post-Discharge has service questions, Benefits Hub starts it with a line telling providers to review them, and your own text goes below it. You can always edit the narrative later.',
         enter: function (H) { A.ensureForm(H, 3); },
         target: '#narrAdd', tag: 'Optional' },
 

@@ -144,8 +144,8 @@
 
       { id: 'narrative', au: 'rah4_09b_narrative.mp3', info: true,
         h: 'Add a referral narrative (optional)',
-        sub: 'You can write a <b>referral narrative</b> of up to 250 characters. Because the Recovery at Home Program has service questions, Benefits Hub adds a first line telling providers to review them. That line counts toward the 250, so the counter stops lower. You can edit the narrative after the referral is created.',
-        say: 'Here\'s something you can do right on this form: write a referral narrative, up to two hundred fifty characters. Use it for anything that helps whoever picks up this referral and isn\'t covered by the questions above. Because the Recovery at Home Program has service questions, Benefits Hub adds a first line for you, telling providers to review those answers. That line counts toward the two hundred fifty, which is why your counter stops lower. It\'s optional, and you can edit it later.',
+        sub: 'You can write a <b>referral narrative</b> of up to 180 characters. Because the Recovery at Home Program has service questions, Benefits Hub adds a first line above yours telling providers to review them. You can edit the narrative after the referral is created.',
+        say: 'Here\'s something you can do right on this form: write a referral narrative, up to one hundred eighty characters. Use it for anything that helps whoever picks up this referral and isn\'t covered by the questions above. Because the Recovery at Home Program has service questions, Benefits Hub adds a first line for you, telling providers to review those answers, and your own text goes below it. It\'s optional, and you can edit it later.',
         enter: function (H) { ensureForm(H, 4); },
         target: '#narrAdd', tag: 'Optional' },
 

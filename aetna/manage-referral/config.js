@@ -118,8 +118,8 @@
       /* ---------------- Part 2: keep it up to date ---------------- */
       { id: 'narrative', au: 'mr_07_narrative.mp3', kicker: 'Part 2 · Keep it up to date',
         h: 'Update the referral narrative',
-        sub: 'You can write and edit the <b>referral narrative</b>, up to 250 characters. Select the <b>pencil</b>, change the text, and select <b>Save</b>. The first line, which points providers to the Service Detail Questions, is added for you when the referral is created. Leave it there so providers know to check the service questions.',
-        say: 'Now, keeping the referral current. First, the narrative. Care managers can write and edit it, up to two hundred fifty characters. Click the pencil, change the text, and click Save. The first line, which points providers to the service questions, is added for you when the referral is created. Leave it there so providers know to check the service questions. Use the narrative for context that helps whoever is working the referral, like a change in the member\'s situation.',
+        sub: 'You can write and edit the <b>referral narrative</b>, up to 180 characters. Select the <b>pencil</b>, change the text, and select <b>Save</b>. The first line, which points providers to the Service Detail Questions, is added for you when the referral is created. Leave it there so providers know to check the service questions.',
+        say: 'Now, keeping the referral current. First, the narrative. Care managers can write and edit it, up to one hundred eighty characters. Click the pencil, change the text, and click Save. The first line, which points providers to the service questions, is added for you when the referral is created. Leave it there so providers know to check the service questions. Use the narrative for context that helps whoever is working the referral, like a change in the member\'s situation.',
         enter: function (H) { freshPC(H, true, true); narrBase = pcRef(H).narrative; },
         target: function (H, doc) {
           if (S(H).editNarr == null) return doc.querySelector('[data-edit-narr]');

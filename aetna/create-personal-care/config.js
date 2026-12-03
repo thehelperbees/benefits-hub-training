@@ -28,7 +28,7 @@
       sub: 'In-Home Support Personal Care Services gives a member help with activities of daily living at home, with a yearly allotment of hours. In this module you will create one for a training member, from search to checkout, on the real Benefits Hub screens.',
       meta: [['~12 minutes', 'self-paced'], ['One per year', 'per member, per plan']],
       au: 'pc_00_cover.mp3',
-      say: 'In-Home Support Personal Care Services gives a member help with everyday activities at home, from a yearly allotment of hours. Compared with the Recovery at Home Program and In-Home Support Post-Discharge, it\'s simpler, because it isn\'t tied to a hospital stay. The member needs help with at least two activities of daily living to qualify. In this module, you\'ll create a referral, and then see the one rule that catches people out: a member gets one In-Home Support Personal Care Services referral per year, per plan. You\'ll use a training member, so nothing here is real.'
+      say: 'In-Home Support Personal Care Services provides help with everyday activities at home through a yearly allotment of hours. Unlike the Recovery at Home Program and In-Home Support Post-Discharge, it is not tied to a hospital stay, which makes it simpler. The member needs help with at least two activities of daily living to qualify. In this module, you will create a referral and review one important rule: a member receives one In-Home Support Personal Care Services referral per year, per plan. All examples use a training member, so nothing here is real.'
     },
 
     steps: [
@@ -98,8 +98,8 @@
 
       { id: 'narrative', au: 'pc_08_narrative.mp3', info: true,
         h: 'Add a referral narrative (optional)',
-        sub: 'You can write a <b>referral narrative</b> of up to 250 characters. Because In-Home Support Personal Care Services has service questions, Benefits Hub adds a first line telling providers to review them. That line counts toward the 250, so the counter stops lower. You can edit the narrative after the referral is created.',
-        say: 'The referral narrative is optional, up to two hundred fifty characters. It\'s the place to explain anything the questions don\'t capture, for providers to read. Benefits Hub adds a first line asking providers to review the service questions, and that counts toward your two hundred fifty. You can edit it anytime after the referral is created.',
+        sub: 'You can write a <b>referral narrative</b> of up to 180 characters. Because In-Home Support Personal Care Services has service questions, Benefits Hub adds a first line above yours telling providers to review them. You can edit the narrative after the referral is created.',
+        say: 'The referral narrative is optional, up to one hundred eighty characters. It\'s the place to explain anything the questions don\'t capture, for providers to read. Benefits Hub adds a first line asking providers to review the service questions, and your own text goes below it. You can edit it anytime after the referral is created.',
         enter: function (H) { K.ensureForm(H, 1); },
         target: '#narrAdd', tag: 'Optional' },
 

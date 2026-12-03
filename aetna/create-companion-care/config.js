@@ -114,8 +114,8 @@
 
       { id: 'optional', au: 'cc_10_optional.mp3', info: true,
         h: 'Optional: the referral narrative',
-        sub: 'That was the last service question. The <b>referral narrative</b> is optional, up to 250 characters. Because Companion Care has service questions, Benefits Hub adds a first line telling providers to review them, and it counts toward the 250.',
-        say: 'That was the last service question. The referral narrative is optional, and it can be up to two hundred fifty characters. Benefits Hub adds a first line asking providers to review your answers, which counts toward the limit. Use the narrative for anything else the provider should know. You can edit it later.',
+        sub: 'That was the last service question. The <b>referral narrative</b> is optional, up to 180 characters. Because Companion Care has service questions, Benefits Hub adds a first line above yours telling providers to review them.',
+        say: 'That was the last service question. The referral narrative is optional, and it can be up to one hundred eighty characters. Benefits Hub adds a first line asking providers to review your answers, and your own text goes below it. Use the narrative for anything else the provider should know. You can edit it later.',
         enter: function (H) { K.ensureForm(H, 4); },
         target: '#narrAdd', tag: 'Optional' },
 

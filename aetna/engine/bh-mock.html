@@ -401,7 +401,7 @@ const NOTES = {
   ssbci: "Companion Care is an SSBCI benefit, so the CM records at least one qualifying chronic condition.",
   adlMin: "Personal Care requires help with at least two activities of daily living. BH won't let you continue with fewer.",
   sdqAssumed: "Placeholder question, not from Aetna. Confirm or remove before training.",
-  narrative: "Care managers write the referral narrative on Add Referral and can edit it later (250 characters). When the service has questions, it starts with a pointer telling providers to review them.",
+  narrative: "Care managers write the referral narrative on Add Referral and can edit it later (180 characters). When the service has questions, it starts with a pointer telling providers to review them.",
   contact: "Care managers can update the member's email address. Today only internal staff can.",
 };
 
@@ -1041,7 +1041,7 @@ const SCENARIOS = [
     steps: ["Open TEST-1004 and select Recovery at Home Program. Answer Yes, new discharge.", "Choose diagnosis J18.9 and check out. Checkout fails and names the diagnosis.", "Remove the cart item, start again with a different diagnosis such as S72 (fracture of femur), and it goes through."] },
   { t: "Keep the referral up to date", who: "TEST-1001", tile: "IHSPC80",
     why: "Everyday actions on an existing referral.",
-    steps: ["Open TEST-1001, select In-Home Support Personal Care Services and expand the referral.", "Edit the Referral Narrative (250 characters).", "Add > Add Document to attach POA paperwork.", "In Overview, add the member's email address."] },
+    steps: ["Open TEST-1001, select In-Home Support Personal Care Services and expand the referral.", "Edit the Referral Narrative (180 characters).", "Add > Add Document to attach POA paperwork.", "In Overview, add the member's email address."] },
 ];
 function openGuide() {
   const el = document.createElement("aside");
