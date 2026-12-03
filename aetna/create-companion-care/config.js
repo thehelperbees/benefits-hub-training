@@ -167,7 +167,7 @@
         h: 'Try to add it to the cart',
         sub: 'We filled in the questions for you. Notice <b>Total Points</b> is 40 again. Select <b>Add to Cart</b>.',
         say: 'We\'ve filled in the questions for you. Notice the total points: forty again. Click Add to Cart.',
-        enter: function (H) { if (!(H.route().name === 'add' && S(H).form && S(H).form.svc)) startSecond(H); },
+        enter: function (H) { if (H.route().name === 'add' && S(H).form) K.ensureForm(H, K.GROUPS.length); else startSecond(H); },
         target: '#addToCart', tag: 'Select Add to Cart',
         done: blocked },
 
