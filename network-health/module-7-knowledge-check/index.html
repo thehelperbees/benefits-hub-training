@@ -655,11 +655,11 @@ var SCREENS = [
     q:"A member on a PPO plan needs a ride to a doctor's appointment next Tuesday and another the following Monday. How do you set that up?",
     opts:[
       {label:"Add one referral with a quantity of 2 and sort out the ride dates later.", correct:false},
-      {label:"Add a separate ride referral for each trip, completing the required ride questions (date, pick-up, destination, time, member mobile #) every time.", correct:true},
+      {label:"Submit a separate order for each trip and check out each one separately, completing the required ride questions (date, pick-up, destination, time, member mobile #) every time.", correct:true},
       {label:"Use the In-Home Support tile, since it is the member's main benefit.", correct:false},
       {label:"Call The Helper Bees to book the rides with the member directly.", correct:false}
     ],
-    explain:"Each ride is its own referral because each one has its own date, pick-up, destination and time. Ride orders are also limited to a quantity of 1, so a ride can't be duplicated by raising the quantity. Add to Cart stays disabled until the required fields are filled in, and the form asks you to allow one business day for booking. The Helper Bees works with case managers only, so you submit the referral rather than asking THB to book with the member."},
+    explain:"Each ride is its own order because each one has its own date, pick-up, destination and time. Ride orders are limited to a quantity of 1, so a ride can't be duplicated by raising the quantity, and each leg of a trip is submitted as a separate order and checked out separately. Add to Cart stays disabled until the required fields are filled in, and the form asks you to allow one business day for booking. The Helper Bees works with case managers only, so you submit the referral rather than asking THB to book with the member."},
 
   { t:'quiz', qtype:'mc', graded:true, stepLabel:'Question 7 of 8',
     eyebrow:'Understanding Benefits, Balances, Referrals, and Notes',

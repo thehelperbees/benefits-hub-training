@@ -390,7 +390,7 @@ var BENEFITS = {
   transport: {key:'transport', tile:'Non-Emergency Transportation', auth:9, category:'All Categories', allow:9999, allowStr:'9999.00',
         options:["Private Pay Stretcher Van Ride","Private Pay Wheelchair Van Ride","Private Pay Medical Sedan Ride"], maxQty:1, rideForm:true,
         step2note:"<b>Ride services ask required Service Questions</b> — the ride date (allow one business day for booking), pick up location, where the member will be standing, destination, pick up time, and the member's mobile number. Choose the vehicle that fits the member's mobility needs.",
-        qtyNote:"Each ride is one point, and the quantity is limited to 1 per order. That keeps a ride from being duplicated by raising the quantity, so each leg of a trip is its own referral. Leave the quantity at 1 and add it to the cart."}
+        qtyNote:"Each ride is one point, and the quantity is limited to 1 per order. That keeps a ride from being duplicated by raising the quantity, so each leg of a trip needs its own order, checked out separately. Leave the quantity at 1 and add it to the cart."}
 };
 var CUR = 'ihs';
 function B(){ return BENEFITS[CUR]; }
@@ -833,6 +833,11 @@ function renderStep4(vwrap){
     var cartNote=el('div','infonote');
     cartNote.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span><b>Checkout submits every item in the cart at once.</b> Before you confirm, make sure everything listed is still needed — there\'s no way to submit just one item at a time.</span>';
     vwrap.appendChild(cartNote);
+    if(CUR==='transport'){
+      var legNote=el('div','infonote');
+      legNote.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span><b>One leg per order.</b> Rides are limited to a quantity of 1 so the same trip can\'t be requested twice. If the member needs another ride, such as the trip home, submit a separate order for it and check out separately. Finish this checkout first, then start a new referral from the Non-Emergency Transportation tile.</span>';
+      vwrap.appendChild(legNote);
+    }
   }
 
   var sumMinus = vwrap.querySelector('#pmSumMinus');
@@ -964,7 +969,7 @@ function render(){
       '<div class="wrap wide">'+
       '<div class="eyebrow"><span class="dot"></span>Put it into practice</div>'+
       '<h1 class="hl">Create a referral on your own</h1>'+
-      '<p class="sub">Now it\'s your turn — no instructions this time. Using the steps we just covered, submit a Non-Emergency Transportation referral for a ride. This one has Service Questions, so fill in every required field before you add it to the cart.</p>'+
+      '<p class="sub">Now it\'s your turn — no instructions this time. Using the steps we just covered, submit a Non-Emergency Transportation referral for a ride. This one has Service Questions, so fill in every required field before you add it to the cart. Remember that each leg of a trip is its own order.</p>'+
       '</div>';
     dpc.innerHTML = introHtml;
     stage.appendChild(dpc);
