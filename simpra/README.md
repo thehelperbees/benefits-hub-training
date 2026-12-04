@@ -27,3 +27,11 @@ Source: Training & Quality request LA-2026-10-06-1073 (Simpra 2027) plus tester 
 - Module 4: change-service-address callout moved to the start of Add Referral; "(edit)" removed from checkout; quantity guidance reworded (request visits up front, split across Companion Care / Virtual Companion).
 - Module 7 quiz/story and the Adding a Referral job aid, FAQ, and Quick Tips PDFs updated to match.
 - Narration clips to re-record: M4 04_step1_added, 05_step2, 07_step2_selected, 08_step2_altaddr, 09_step3, 10_step3_added, 13_step4_summary.
+
+## Update 2026-11-30
+- Module 4: Companion Care shows Simpra's new required first Service Question ("What is the maximum authorized visit frequency for this referral? ..."), live 12/8 for new referrals only. Example answer: "Maximum 1 visit in any 21-day period, for the duration of this referral." Case managers are told not to enter "bi-weekly" or preferred dates there. The Module 4 Service Questions image is a real UAT screenshot showing the question.
+- Virtual Companion shows only the quantity-confirm question until Angela Thornton confirms whether the new question applies.
+- Service IDs and Companion Care description updated from the latest screenshots.
+- FAQ and Adding a Referral job aid rebuilt.
+- Narration clip 07_step2_selected (Module 4) changed and needs re-recording; existing audio plays the previous wording until replaced.
+- Test member switched from "Test Member1" to "Test5 Member" (member # TEST555, DOB 1/5/1960, GOODWATER AL 35072) using the latest UAT screenshots: new landing page and benefit tile images (Effective 11/23/2026, Expires 12/31/2027, plan code 003, 25 visits), Service IDs 25740/25741, and dates in built screens moved to match. Module 3 clip 08_practice_search needs re-recording with the new name.

@@ -702,8 +702,8 @@ function renderCard(vwrap, mode){
     '</button>' + providerPanelHtml + '</div>';
   var providerBlockHtml = providerFieldHtml +
     '<div class="pm-dl" style="margin-top:14px;">'+
-    '<div><span>Plan Code/Option</span><b>test-simpra</b></div>'+
-    '<div><span>Effective Period</span><b>5/15/2026 – 12/31/2026</b></div>'+
+    '<div><span>Plan Code/Option</span><b>003</b></div>'+
+    '<div><span>Effective Period</span><b>11/23/2026 – 12/31/2027</b></div>'+
     '</div>'+
     (readOnly?'':infoToggle('plan', 'What do these fields mean?', '<b>Plan Code/Option</b> identifies which benefit plan and coverage option this referral falls under. <b>Effective Period</b> is the date range this authorization is valid — referrals outside this window won\'t be covered.'));
 
@@ -794,7 +794,7 @@ function renderCard(vwrap, mode){
   /* View Notes modal */
   var notesModalHtml = '';
   if(notesModalOpen){
-    var notesRows = '<tr><td>Visit Scheduled Within 1 Week</td><td>Spoke with the member — they\'re expecting a call from the provider to schedule their first visit.</td><td>Riley Sampledata</td><td>5/26/2026</td></tr>';
+    var notesRows = '<tr><td>Visit Scheduled Within 1 Week</td><td>Spoke with the member — they\'re expecting a call from the provider to schedule their first visit.</td><td>Riley Sampledata</td><td>12/4/2026</td></tr>';
     if(noteDone) notesRows += '<tr><td>'+noteType+'</td><td>'+noteText+'</td><td>You</td><td>Just now</td></tr>';
     notesModalHtml = '<div class="pm-modal-overlay"><div class="pm-modal wide"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;"><h5 style="margin:0;">Referral Notes ('+(noteDone?2:1)+')</h5><button class="pm-modal-x" id="pmNotesModalClose">&times;</button></div>'+
       '<table class="pm-notestable"><tr><th>Type</th><th>Note</th><th>Created By</th><th>Created</th></tr>'+notesRows+'</table>'+
@@ -804,7 +804,7 @@ function renderCard(vwrap, mode){
   /* View Documents reveal */
   var docsPanelHtml = docsVisible
     ? '<div class="pm-revealpanel" style="margin-top:10px;"><h6>Documents (1)</h6>'+
-      '<div class="pm-docitem"><span class="pm-docicon">'+ICON_DOC+'</span><div><b>Invoice_DEMO-0001.pdf</b><span>Uploaded by Fakename Companion Services on 6/24/2026</span></div></div>'+
+      '<div class="pm-docitem"><span class="pm-docicon">'+ICON_DOC+'</span><div><b>Invoice_DEMO-0001.pdf</b><span>Uploaded by Fakename Companion Services on 12/29/2026</span></div></div>'+
       '<div class="infonote" style="margin-top:10px;">'+ICON_INFO+'<span>Documents show up here once a provider attaches them — usually a receipt or invoice submitted along with their encounter.</span></div>'+
       '</div>'
     : '';
@@ -849,13 +849,13 @@ function renderCard(vwrap, mode){
   var hotEnc = isFocused && mode==='encounters' && !encViewed;
   var encRowHtml = readOnly
     ? '<table class="pm-enctable"><tr><th>ID</th><th>Status</th><th>Date</th><th>Rendering Provider</th><th>Created By</th><th>Modified By</th><th></th></tr>'+
-      '<tr><td>4</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>6/23/2026</td><td>Fakename Companion Services</td><td>Riley Sampledata</td><td>Riley Sampledata</td>'+
-      '<td><span class="pm-expand-circle">'+ICON_CHEVRON+'</span></td></tr><tr><td>3</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>6/16/2026</td><td>Fakename Companion Services</td><td>Riley Sampledata</td><td>Riley Sampledata</td><td></td></tr><tr><td>2</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>6/9/2026</td><td>Fakename Companion Services</td><td>Riley Sampledata</td><td>Riley Sampledata</td><td></td></tr><tr><td>1</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>6/2/2026</td><td>Fakename Companion Services</td><td>Riley Sampledata</td><td>Riley Sampledata</td><td></td></tr>'+
+      '<tr><td>4</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>12/28/2026</td><td>Fakename Companion Services</td><td>Riley Sampledata</td><td>Riley Sampledata</td>'+
+      '<td><span class="pm-expand-circle">'+ICON_CHEVRON+'</span></td></tr><tr><td>3</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>12/21/2026</td><td>Fakename Companion Services</td><td>Riley Sampledata</td><td>Riley Sampledata</td><td></td></tr><tr><td>2</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>12/14/2026</td><td>Fakename Companion Services</td><td>Riley Sampledata</td><td>Riley Sampledata</td><td></td></tr><tr><td>1</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>12/7/2026</td><td>Fakename Companion Services</td><td>Riley Sampledata</td><td>Riley Sampledata</td><td></td></tr>'+
       '</table>'
     : '<table class="pm-enctable"><tr><th>ID</th><th>Status</th><th>Date</th><th>Rendering Provider</th><th>Created By</th><th>Modified By</th><th></th></tr>'+
-      '<tr class="'+(hotEnc?'pm-row-hot':'')+'"><td>4</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>6/23/2026</td><td>Fakename Companion Services</td><td>Riley Sampledata</td><td>Riley Sampledata</td>'+
+      '<tr class="'+(hotEnc?'pm-row-hot':'')+'"><td>4</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>12/28/2026</td><td>Fakename Companion Services</td><td>Riley Sampledata</td><td>Riley Sampledata</td>'+
       '<td><button class="pm-enctrigger'+(hotEnc?' pm-hot':'')+'" id="pmEncExpandBtn" style="position:relative;"><span class="pm-expand-circle'+(encVisible?' open':'')+'">'+ICON_CHEVRON+'</span>'+
-      '<span class="pm-reveal-pill mini'+(encViewed?' done':'')+'">'+(encViewed?'Viewed':'Select to reveal')+'</span>'+(hotEnc?hotTag('Click to reveal'):'')+'</button></td></tr><tr><td>3</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>6/16/2026</td><td>Fakename Companion Services</td><td>Riley Sampledata</td><td>Riley Sampledata</td><td></td></tr><tr><td>2</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>6/9/2026</td><td>Fakename Companion Services</td><td>Riley Sampledata</td><td>Riley Sampledata</td><td></td></tr><tr><td>1</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>6/2/2026</td><td>Fakename Companion Services</td><td>Riley Sampledata</td><td>Riley Sampledata</td><td></td></tr>'+
+      '<span class="pm-reveal-pill mini'+(encViewed?' done':'')+'">'+(encViewed?'Viewed':'Select to reveal')+'</span>'+(hotEnc?hotTag('Click to reveal'):'')+'</button></td></tr><tr><td>3</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>12/21/2026</td><td>Fakename Companion Services</td><td>Riley Sampledata</td><td>Riley Sampledata</td><td></td></tr><tr><td>2</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>12/14/2026</td><td>Fakename Companion Services</td><td>Riley Sampledata</td><td>Riley Sampledata</td><td></td></tr><tr><td>1</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>12/7/2026</td><td>Fakename Companion Services</td><td>Riley Sampledata</td><td>Riley Sampledata</td><td></td></tr>'+
       '</table>' + taskHtml;
 
   var hotEncSummary = (isFocused && mode==='encsummary') || (mode==='review' && (answered['rq_current']||0)===3 && answered['rq_balance']===undefined);
@@ -864,9 +864,9 @@ function renderCard(vwrap, mode){
     '</div>'+
     (readOnly?'':infoToggle('encsummary', 'What do Allowed / Used / Remaining mean?', '<b>Allowed</b> is the total visits authorized for this referral. <b>Used</b> is how many visits have been completed so far. <b>Remaining</b> is what\'s left before the authorization runs out — once it hits zero, a new referral or authorization is needed.')) +
     '<div class="pm-dl" style="margin-top:14px;">'+
-    '<div><span>Date Received</span><b>5/15/2026</b></div>'+
-    '<div><span>Date Assigned</span><b>5/22/2026</b></div>'+
-    '<div><span>Date Accepted</span><b>5/22/2026</b></div>'+
+    '<div><span>Date Received</span><b>11/23/2026</b></div>'+
+    '<div><span>Date Assigned</span><b>11/30/2026</b></div>'+
+    '<div><span>Date Accepted</span><b>11/30/2026</b></div>'+
     '<div><span>Date Declined</span><b>N/A</b></div>'+
     '</div>'+
     (readOnly?'':infoToggle('keydates', 'What do these Key Dates mean?', '<b>Date Received</b> is when the referral came in. <b>Date Assigned</b> is when a provider was matched to it. <b>Date Accepted</b> is when that provider confirmed. <b>Date Declined</b> only shows a date if a provider turned the referral down.'));
@@ -903,15 +903,15 @@ function renderCard(vwrap, mode){
   var topRowHtml = !showTopRow ? '' : (
     '<div class="pm-section-title" style="margin-top:0;">Referrals for Companion Care</div>'+
     '<table class="pm-reftable" style="margin-bottom:0;"><tr><th>Received</th><th>Status</th><th>Service</th><th>Provider</th><th>Notes</th><th>Encounters</th><th>Points Used</th><th>Action</th></tr>'+
-    '<tr><td>5/15/2026</td><td><span class="pm-badge-status"><i></i>Accepted By Provider</span></td>'+
+    '<tr><td>11/23/2026</td><td><span class="pm-badge-status"><i></i>Accepted By Provider</span></td>'+
     '<td>Companion Care</td><td>Fakename Companion Services</td><td>'+(noteDone?1:0)+'</td><td>4</td><td>4.00</td>'+
     '<td><div class="pm-expand-circle open">'+ICON_CHEVRON+'</div></td></tr></table>');
 
-  var inner = topbar(0) + backrow('Test Member1','Member #: 789789789000') + reviewRecapHtml + topRowHtml + detailHtml + (showEncDetail ? encSectionHtml : '');
+  var inner = topbar(0) + backrow('Test5 Member','Member #: TEST555') + reviewRecapHtml + topRowHtml + detailHtml + (showEncDetail ? encSectionHtml : '');
 
   var wrapDiv = el('div','browser wide');
   wrapDiv.style.position='relative';
-  wrapDiv.innerHTML = urlBar('simprabenefits.thehelperbees.com/member/789789789000') + '<div class="body"><div class="pm">'+inner+'</div></div>' + modalHtml;
+  wrapDiv.innerHTML = urlBar('simprabenefits.thehelperbees.com/member/TEST555') + '<div class="body"><div class="pm">'+inner+'</div></div>' + modalHtml;
   vwrap.innerHTML=''; vwrap.appendChild(wrapDiv);
 
   var statusBadge = vwrap.querySelector('#pmStatusBadge');
