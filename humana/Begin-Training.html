@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../gate.js" data-home="index.html"></script>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<title>Humana Benefits Hub Training — The Helper Bees</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700;800&display=swap');
+
+  :root {
+    --night-black: #000000;
+    --charcoal: #2c2c2c;
+    --thb-yellow: #FFD646;
+    --honeycomb-cream: #F4E3C9;
+    --mist-cream: #FCF7EE;
+    --forest-green: #003322;
+    --meadow-green: #E6EC82;
+    --cloud-white: #FFFFFF;
+    --border-soft: #e7ddc7;
+    --raspberry: #C6144A;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Karla', Arial, sans-serif;
+    background: var(--cloud-white);
+    color: var(--charcoal);
+  }
+
+  /* -------- Header bar -------- */
+  header.brand-bar {
+    background: var(--forest-green);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  header.brand-bar .partner-chip {
+    background: var(--mist-cream);
+    border-radius: 12px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+  }
+
+  header.brand-bar .partner-chip span {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--forest-green);
+    letter-spacing: 0.02em;
+  }
+
+  header.brand-bar .thb-logo img {
+    height: 32px;
+    display: block;
+  }
+
+  /* -------- Hero -------- */
+  .hero {
+    background: var(--mist-cream);
+    padding: 64px 40px 56px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .hero .eyebrow {
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: var(--forest-green);
+    margin-bottom: 14px;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+    font-weight: 800;
+    margin: 0 0 14px;
+    color: var(--night-black);
+    letter-spacing: -0.01em;
+  }
+
+  .hero p {
+    font-size: 17px;
+    max-width: 660px;
+    margin: 0 auto;
+    line-height: 1.55;
+    color: #4a4636;
+  }
+
+  /* -------- Main content -------- */
+  main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 48px 40px 30px;
+  }
+
+  /* -------- Tab bar -------- */
+  .tab-bar {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid var(--border-soft);
+    margin-bottom: 36px;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 14px 20px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: #8a8a7a;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+    text-align: center;
+  }
+
+  .tab-btn:hover { color: var(--charcoal); }
+
+  .tab-btn.active {
+    color: var(--forest-green);
+    border-bottom-color: var(--forest-green);
+  }
+
+  .tab-desc {
+    font-size: 14px;
+    color: #666;
+    margin: -24px 0 28px;
+    line-height: 1.5;
+  }
+
+  /* -------- Module card grid -------- */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--cloud-white);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 28px 24px 22px;
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow 0.15s, border-color 0.15s;
+    position: relative;
+  }
+
+  .card:hover {
+    border-color: var(--forest-green);
+    box-shadow: 0 8px 24px rgba(0,51,34,0.08);
+  }
+
+  .card .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--forest-green);
+    color: var(--thb-yellow);
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 14px;
+    flex-shrink: 0;
+  }
+
+  .card .badge.shared {
+    background: var(--mist-cream);
+    color: var(--forest-green);
+    border: 1.5px solid var(--border-soft);
+  }
+
+  .card h3 {
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 6px;
+    color: var(--night-black);
+  }
+
+  .card p {
+    font-size: 14px;
+    color: #666;
+    margin: 0 0 auto;
+    line-height: 1.45;
+    padding-bottom: 14px;
+  }
+
+  .card .cta {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--forest-green);
+  }
+
+  /* Banner card (full width) */
+  .card.banner {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    background: var(--mist-cream);
+    border-color: var(--border-soft);
+  }
+
+  .card.banner .banner-text { flex: 1; }
+  .card.banner .banner-text h3 { margin-bottom: 4px; }
+  .card.banner .banner-text p { padding-bottom: 0; }
+  .card.banner .cta { white-space: nowrap; }
+
+  /* -------- Resource library banner -------- */
+  .reslib-banner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 48px;
+    padding: 20px 28px;
+    background: var(--forest-green);
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--thb-yellow);
+    font-weight: 700;
+    font-size: 15px;
+    transition: background 0.15s;
+  }
+
+  .reslib-banner:hover { background: #004d33; }
+
+  .reslib-banner svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .reslib-banner span { flex: 1; }
+
+  .reslib-banner .arrow {
+    font-size: 18px;
+    opacity: 0.7;
+  }
+
+  /* -------- Footer -------- */
+  footer {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 24px 40px 48px;
+    font-size: 12px;
+    color: #aaa;
+    text-align: center;
+  }
+
+  /* -------- Responsive -------- */
+  @media (max-width: 800px) {
+    .grid { grid-template-columns: 1fr; }
+    .hero { padding: 40px 24px 36px; }
+    .hero h1 { font-size: 28px; }
+    main { padding: 36px 20px 24px; }
+    header.brand-bar { padding: 16px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="brand-bar">
+  <div class="partner-chip"><span>Humana</span></div>
+  <div class="thb-logo"><img src="assets/img/bee-icon.png" alt="The Helper Bees" style="height:32px;filter:brightness(0) invert(1) sepia(1) saturate(5) hue-rotate(15deg) brightness(1.1);"></div>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Partner Training</div>
+  <h1>Humana Benefits Hub Training</h1>
+  <p>Welcome to your go-to resource for everything you need to know about Benefits Hub. Choose your program below, complete the modules in order, and revisit any of them anytime you need a refresher.</p>
+</div>
+
+<main>
+  <!-- Tab bar -->
+  <div class="tab-bar">
+    <button class="tab-btn active" data-tab="phcs" type="button">PHCS / Post-Discharge</button>
+    <button class="tab-btn" data-tab="medicaid" type="button">Medicaid</button>
+    <button class="tab-btn" data-tab="c3a" type="button">C3A</button>
+  </div>
+
+  <!-- PHCS/PD Track -->
+  <div class="tab-panel active" id="tab-phcs">
+    <p class="tab-desc">Annual PHCS and Post-Discharge in-home support programs. Complete all modules in order.</p>
+    <div class="grid">
+      <a class="card banner" href="../shared/module-1-why-benefits-hub/index.html?partner=humana"><div class="badge shared">1</div><div class="banner-text"><h3>Benefits Hub Overview</h3><p>See the value Benefits Hub brings to your day-to-day work as a case manager, and what's ahead in this training.</p></div><span class="cta">Begin here &rarr;</span></a>
+      <a class="card" href="signing-in/index.html"><div class="badge">2</div><h3>Signing In to Benefits Hub</h3><p>Sign in with your Humana SSO link and get oriented to the home screen.</p><span class="cta">Start module &rarr;</span></a>
+      <a class="card" href="create-personal-care/index.html"><div class="badge">3</div><h3>Create a Personal Care Referral</h3><p>Find a member, review their PHCS benefit, and create a Personal Care referral from search to checkout.</p><span class="cta">Start module &rarr;</span></a>
+      <a class="card" href="create-post-discharge/index.html"><div class="badge">4</div><h3>Create a Post-Discharge Referral</h3><p>Find a member, review their Post-Discharge benefit, and create a referral for a recently discharged member.</p><span class="cta">Start module &rarr;</span></a>
+      <a class="card" href="phcs-manage-referral/index.html"><div class="badge">5</div><h3>Managing a Referral</h3><p>Read a referral, check its status, review encounters, and add notes.</p><span class="cta">Start module &rarr;</span></a>
+      <a class="card" href="phcs-exceptions/index.html"><div class="badge">6</div><h3>Managing Exceptions and Escalations</h3><p>Recognize when to escalate and submit a PHCS support ticket through Zendesk.</p><span class="cta">Start module &rarr;</span></a>
+      <a class="card" href="phcs-knowledge-check/index.html"><div class="badge">7</div><h3>Knowledge Check</h3><p>Walk through a scenario, take a short quiz, and earn your certificate of completion.</p><span class="cta">Start module &rarr;</span></a>
+    </div>
+  </div>
+
+  <!-- Medicaid Track -->
+  <div class="tab-panel" id="tab-medicaid">
+    <p class="tab-desc">Medicaid programs for Michigan and Illinois. Complete all modules in order.</p>
+    <div class="grid">
+      <a class="card banner" href="../shared/module-1-why-benefits-hub/index.html?partner=humana"><div class="badge shared">1</div><div class="banner-text"><h3>Benefits Hub Overview</h3><p>See the value Benefits Hub brings to your day-to-day work as a care manager, and what's ahead in this training.</p></div><span class="cta">Begin here &rarr;</span></a>
+      <a class="card" href="signing-in/index.html"><div class="badge">2</div><h3>Signing In to Benefits Hub</h3><p>Sign in with your Humana SSO link and get oriented to the home screen.</p><span class="cta">Start module &rarr;</span></a>
+      <a class="card" href="create-meals/index.html"><div class="badge">3</div><h3>Create a Meals Referral</h3><p>Find a member, review their Meals benefit, and create a Hive to Table referral for 21 meals per week.</p><span class="cta">Start module &rarr;</span></a>
+      <a class="card" href="create-fall-kit/index.html"><div class="badge">4</div><h3>Create a Fall Prevention Kit Referral</h3><p>Find a member and create a one-per-lifetime Fall Prevention Kit referral.</p><span class="cta">Start module &rarr;</span></a>
+      <a class="card" href="medicaid-manage-referral/index.html"><div class="badge">5</div><h3>Managing a Referral</h3><p>Read a referral, check its status, review encounters, and add notes.</p><span class="cta">Start module &rarr;</span></a>
+      <a class="card" href="medicaid-exceptions/index.html"><div class="badge">6</div><h3>Managing Exceptions and Escalations</h3><p>Recognize when to escalate and submit a Medicaid support ticket through Zendesk.</p><span class="cta">Start module &rarr;</span></a>
+      <a class="card" href="medicaid-knowledge-check/index.html"><div class="badge">7</div><h3>Knowledge Check</h3><p>Walk through a scenario, take a short quiz, and earn your certificate of completion.</p><span class="cta">Start module &rarr;</span></a>
+    </div>
+  </div>
+
+  <!-- C3A Track -->
+  <div class="tab-panel" id="tab-c3a">
+    <p class="tab-desc">C3A supplemental benefits, with a points-based allowance. Complete all modules in order.</p>
+    <div class="grid">
+      <a class="card banner" href="../shared/module-1-why-benefits-hub/index.html?partner=humana"><div class="badge shared">1</div><div class="banner-text"><h3>Benefits Hub Overview</h3><p>See the value Benefits Hub brings to your day-to-day work as a case manager, and what's ahead in this training.</p></div><span class="cta">Begin here &rarr;</span></a>
+      <a class="card" href="signing-in/index.html"><div class="badge">2</div><h3>Signing In to Benefits Hub</h3><p>Sign in with your Humana SSO link and get oriented to the home screen.</p><span class="cta">Start module &rarr;</span></a>
+      <a class="card" href="create-otc/index.html"><div class="badge">3</div><h3>Create an Items Referral</h3><p>Find a member, review their C3A points, and create an Items referral for the Urinal.</p><span class="cta">Start module &rarr;</span></a>
+      <a class="card" href="create-transportation/index.html"><div class="badge">4</div><h3>Create a Transportation Referral</h3><p>Create a One-Way Rideshare referral: care management group, addresses, ride date and time, and special instructions.</p><span class="cta">Start module &rarr;</span></a>
+      <a class="card" href="create-bill-pay/index.html"><div class="badge">5</div><h3>Create a Bill Pay Referral</h3><p>Create a General Supports for Living Bill Pay referral, where the amount you enter sets the points.</p><span class="cta">Start module &rarr;</span></a>
+      <a class="card" href="c3a-manage-referral/index.html"><div class="badge">6</div><h3>Managing a Referral</h3><p>Read a referral, check its status, review encounters, and add notes.</p><span class="cta">Start module &rarr;</span></a>
+      <a class="card" href="c3a-exceptions/index.html"><div class="badge">7</div><h3>Managing Exceptions and Escalations</h3><p>Recognize when to escalate and submit a C3A support ticket through Zendesk.</p><span class="cta">Start module &rarr;</span></a>
+      <a class="card" href="c3a-knowledge-check/index.html"><div class="badge">8</div><h3>Knowledge Check</h3><p>Walk through a scenario, take a short quiz, and earn your certificate of completion.</p><span class="cta">Start module &rarr;</span></a>
+    </div>
+  </div>
+
+  <!-- Resource Library -->
+  <a class="reslib-banner" href="library.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M4 19.5A2.5 2.5 0 004.5 22H20V2H6.5A2.5 2.5 0 004 4.5v15z"/></svg>
+    <span>Resource Library — Job aids, FAQ, and reference PDFs for all programs</span>
+    <span class="arrow">&rarr;</span>
+  </a>
+</main>
+
+<footer>
+  &copy; 2027 The Helper Bees. This training is for authorized Humana case managers only.
+</footer>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+      document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>

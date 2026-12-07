@@ -1,0 +1,166 @@
+/* PHCS: create a Personal Care referral. Member Test1414 (Member Test14), PHCS allowance 80, nothing used yet.
+   Screens follow the Humana UAT captures (Dec 2026). `say` = narration script, `sub` = on-screen caption.
+   Narration is explanatory, not a read-out of the screen. Audio files are recorded separately (see narration script).
+   Lines identical to the Medicaid Meals module reuse its recorded clips (pc_01, pc_02, pc_12_cart, pc_14_checkout, pc_15_thanks, pc_16_row). */
+(function () {
+  var K = GuideKit({ member: 'Test1414', program: 'PHCS80', qty: 80, groups: [['pcNarr'], ['pcBathing', 'pcDressing', 'pcToileting', 'pcTransferring', 'pcMobility']] });
+  var S = K.S, MID = K.MID;
+  var SEARCH = { first: 'Member', last: 'Test14', dob: '1960-01-14' };
+  var ADL = ['pcBathing', 'pcDressing', 'pcToileting', 'pcTransferring', 'pcMobility'];
+  function home(H, adv) { var s = S(H); if (s.route.name !== 'home') { H.TM.reset(); } s = S(H); s.adv = !!adv; s.advErr = ''; if (adv) s.advForm = { first: '', last: '', dob: '' }; H.TM.go({ name: 'home' }); }
+  function filled(H) { var s = S(H); s.adv = true; s.advForm = { first: SEARCH.first, last: SEARCH.last, dob: SEARCH.dob }; s.advErr = ''; H.TM.go({ name: 'home' }); }
+
+  window.GUIDE_CONFIG = {
+    engine: '../engine/bh-mock.html',
+    logo: '../assets/img/bee-icon.png',
+    finishHref: '../Begin-Training.html',
+    scenarios: ['Create a PHCS Personal Care referral'],
+
+    cover: {
+      badge: 'Benefits Hub',
+      title: 'Create a PHCS Personal Care Referral',
+      sub: 'PHCS gives a member 80 hours of Personal Care. In this module you will create a Personal Care referral for a training member, from searching for the member to checkout, on the real Benefits Hub screens.',
+      meta: [['~11 minutes', 'self-paced'], ['80 hours', 'Personal Care']],
+      au: 'pc_00_cover.mp3',
+      say: 'PHCS gives a member eighty hours of Personal Care. In this module, you\'ll create a Personal Care referral for a training member, from finding the member to checkout, on the real Benefits Hub screens.'
+    },
+
+    steps: [
+      { id: 'options', au: 'pc_01_options.mp3', info: true,
+        h: 'Two ways to find a member',
+        sub: 'Most of the time you search with the <b>member number</b> in the search box. If you don\'t have it, select <b>Advanced Search</b> and enter the member\'s <b>First Name</b>, <b>Last Name</b> and <b>Date of Birth</b>. <b>All three are required.</b>',
+        say: 'There are two ways to find a member. Most of the time, you\'ll type the member number into the search box. If you don\'t have the member number, open Advanced Search instead. There, you enter the first name, last name, and date of birth. All three are required, so have them ready.',
+        enter: function (H) { filled(H); },
+        target: '.advlink', tag: 'Search without a member number' },
+
+      { id: 'id', au: 'pc_02_id.mp3',
+        h: 'Search by member number',
+        sub: 'Type the member number <b>Test1414</b> in the search box and press <b>Enter</b>.',
+        say: 'We have the member number, so type it into the search box and press Enter.',
+        enter: function (H) { home(H, false); },
+        target: '#memberSearch', tag: 'Type the member number',
+        done: function (H) { var r = H.route(); return r.name === 'member' && r.id === MID; } },
+
+      { id: 'overview', au: 'pc_03_overview.mp3', info: true,
+        h: 'Check the member overview',
+        sub: 'The <b>Overview</b> shows the member\'s name, date of birth, address, phone, email and preferred language. Below it are the member\'s benefits, one tile for each. This member has one: <b>PHCS</b>.',
+        say: 'The overview confirms who you have: name, date of birth, address, phone, and preferred language. Below it are the member\'s benefits, one tile for each. This member has one: PHCS.',
+        enter: function (H) { K.ensureMember(H, false); },
+        target: '.ov', tag: 'Confirm the member' },
+
+      { id: 'tile', au: 'pc_04_tile.mp3',
+        h: 'Open the PHCS benefit',
+        sub: 'Select the <b>PHCS</b> tile.',
+        say: 'Click the PHCS tile, since that\'s the benefit we\'re setting up.',
+        enter: function (H) { K.ensureMember(H, false); },
+        target: '.tile[title="PHCS"]', tag: 'Select this benefit',
+        done: function (H) { return S(H).tile[MID] === H.authId(MID, K.PROG); } },
+
+      { id: 'auth', au: 'pc_05_auth.mp3',
+        h: 'Check the authorization, then add a referral',
+        sub: 'The <b>Plan Allowance</b> is 80 hours. Nothing is <b>Used</b> or <b>Pending</b>, so all 80 are <b>Remaining</b>. Select <b>Add Referral</b>.',
+        say: 'Below the tile is the authorization. The plan allowance is eighty hours. Nothing is used or pending yet, so the full amount is remaining. Click Add Referral.',
+        enter: function (H) { K.ensureMember(H, true); },
+        target: '[data-add-ref]', tag: 'Select Add Referral',
+        done: function (H) { return H.route().name === 'add'; } },
+
+      { id: 'address', au: 'pc_06_address.mp3', info: true,
+        h: 'Confirm the service address',
+        sub: 'Check the address in <b>Available Services for Member Test14 in 33101</b>. To use a different address, select <b>(change service address)</b>. <b>Once the referral is created, the address can\'t be edited.</b> If it\'s wrong, submit a Zendesk ticket to close the referral, then submit a new one.',
+        say: 'Before you choose the service, confirm where the care will take place. The services shown are for the zip code in this heading. If the service address is different, click change service address and enter it now. This matters, because once the referral is created, the address can\'t be edited. If it\'s wrong, you\'ll submit a Zendesk ticket to have the referral closed, and then submit a new one.',
+        enter: function (H) { K.ensureAdd(H, false); },
+        target: '[data-addr]', tag: 'Change service address' },
+
+      { id: 'service', au: 'pc_07_service.mp3',
+        h: 'Choose the service',
+        sub: 'The <b>Service Category</b> list has <b>All Categories</b> and <b>In Home Support</b>. Select <b>Search For Services</b>, then choose <b>Personal Care</b>.',
+        say: 'You can leave the service category on all categories. Click Search For Services, and choose Personal Care.',
+        enter: function (H) { K.ensureAdd(H, false); },
+        target: K.svcTarget, tag: K.svcTag('Personal Care'),
+        done: function (H) { return !!(H.form() && H.form().svc); } },
+
+      { id: 'details', au: 'pc_08_details.mp3', info: true,
+        h: 'Review the selected service',
+        sub: '<b>Selected Service Details</b> shows the <b>Service ID</b>, <b>Service Name</b>, <b>Points</b>: 80.00, the full allowance, and the <b>Status</b>. Hover over the <b>Description</b> to read all of it. The <b>Service Questions</b> are below.',
+        say: 'Once you choose the service, Benefits Hub shows its details, including the points, which is the full eighty. Below that are the service questions.',
+        enter: function (H) { K.ensureForm(H, -1); },
+        target: '.ssd', tag: 'Service details' },
+
+      { id: 'narr', au: 'pc_09_narr.mp3', info: true,
+        h: 'Referral Narrative (optional)',
+        sub: '<b>Referral Narrative</b> is the first question and it isn\'t required. Enter anything the provider should know, or <b>N/A</b>. Your answer is saved with the service questions.',
+        say: 'The first question is the referral narrative, and it isn\'t required. Enter anything the provider should know, or put N/A if you have nothing to add. Your answer is saved with the rest of the service questions.',
+        enter: function (H) { K.ensureForm(H, -1); K.clear(H, ['pcNarr']); },
+        target: '#q-pcNarr', tag: 'Optional' },
+
+      { id: 'adl', au: 'pc_10_adl.mp3',
+        h: 'Answer the five help questions',
+        sub: 'Each question is required, and the answer is <b>Yes</b> or <b>No</b>: <b>Bathing</b>, <b>Dressing</b>, <b>Toileting</b>, <b>Transferring</b>, and <b>Walking and or Mobility</b>. To qualify for this benefit, the member must need help with at least one, so <b>at least one answer must be Yes</b>.',
+        say: 'Now the five required questions: bathing, dressing, toileting, transferring, and walking or mobility. Each one asks whether the member needs help with those tasks, and the answer is yes or no. To qualify for this benefit, the member needs help with at least one of them, so at least one answer must be yes. Answer all five.',
+        enter: function (H) { K.ensureForm(H, 0); K.clear(H, ADL); },
+        target: function (H) { return K.missing(H, ADL) || H.q('#q-pcBathing'); }, tag: 'Answer each question',
+        done: function (H) { return K.answered(H, ADL); } },
+
+      { id: 'order', au: 'pc_11_order.mp3', info: true,
+        h: 'Check the order details',
+        sub: 'Under <b>Order Details</b>, <b>Quantity</b> is <b>1</b> and <b>Total Points</b> is <b>80</b>. One referral uses the member\'s full PHCS allowance, so there is nothing to change.',
+        say: 'Look at order details. The quantity is one, and total points is eighty. One Personal Care referral covers the member\'s full allowance, so there\'s nothing for you to change here.',
+        enter: function (H) { K.ensureForm(H, 1); },
+        target: function (H, doc) { return doc.querySelector('.order'); }, tag: '1 referral, 80 points' },
+
+      { id: 'cart', au: 'pc_12_cart.mp3',
+        h: 'Add it to the cart',
+        sub: 'When the required questions are answered, <b>Add to Cart</b> turns on. Select it.',
+        say: 'The required questions are answered, so Add to Cart is active. Click it.',
+        enter: function (H) { K.ensureForm(H, K.GROUPS.length); },
+        target: '#addToCart', tag: 'Select Add to Cart',
+        done: function (H) { return H.route().name === 'cart'; } },
+
+      { id: 'review', au: 'pc_13_review.mp3', info: true,
+        h: 'Review the Referrals Summary',
+        sub: 'The summary lists the service with its quantity and points. Check the <b>Service Address</b>: <b>it can\'t be edited after checkout.</b> If it\'s wrong, remove the item with the trash icon, go back, and change the address first. The eye icon lets you review your answers.',
+        say: 'This is the Referrals Summary. It lists the service with its quantity and points. Check the service address now, because this is where the care will take place, and it can\'t be edited after checkout. If it\'s wrong, remove the item with the trash icon, go back, and change it before you check out. The eye icon lets you review your answers.',
+        enter: function (H) { K.ensureCart(H); },
+        target: K.addressCard, tag: 'Verify the address' },
+
+      { id: 'checkout', au: 'pc_14_checkout.mp3',
+        h: 'Check out and confirm',
+        sub: 'Select <b>Checkout</b>. Benefits Hub asks you to confirm. Select <b>Confirm</b>.',
+        say: 'Click Checkout, and then Confirm. If your cart has more than one item, they\'re all submitted at the same time.',
+        enter: function (H) { H.TM.closeDialog(); K.ensureCart(H); },
+        target: K.confirmTarget, tag: K.confirmTag,
+        done: K.thanksOpen },
+
+      { id: 'thanks', au: 'pc_15_thanks.mp3',
+        h: 'Referral submitted',
+        sub: 'Benefits Hub confirms: <b>Thank you. Your referrals have been submitted.</b> The cart is now empty. Select <b>Continue</b>.',
+        say: 'Benefits Hub confirms that the referral has been submitted, and the cart is empty. Click Continue.',
+        enter: function (H) { K.toThanks(H); },
+        target: '#thanksOk', tag: 'Select Continue',
+        done: K.submittedDone },
+
+      { id: 'row', au: 'pc_16_row.mp3', info: true,
+        h: 'See the new referral',
+        sub: 'The new referral is in the table with the status <b>Approved</b>. There\'s no provider yet, and no notes, encounters, or points used. Approved means the system recognizes the referral but it hasn\'t been assigned to a local provider yet.',
+        say: 'The new referral is in the table, with the status Approved. Approved means the system recognizes the referral, but it hasn\'t been assigned to a local provider yet. So there\'s no provider listed, and no notes, encounters, or points used.',
+        enter: function (H) { K.showRow(H); },
+        target: 'tr[data-expand]', tag: 'Your new referral' },
+
+      { id: 'balance', au: 'pc_17_balance.mp3', info: true,
+        h: 'See how the hours changed',
+        sub: '<b>Pending</b> now shows 80.00, and <b>Remaining</b> is 0.00. Pending means the hours are ready for use after the referral entry.',
+        say: 'Now look at the authorization again. The eighty hours have moved to pending, and remaining is zero. Pending means those hours are ready for use now that the referral has been entered.',
+        enter: function (H) { K.showRow(H); },
+        target: '.authrow', tag: '80 Pending' }
+    ],
+
+    outro: {
+      eyebrow: 'All set',
+      title: 'You created a PHCS Personal Care referral.',
+      sub: 'You searched for the member, chose the PHCS benefit, answered the Personal Care questions, checked the service address, and checked out.',
+      links: [{ href: '../library.html', label: 'Resource library' }],
+      au: 'pc_18_outro.mp3',
+      say: 'You\'ve created a PHCS Personal Care referral: you searched for the member, answered the Personal Care questions, checked the service address, and checked out. The resource library is linked here. Next, manage the referral you just created.'
+    }
+  };
+})();
