@@ -478,7 +478,7 @@ var SCREENS = [
 
   { t:'overview', render:'overview', au:'02_overview.mp3',
     h:'Here\'s what your referral page looks like',
-    sub:'Here\'s the referral on file for the Homemaker-2 hr. There\'s a lot here, so let\'s break it down one piece at a time.' },
+    sub:'Here\'s the referral on file for the Hive to Table 14 Meals per Week. There\'s a lot here, so let\'s break it down one piece at a time.' },
 
   { t:'section', mode:'status', key:'status', n:1, of:6, au:'03_status.mp3', auReveal:'04_status_reveal.mp3',
     h:'Understand the status',
@@ -499,7 +499,7 @@ var SCREENS = [
 
   { t:'section', mode:'encsummary', key:'encsummary', n:5, of:6, au:'15_encsummary.mp3', ungated:true,
     h:'Check the balance & key dates',
-    sub:'Above the encounter list, here\'s the authorization\'s Allowed, Used, and Remaining — plus the Key Dates below it, which track this referral\'s status history: when it was received, assigned, accepted, or declined.' },
+    sub:'Above the encounter list, here\'s the referral\'s Encounter Summary — Allowed, Used, and Remaining — plus the Key Dates below it, which track this referral\'s status history: when it was received, assigned, accepted, or declined.' },
 
   { t:'section', mode:'encounters', key:'encounters', n:6, of:6, au:'16_encounters.mp3', auReveal:'17_encounters_reveal.mp3',
     h:'Review encounters',
@@ -668,7 +668,7 @@ function renderCard(vwrap, mode){
   var statusBlockHtml = statusFieldHtml +
     '<div class="pm-dl">'+
     '<div><span>Source</span><b>Portal</b></div>'+
-    '<div><span>Service</span><b>Homemaker-2 hr</b></div>'+
+    '<div><span>Service</span><b>Hive to Table 14 Meals per Week</b></div>'+
     '</div>'+
     (readOnly?'':infoToggle('source', 'What does Source mean?', '<b>Source</b> shows how the referral came in. Since case managers create referrals by logging into the Portal, any referral you enter will always show Source: Portal. You may occasionally see eFax or Phone on a referral that came in through another channel — this just tells you where to look if you need to trace the original request.'));
 
@@ -814,8 +814,11 @@ function renderCard(vwrap, mode){
   /* View SDQ reveal — this service has no Service Detail Questions */
   var sdqPanelHtml = sdqVisible
     ? '<div class="pm-revealpanel" style="margin-top:10px;"><h6>Service Detail Questions</h6>'+
-      '<div class="pm-noteempty">No Service Detail Questions were answered for this referral.</div>'+
-      '<div class="infonote" style="margin-top:10px;">'+ICON_INFO+'<span>The Homemaker-2 hr doesn\'t ask any Service Questions when the referral is entered, so this panel is empty. Meals services do ask them (for example, the member\'s chronic condition), and the answers would show here.</span></div>'+
+      '<div class="pm-sdqrow"><span>Dietary Meal Type <i>*</i></span><b>Diabetes-Friendly</b></div>'+
+      '<div class="pm-sdqrow"><span>Allergens <i>*</i></span><b>Shellfish</b></div>'+
+      '<div class="pm-sdqrow"><span>Special Delivery Instructions/Allergens/Food Preferences</span><b>Leave with the front desk if no one answers.</b></div>'+
+      '<div class="pm-sdqrow"><span>Member\'s Chronic Condition <i>*</i></span><b>N/A</b></div>'+
+      '<div class="infonote" style="margin-top:10px;">'+ICON_INFO+'<span>These are the answers entered when the referral was created. Each service asks its own questions, so the list changes by service. They are read-only here.</span></div>'+
       '</div>'
     : '';
 
@@ -828,30 +831,30 @@ function renderCard(vwrap, mode){
   /* ---- Encounters ---- */
   var taskHtml = '';
   if(encVisible){
-    var TASKS=[["Clean house",1],["Assess the members environment",0],["Change/make the member\'s bed",0],["Clean member\'s bathroom(s)",0],["Clean member\'s kitchen",0],["Clean member\'s main living area",0],["Prepare meals for member",0],["Serve meals to member",0],["Laundering member\'s clothes",0]];
-    taskHtml = '<div class="pm-revealpanel"><h6>Encounter details</h6><div class="pm-dl" style="margin-bottom:10px;"><div><span>Service</span><b>Homemaker-2 hr</b></div><div><span>Date of Service</span><b>11/17/2026</b></div><div><span>In</span><b>10:00 AM</b></div><div><span>Out</span><b>12:00 PM</b></div><div><span>Hours</span><b>2.00</b></div></div>'+
-      '<div class="pm-dl" style="display:block;margin-bottom:10px;"><span style="display:block;margin-bottom:6px;">Service Tasks</span>'+
-      TASKS.map(function(t){ return '<div style="margin:4px 0;">'+(t[1]?'&#10003;':'&#9675;')+' '+t[0]+'</div>'; }).join('')+'</div>'+
-      '<div class="infonote" style="margin-top:10px;">'+ICON_INFO+'<span>A checkmark shows a task the provider confirmed during the visit. Service Tasks vary by service. Meals encounters list delivery tasks instead, such as Delivery Status, Delivery Date, Ship Date, Tracking Number, Tracking URL, Carrier, and Merchant Order ID. Tasks marked Required must be completed.</span></div>'+
+    var TASKS=[["Delivery Status","Confirmation: complete",1,1],["Delivery Date","Completed: 11/17/2026",1,1],["Ship Date","Completed: 11/17/2026",1,1],["Carrier","Confirmation: UPS",1,1],["Tracking Number","Confirmation: on file",1,1],["Tracking URL","Confirmation: link on file",1,1],["Merchant Order ID","",0,0]];
+    taskHtml = '<div class="pm-revealpanel"><h6>Encounter details</h6>'+
+      '<div style="margin-bottom:10px;"><div style="font-size:10.5px;color:#8a9b91;font-weight:700;margin-bottom:6px;">Service Tasks</div>'+
+      TASKS.map(function(t){ return '<div style="margin:8px 0;display:flex;gap:8px;align-items:flex-start;"><em style="font-style:normal;width:14px;flex:none;color:#2e7d4f;font-weight:800;">'+(t[2]?'&#10003;':'&#9675;')+'</em><div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><strong style="font-size:13px;color:#222;">'+t[0]+'</strong>'+(t[3]?'<i style="font-style:normal;display:inline-block;background:#d9622b;color:#fff;border-radius:8px;font-size:10px;font-weight:800;padding:1px 8px;">Required</i>':'')+'</div>'+(t[1]?'<div style="font-size:11.5px;color:#6b7d73;margin-top:2px;">'+t[1]+'</div>':'')+'</div></div>'; }).join('')+'</div>'+
+      '<div class="infonote" style="margin-top:10px;">'+ICON_INFO+'<span>For a meals referral, the encounter is the delivery. <b>Delivery Status</b>, <b>Ship Date</b>, <b>Delivery Date</b>, <b>Carrier</b>, <b>Tracking Number</b>, and <b>Tracking URL</b> are Required tasks. Check them when a member asks where their meals are. A checkmark shows a task the provider confirmed. <b>Merchant Order ID</b> is not required. Other services list different tasks.</span></div>'+
       '</div>';
   }
   var hotEnc = isFocused && mode==='encounters' && !encViewed;
   var encRowHtml = readOnly
     ? '<table class="pm-enctable"><tr><th>ID</th><th>Status</th><th>Date</th><th>Rendering Provider</th><th>Created By</th><th>Modified By</th><th></th></tr>'+
-      '<tr><td>195</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>11/17/2026</td><td>Test Provider<br>#333'+ICON_COPY+'</td><td>Provider User</td><td>Provider User</td>'+
+      '<tr><td>196</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>11/17/2026</td><td>Test Provider<br>#333'+ICON_COPY+'</td><td>Provider User</td><td>Provider User</td>'+
       '<td><span class="pm-expand-circle">'+ICON_CHEVRON+'</span></td></tr>'+
       '</table>'
     : '<table class="pm-enctable"><tr><th>ID</th><th>Status</th><th>Date</th><th>Rendering Provider</th><th>Created By</th><th>Modified By</th><th></th></tr>'+
-      '<tr class="'+(hotEnc?'pm-row-hot':'')+'"><td>195</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>11/17/2026</td><td>Test Provider<br>#333'+ICON_COPY+'</td><td>Provider User</td><td>Provider User</td>'+
+      '<tr class="'+(hotEnc?'pm-row-hot':'')+'"><td>196</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>11/17/2026</td><td>Test Provider<br>#333'+ICON_COPY+'</td><td>Provider User</td><td>Provider User</td>'+
       '<td><button class="pm-enctrigger'+(hotEnc?' pm-hot':'')+'" id="pmEncExpandBtn" style="position:relative;"><span class="pm-expand-circle'+(encVisible?' open':'')+'">'+ICON_CHEVRON+'</span>'+
       '<span class="pm-reveal-pill mini'+(encViewed?' done':'')+'">'+(encViewed?'Viewed':'Select to reveal')+'</span>'+(hotEnc?hotTag('Click to reveal'):'')+'</button></td></tr>'+
       '</table>' + taskHtml;
 
   var hotEncSummary = (isFocused && mode==='encsummary') || (mode==='review' && (answered['rq_current']||0)===3 && answered['rq_balance']===undefined);
   var encSummaryInner = '<div class="pm-encbox" style="margin-top:14px;">'+
-    '<div><b>6</b><span>Allowed</span></div><div><b>1</b><span>Used</span></div><div><b>5</b><span>Remaining</span></div>'+
+    '<div><b>1</b><span>Allowed</span></div><div><b>1</b><span>Used</span></div><div><b>0</b><span>Remaining</span></div>'+
     '</div>'+
-    (readOnly?'':infoToggle('encsummary', 'What do Allowed / Used / Remaining mean?', '<b>Allowed</b> is the total on the authorization, <b>Used</b> is what completed encounters have already counted against it, and <b>Remaining</b> is Allowed minus Used. The member does not have to use the full amount right away. This California member is allowed 6 visits, and 1 has been used.')) +
+    (readOnly?'':infoToggle('encsummary', 'What do Allowed / Used / Remaining mean?', '<b>Allowed</b> is the total on the authorization, <b>Used</b> is what completed encounters have already counted against it, and <b>Remaining</b> is Allowed minus Used. This Encounter Summary counts encounters, which for a meals referral are deliveries. Your points are tracked separately on the authorization above. Here, 1 delivery is allowed and 1 has been used.')) +
     '<div class="pm-dl" style="margin-top:14px;">'+
     '<div><span>Date Received</span><b>11/17/2026</b></div>'+
     '<div><span>Date Accepted</span><b>11/17/2026</b></div>'+
@@ -864,15 +867,15 @@ function renderCard(vwrap, mode){
     : encSummaryInner;
 
   var encSectionHtml = readOnly
-    ? '<div class="pm-section-title">Encounters for Ref ID 113</div>'+
+    ? '<div class="pm-section-title">Encounters for Ref ID 114</div>'+
       '<div class="pm-notespanel"><div class="pm-noteempty">No encounters yet.</div></div>'
-    : '<div class="pm-section-title">Encounters for Ref ID 113</div>'+
-      '<div class="infonote" style="margin-top:0;margin-bottom:10px;">'+ICON_INFO+'<span>An <b>Encounter</b> is created each time a provider delivers the service — it\'s what moves the numbers above from Allowed toward Used. This referral has one completed encounter, the Homemaker-2 hr visit, so select the arrow to see the details the provider confirmed.</span></div>'+
+    : '<div class="pm-section-title">Encounters for Ref ID 114</div>'+
+      '<div class="infonote" style="margin-top:0;margin-bottom:10px;">'+ICON_INFO+'<span>An <b>Encounter</b> is created each time a provider delivers the service — it\'s what moves the numbers above from Allowed toward Used. This referral has one completed encounter, the meal delivery, so select the arrow to see the delivery details the provider confirmed.</span></div>'+
       encRowHtml +
       infoToggle('encfields', 'What do these columns mean?', '<b>ID</b> is a unique identifier for this encounter. <b>Status</b> shows where it stands — usually Completed once billed. <b>Date</b> is when the service was actually delivered. <b>Rendering Provider</b> is who performed it, which can differ from the referral\'s main provider if the work was subcontracted.');
 
   /* ---- Assemble, based on mode ---- */
-  var cardInner = '<h5>Service Details (Ref ID 113)</h5>';
+  var cardInner = '<h5>Service Details (Ref ID 114)</h5>';
   if(showStatus) cardInner += statusBlockHtml;
   if(showProvider) cardInner += providerBlockHtml;
   if(showNarrative) cardInner += narrativeBlockHtml;
@@ -890,12 +893,12 @@ function renderCard(vwrap, mode){
      height that was otherwise forcing an unwanted scrollbar. */
   var showTopRow = (mode==='overview'||mode==='review');
   var topRowHtml = !showTopRow ? '' : (
-    '<div class="pm-section-title" style="margin-top:0;">Authorizations for Homemaking</div>'+
-    '<div class="pm-dl" style="margin-bottom:14px;"><div><span>Effective</span><b>11/17/2026</b></div><div><span>Expires</span><b>12/31/2027</b></div><div><span>Plan code / option</span><b>–</b></div><div><span>Plan Allowance</span><b>6.00</b></div><div><span>Used</span><b>1.00</b></div><div><span>Pending</span><b>5.00</b></div><div><span>Remaining</span><b>0.00</b></div></div>'+
-    '<div class="pm-section-title" style="margin-top:0;">Referrals for Homemaking (1)</div>'+
+    '<div class="pm-section-title" style="margin-top:0;">Authorizations for Post-Acute Meals Program</div>'+
+    '<div class="pm-dl" style="margin-bottom:14px;"><div><span>Effective</span><b>11/17/2026</b></div><div><span>Expires</span><b>12/31/2027</b></div><div><span>Plan code / option</span><b>–</b></div><div><span>Plan Allowance</span><b>28.00</b></div><div><span>Used</span><b>14.00</b></div><div><span>Pending</span><b>0.00</b></div><div><span>Remaining</span><b>14.00</b></div></div>'+
+    '<div class="pm-section-title" style="margin-top:0;">Referrals for Post-Acute Meals Program (1)</div>'+
     '<table class="pm-reftable" style="margin-bottom:0;"><tr><th>Received</th><th>Status</th><th>Service</th><th>Provider</th><th>Notes</th><th>Encounters</th><th>Points Used</th><th>Action</th></tr>'+
     '<tr><td>11/17/2026</td><td><span class="pm-badge-status"><i></i>Accepted By Provider</span></td>'+
-    '<td>Homemaker-2 hr</td><td>Test Provider<br>#333'+ICON_COPY+'</td><td>'+(noteDone?1:0)+'</td><td>1</td><td>1.00</td>'+
+    '<td>Hive to Table 14 Meals per Week</td><td>Test Provider<br>#333'+ICON_COPY+'</td><td>'+(noteDone?1:0)+'</td><td>1</td><td>14.00</td>'+
     '<td><div class="pm-expand-circle open">'+ICON_CHEVRON+'</div></td></tr></table>');
 
   var inner = topbar(0) + backrow('Member Test1','Member #: Test111') + reviewRecapHtml + topRowHtml + detailHtml + (showEncDetail ? encSectionHtml : '');
@@ -1051,14 +1054,14 @@ var REVIEW_QUESTIONS = [
       {label:"Whether the member asked for it twice.", correct:false}
     ],
     explain:"Provider contact info, including the phone number, is visible on the referral regardless of status — but you should only share the phone number with the member once the provider has accepted. Since this referral shows Accepted By Provider, it's fine to share here." },
-  { key:'balance', q:"Look at the Allowed, Used, and Remaining numbers above — how many are left on this authorization?",
+  { key:'balance', q:"Look at the Encounter Summary above — how many encounters (deliveries) are left on this referral?",
     opts:[
+      {label:"0", correct:true},
       {label:"1", correct:false},
-      {label:"6", correct:false},
-      {label:"5", correct:true},
+      {label:"14", correct:false},
       {label:"Can't tell from this screen", correct:false}
     ],
-    explain:"Remaining is Allowed minus Used: 6 - 1 = 5. The member does not have to use the full amount right away." },
+    explain:"Remaining is Allowed minus Used: 1 - 1 = 0. The one delivery on this referral is done. Points are tracked separately on the authorization." },
   { key:'narrative', q:"Select the Referral Narrative field above to check — what does it tell you about this referral?",
     opts:[
       {label:"No narrative has been entered for this referral.", correct:true},
@@ -1223,6 +1226,7 @@ function render(){
       '<h1 class="hl">You\'re ready to manage a referral!</h1>'+
       '<p class="sub">You now know how to read a referral\'s status, find provider contact information, check the referral narrative, check its remaining balance, review encounters once a service is complete, and add a note of your own. Keep this module on hand as a reference. Continue on to the next module when you\'re ready.</p>'+
       '<a class="reslink" href="../resources/Understanding Benefits, Balances, Referrals, and Notes - Job Aid.pdf" target="_blank" rel="noopener"><svg class="reslink-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>Job Aid: Understanding Benefits, Balances, Referrals, and Notes</span><svg class="reslink-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
+      '<a class="reslink" href="../resources/Meal Points Guide - Job Aid.pdf" target="_blank" rel="noopener"><svg class="reslink-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>Job Aid: Meal Points Guide</span><svg class="reslink-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
       '</div>';
     stage.appendChild(d3);
     next.disabled = false;

@@ -512,10 +512,11 @@
 
 <script>
 /* ================================================================
-   CENTENE BUILD NOTE: the scenario and quiz follow a Homemaker-2 hr
-   referral (12.00 points, quantity 1) on the Homemaking tile
-   (12.00 allowance, IL) for tester Member Test3 / test333, using the
-   Service ID 29347 and member data from the 12/3 UAT screenshots.
+   CENTENE BUILD NOTE: the scenario and quiz follow a Hive to Table
+   14 Meals per Week referral (14.00 points, quantity 1) on the
+   Post-Acute Meals Program tile (28 points per discharge) for tester
+   Member Test3 / test333, Service ID 29377 (12/7 UAT captures).
+   One quiz question keeps the Homemaking visit rule.
    Quiz: 8 questions, one per concept across Modules 3-6.
 
    STRUCTURE:
@@ -550,7 +551,7 @@ var SCREENS = [
   { t:'scenario',
     eyebrow:'Put it all together',
     h:'A referral, start to finish',
-    sub:"A member calls in asking about getting Homemaker-2 hr services set up for their home. Let's follow that one referral through its whole lifecycle, right here, the same way you'd see it play out over several calls in real life.",
+    sub:"A member calls in asking about getting home-delivered meals after a hospital stay. Let's follow that one referral through its whole lifecycle, right here, the same way you'd see it play out over several calls in real life.",
     au:'03_scenario_intro.mp3',
     steps:[
       {n:1, b:'Find the member, then submit', s:'Search for them, then walk through adding the referral, right here in the module.'},
@@ -561,7 +562,7 @@ var SCREENS = [
   { t:'story', chapter:'submit', stepLabel:'Scenario 1 of 5',
     eyebrow:'Find the member, then submit',
     h:'Get the referral moving',
-    sub:"Search using ID test333 to pull up Member Test3's profile, then choose the Homemaking benefit, the Homemaker-2 hr, confirm the quantity, add it to your cart, and check out.",
+    sub:"Search using ID test333 to pull up Member Test3's profile, then choose the Post-Acute Meals Program benefit, the Hive to Table 14 Meals per Week, confirm the quantity, add it to your cart, and check out.",
     au:'04_story_submit.mp3'},
 
   { t:'story', chapter:'new', stepLabel:'Scenario 2 of 5',
@@ -585,7 +586,7 @@ var SCREENS = [
   { t:'story', chapter:'completed', stepLabel:'Scenario 5 of 5', needsEnc:true,
     eyebrow:'Following up',
     h:'Confirm the service was completed',
-    sub:"After some back-and-forth, here's how the referral wrapped up. The provider's contact info is now visible since they accepted — take a look, then check the encounter for the provider's own confirmation the visit was completed.",
+    sub:"After some back-and-forth, here's how the referral wrapped up. The provider's contact info is now visible since they accepted — take a look, then check the encounter for the provider's own confirmation the delivery was completed.",
     au:'08_story_completed.mp3'},
 
   { t:'transition',
@@ -595,25 +596,25 @@ var SCREENS = [
 
   { t:'quiz', qtype:'mc', graded:true, stepLabel:'Question 1 of 8', au:'13_quiz_start.mp3',
     eyebrow:'Finding and Reviewing a Member', visual:'tile-balance',
-    q:"Looking at this member's Homemaking tile, how much of their allowance is still available to use?",
+    q:"Looking at this member's Post-Acute Meals Program tile, how many points are still available to use?",
     opts:[
       {label:"0.00", correct:false},
-      {label:"12.00", correct:true},
+      {label:"14.00", correct:false},
       {label:"Can't tell from this tile", correct:false},
-      {label:"11.00", correct:false}
+      {label:"28.00", correct:true}
     ],
-    explain:"Remaining shows what's left to use — here the full 12.00 hasn't been used or reserved yet, since Used and Pending are both 0.00."},
+    explain:"Remaining shows what's left to use. Here the full 28.00 for this discharge hasn't been used or reserved yet, since Used and Pending are both 0.00."},
 
   { t:'quiz', qtype:'mc', graded:true, stepLabel:'Question 2 of 8',
     eyebrow:'Creating and Submitting a Referral', visual:'quantity',
-    q:"This Illinois member needs Homemaker-2 hr services. What quantity do you enter?",
+    q:"This Post-Acute member has 28 points. Hive to Table 14 Meals per Week is 14.00 points per unit. What quantity do you enter?",
     opts:[
-      {label:"12 \u2014 one for each visit.", correct:false},
-      {label:"1 \u2014 one Homemaker-2 hr referral at quantity 1.", correct:true},
-      {label:"2 \u2014 one for each hour of the visit.", correct:false},
+      {label:"14 \u2014 one for each meal in the week.", correct:false},
+      {label:"28 \u2014 to use the whole discharge at once.", correct:false},
+      {label:"1 \u2014 one plan, which uses 14 of the 28 points.", correct:true},
       {label:"0 \u2014 the quantity fills in automatically after checkout.", correct:false}
     ],
-    explain:"The Homemaker-2 hr is 12.00 points per unit and this member's Plan Allowance is 12.00, so a quantity of 1 is the referral. Entering 12 would ask for 144 points, far more than the Plan Allowance."},
+    explain:"Hive to Table is 14.00 points per unit, so a quantity of 1 is the referral and leaves 14 points for another item on the same discharge. Entering 14 would ask for 196 points, and the cart will not go over the points available."},
 
   { t:'quiz', qtype:'mc', graded:true, stepLabel:'Question 3 of 8',
     eyebrow:'Creating and Submitting a Referral', visual:'address',
@@ -650,14 +651,14 @@ var SCREENS = [
 
   { t:'quiz', qtype:'mc', graded:true, stepLabel:'Question 6 of 8',
     eyebrow:'Creating and Submitting a Referral',
-    q:"You select a Premier Protein Shake for a member on the Post-Acute Meals Program tile, but Add to Cart will not turn on. What should you check?",
+    q:"You select Hive to Table 14 Meals per Week for a Post-Acute member, but Add to Cart will not turn on. What should you check?",
     opts:[
       {label:"Change the quantity to 14 so it matches the points.", correct:false},
       {label:"Switch to the Homemaking tile and try again.", correct:false},
-      {label:"That the required Service Questions are answered, such as the member's chronic condition.", correct:true},
+      {label:"That the required Service Questions are answered: dietary meal type, allergens, and the member's chronic condition.", correct:true},
       {label:"Change the service address first.", correct:false}
     ],
-    explain:"Some Meals services ask Service Questions before you can add them to the cart. Required questions are marked with a red asterisk, and Add to Cart stays off until they are answered. Chronic Care Meals ask more of them, including dietary meal type and allergens."},
+    explain:"Required Service Questions are marked with a red asterisk, and Add to Cart stays off until they are answered. For a Post-Acute member, the chronic condition question has an N/A choice. Special delivery instructions are optional."},
 
   { t:'quiz', qtype:'mc', graded:true, stepLabel:'Question 7 of 8',
     eyebrow:'Understanding Benefits, Balances, Referrals, and Notes',
@@ -1094,13 +1095,13 @@ function renderChapterCompleted(vwrap){
   var encVisible = !!story.encVisible, encViewed=!!story.encViewed;
   var hotEnc = !encViewed;
   var encPanel = encVisible ? '<div class="pm-revealpanel"><h6>Encounter details</h6><div class="pm-dl">'+
-    '<div><span>Date of Service</span><b>11/17/2026</b></div>'+
-    '<div><span>In</span><b>10:00 AM</b></div>'+
-    '<div><span>Out</span><b>12:00 PM</b></div>'+
-    '<div><span>Hours</span><b>2.00</b></div>'+
-    '<div><span>Service Task</span><b>&#10003; Clean house</b></div>'+
+    '<div><span>Delivery Status</span><b>&#10003; complete</b></div>'+
+    '<div><span>Ship Date</span><b>&#10003; 11/17/2026</b></div>'+
+    '<div><span>Delivery Date</span><b>&#10003; 11/17/2026</b></div>'+
+    '<div><span>Carrier</span><b>&#10003; UPS</b></div>'+
+    '<div><span>Tracking</span><b>&#10003; on file</b></div>'+
     '</div>'+
-    '<div class="infonote" style="margin-top:10px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>The encounter is the provider\'s own confirmation the visit was completed, not just a date on the referral.</span></div>'+
+    '<div class="infonote" style="margin-top:10px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>The encounter is the provider\'s own confirmation the delivery was completed, not just a date on the referral.</span></div>'+
     '</div>' : '';
   var encHtml = '<div class="pm-fieldblock"><span class="pm-fieldblock-label">Encounter</span>'+
     '<button class="pm-fieldtrigger'+(hotEnc?' pm-hot':'')+'" id="storyEncBtn" style="position:relative;">'+
@@ -1196,11 +1197,12 @@ function renderMemberSearchStep(vwrap){
    Allowance (the benefit category's whole yearly budget) — see the content-note
    above SCREENS for the bug this replaced. ---------- */
 var SUBMIT_TILES = [
-  {key:'home', label:'Homemaking', correct:true},
-  {key:'meals', label:'Post-Acute Meals Program', correct:false}
+  {key:'home', label:'Homemaking', correct:false},
+  {key:'meals', label:'Post-Acute Meals Program', correct:true}
 ];
 var SUBMIT_SERVICES = [
-  {key:'ihsa', label:'Homemaker-2 hr', correct:true}
+  {key:'hive', label:'Hive to Table 14 Meals per Week', correct:true},
+  {key:'shake', label:'Premier Protein Shake - 11.5 fl oz, 12 count - Vanilla', correct:false}
 ];
 
 var ICON_EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -1223,7 +1225,7 @@ function renderChapterSubmit(vwrap){
   var addedToCart = !!story.addedToCart;
   var checkingOut = !!story.checkingOut;
   var submitted = !!story.submitted;
-  var totalPoints = qty*12;
+  var totalPoints = qty*14;
 
   var tileHtml = '<div class="pm-section-title" style="margin-top:0;">Benefits</div>'+
     '<div class="pm-tilegrid">'+
@@ -1239,14 +1241,14 @@ function renderChapterSubmit(vwrap){
 
   if(tileSelected){
     var addReferralHot = !referralOpened;
-    authHtml = '<div class="pm-authblock"><h4>Authorizations for Homemaking</h4>'+
+    authHtml = '<div class="pm-authblock"><h4>Authorizations for Post-Acute Meals Program</h4>'+
       '<div class="pm-authrow">'+
       '<div><span>Effective</span><b>11/17/2026</b></div>'+
       '<div><span>Expires</span><b>12/31/2027</b></div>'+
-      '<div><span>Plan Allowance</span><b>12.00</b></div>'+
+      '<div><span>Plan Allowance</span><b>28.00</b></div>'+
       '<div><span>Used</span><b>0.00</b></div>'+
       '<div><span>Pending</span><b>0.00</b></div>'+
-      '<div><span>Remaining</span><b>12.00</b></div>'+
+      '<div><span>Remaining</span><b>28.00</b></div>'+
       (referralOpened ? '' : '<button class="pm-btn-dark'+(addReferralHot?' pm-hot':'')+'" id="storyAddReferralBtn" style="position:relative;">Add Referral'+(addReferralHot?storyHotTag('Click to start'):'')+'</button>')+
       '</div></div>';
   }
@@ -1262,23 +1264,23 @@ function renderChapterSubmit(vwrap){
     }
     svcListHtml = '<div class="pm-section-title">Available Services for Member Test3 in 60608 <span class="pm-link">(change service address)</span></div>'+
       '<div class="pm-fieldrow">'+
-      '<div class="pm-field"><label>Service Category</label><div class="box">In Home Support</div></div>'+
+      '<div class="pm-field"><label>Service Category</label><div class="box">Meals</div></div>'+
       '<div class="pm-field"><label>Search For Services</label>'+searchBoxHtml+svcDropdownHtml+'</div>'+
       '</div>'+
-      (story.serviceMiss ? '<div class="pm-hint-wrong">Not quite — the member called about Homemaker-2 hr services.</div>' : '');
+      (story.serviceMiss ? '<div class="pm-hint-wrong">Not quite — the member called about the Hive to Table meal plan.</div>' : '');
   }
 
   if(serviceSelected){
     var qtyHot = qty<1 && !addedToCart;
     var addToCartHot = qty>=1 && !addedToCart;
     var storyOk = storyCanAdd();
-    svcDetailHtml = '<div class="pm-svcdetail"><h5>Homemaker-2 hr</h5>'+
-      '<div class="pm-dl"><div><span>Service ID</span><b>29347</b></div><div><span>Points per Unit</span><b>12.00</b></div>'+
-      '<div><span>Status</span><b>Active</b></div><div><span>Description</span><b>Homemaker referrals 2 hour visit Tasks: - Assessing the residential environment - Changing the bed - Cleaning the bathroom - Cleaning the bedroom -…</b></div></div>'+
+    svcDetailHtml = '<div class="pm-svcdetail"><h5>Hive to Table 14 Meals per Week</h5>'+
+      '<div class="pm-dl"><div><span>Service ID</span><b>29377</b></div><div><span>Points per Unit</span><b>14.00</b></div>'+
+      '<div><span>Status</span><b>Active</b></div><div><span>Description</span><b>Weekly menu of 14 balanced meals to support overall wellness and recovery.</b></div></div>'+
       (addedToCart ?
         '<div style="margin-top:10px;font-size:11px;color:#1E7A46;font-weight:800;">&#10003; Added to cart — Quantity: '+qty+'</div>'
         :
-        '<div class="infonote" style="margin-top:10px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>The Homemaker-2 hr has no Service Questions to answer. It is <b>12.00 points per unit</b> and covers the member\'s annual visits, so quantity stays at 1.</span></div>'+
+        '<div class="infonote" style="margin-top:10px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>In the real form, Hive to Table asks Service Questions first (dietary meal type, allergens, chronic condition). This practice skips them. It is <b>14.00 points per unit</b>, half of the 28 for this discharge, so quantity stays at 1.</span></div>'+
         '<div style="margin-top:6px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">'+
         '<div class="pm-qty"><button type="button" id="storyQtyMinus" '+(qty<=1?'disabled':'')+'>&minus;</button>'+
           '<input type="text" id="storyQtyInput" inputmode="numeric" placeholder="0" value="'+(qty?qty:'')+'">'+
@@ -1294,9 +1296,9 @@ function renderChapterSubmit(vwrap){
     var checkoutHot = !checkingOut && !submitted;
     var lockQty = (checkingOut || submitted) ? ' disabled' : '';
     cartHtml = '<table class="pm-summarytable"><tr><th>Service</th><th style="text-align:center;">Quantity</th><th>Points Each</th><th>Total Points</th><th>Actions</th></tr>'+
-      '<tr><td><b>Homemaker-2 hr</b><br><span style="color:#999;font-size:9.5px;">Added: 12/3/2026</span></td>'+
+      '<tr><td><b>Hive to Table 14 Meals per Week</b><br><span style="color:#999;font-size:9.5px;">Added: 12/3/2026</span></td>'+
       '<td><div class="pm-qty pm-sumqty"><button type="button" id="storyCartMinus"'+lockQty+'>&minus;</button><input readonly value="'+qty+'"><button type="button" id="storyCartPlus"'+lockQty+'>+</button></div></td>'+
-      '<td>12.00 pts</td><td><b>'+totalPoints.toFixed(2)+' pts</b></td><td class="trash"><span class="pm-eye">'+ICON_EYE+'</span>&#128465;</td></tr>'+
+      '<td>14.00 pts</td><td><b>'+totalPoints.toFixed(2)+' pts</b></td><td class="trash"><span class="pm-eye">'+ICON_EYE+'</span>&#128465;</td></tr>'+
       '</table>'+
       '<div class="pm-addr-card"><h5>Service Address</h5><p>333 helpful way<br>Chicago, IL 60608</p></div>'+
       '<div class="pm-bottomrow"><div class="pm-total-label">Total Points: '+totalPoints.toFixed(2)+'</div>'+
@@ -1311,7 +1313,7 @@ function renderChapterSubmit(vwrap){
     if(!submitted){
       modalHtml = '<div class="pm-modal-overlay"><div class="pm-modal wide"><h5>Review before you submit</h5>'+
         '<table class="pm-notestable" style="margin-bottom:14px;"><tr><th>Service</th><th>Qty</th><th>Total</th></tr>'+
-        '<tr><td>Homemaker-2 hr</td><td>'+qty+'</td><td>'+totalPoints.toFixed(2)+'</td></tr></table>'+
+        '<tr><td>Hive to Table 14 Meals per Week</td><td>'+qty+'</td><td>'+totalPoints.toFixed(2)+'</td></tr></table>'+
         '<div class="pm-addr-card"><h5>Service Address</h5><p>333 helpful way<br>Chicago, IL 60608</p></div>'+
         '<div class="infonote" style="margin-top:14px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Double-check the <b>service address</b> above before confirming — it determines which provider this referral routes to. If it&rsquo;s wrong, go back to the Add Referral screen and use <b>(change service address)</b>; it can&rsquo;t be edited here.</span></div>'+
         '<div class="pm-modal-btns" style="margin-top:16px;"><button class="pm-btn-checkout pm-hot" style="position:relative;" id="storyConfirmSubmit">Confirm'+storyHotTag('Click to confirm')+'</button>'+
@@ -1334,7 +1336,7 @@ function renderChapterSubmit(vwrap){
     if(tileSelected) return;
     btn.onclick=function(){
       var key = btn.getAttribute('data-tilekey');
-      if(key==='home'){ story.tileSelected=true; story.tileMiss=null; }
+      if(key==='meals'){ story.tileSelected=true; story.tileMiss=null; }
       else { story.tileMiss=key; }
       render();
     };
@@ -1347,7 +1349,7 @@ function renderChapterSubmit(vwrap){
     opt.onclick=function(){
       var key = opt.getAttribute('data-svckey');
       story.serviceDropdownOpen=false;
-      if(key==='ihsa'){ story.serviceSelected=true; story.serviceMiss=null; story.qty=1; }
+      if(key==='hive'){ story.serviceSelected=true; story.serviceMiss=null; story.qty=1; }
       else { story.serviceMiss=key; }
       render();
     };
@@ -1360,7 +1362,7 @@ function renderChapterSubmit(vwrap){
     var tag = btn.querySelector('.pm-hot-tag');
     if(good && !tag){ btn.insertAdjacentHTML('beforeend', storyHotTag('Click to add')); }
     if(!good && tag){ tag.parentNode.removeChild(tag); }
-    var tp = vwrap.querySelector('#storyTotalPts'); if(tp){ tp.textContent = ((story.qty||0)*12).toFixed(2); }
+    var tp = vwrap.querySelector('#storyTotalPts'); if(tp){ tp.textContent = ((story.qty||0)*14).toFixed(2); }
     var mn = vwrap.querySelector('#storyQtyMinus'); if(mn){ mn.disabled = (story.qty||0)<=1; }
   }
   var phoneEl = vwrap.querySelector('#storyPhone');
@@ -1427,25 +1429,25 @@ function quizVisual(key){
   if(key==='tile-balance'){
     var inner = '<div class="pm-section-title" style="margin-top:0;">Benefits</div>'+
       '<div class="pm-tilegrid">'+
-      '<div class="pm-tile active">'+ICON_STORE+'<div>Homemaking</div></div>'+
+      '<div class="pm-tile active">'+ICON_STORE+'<div>Post-Acute Meals Program</div></div>'+
       '</div>'+
-      '<div class="pm-authblock pm-focus-ring"><h4>Authorizations for Homemaking</h4>'+
+      '<div class="pm-authblock pm-focus-ring"><h4>Authorizations for Post-Acute Meals Program</h4>'+
       '<div class="pm-authrow">'+
       '<div><span>Effective</span><b>11/17/2026</b></div>'+
       '<div><span>Expires</span><b>12/31/2027</b></div>'+
-      '<div><span>Plan Allowance</span><b>12.00</b></div>'+
+      '<div><span>Plan Allowance</span><b>28.00</b></div>'+
       '<div><span>Used</span><b>0.00</b></div>'+
       '<div><span>Pending</span><b>0.00</b></div>'+
-      '<div><span>Remaining</span><b>12.00</b></div>'+
+      '<div><span>Remaining</span><b>28.00</b></div>'+
       '</div></div>';
     return '<div class="browser wide" style="margin-bottom:18px;">'+storyUrlBar('centenebenefits.thehelperbees.com/member/test333')+
       '<div class="body pm-body"><div class="pm">'+storyTopbar()+storyBackrow('Member Test3','Member #: test333')+inner+'</div></div></div>';
   }
   if(key==='quantity'){
-    var inner = '<div class="pm-authblock"><h4>Authorizations for Homemaking</h4>'+
-      '<div class="pm-authrow"><div><span>Plan Allowance</span><b>12.00</b></div><div><span>Remaining</span><b>12.00</b></div></div></div>'+
-      '<div class="pm-svcdetail pm-focus-ring"><h5>Homemaker-2 hr</h5>'+
-      '<div class="pm-dl"><div><span>Service ID</span><b>29347</b></div><div><span>Points per Unit</span><b>12.00</b></div></div>'+
+    var inner = '<div class="pm-authblock"><h4>Authorizations for Post-Acute Meals Program</h4>'+
+      '<div class="pm-authrow"><div><span>Plan Allowance</span><b>28.00</b></div><div><span>Remaining</span><b>28.00</b></div></div></div>'+
+      '<div class="pm-svcdetail pm-focus-ring"><h5>Hive to Table 14 Meals per Week</h5>'+
+      '<div class="pm-dl"><div><span>Service ID</span><b>29377</b></div><div><span>Points per Unit</span><b>14.00</b></div></div>'+
       '<div style="margin-top:8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">'+
       '<div style="display:flex;align-items:center;gap:8px;"><span style="font-size:9.5px;color:#999;text-transform:uppercase;font-weight:700;">Quantity</span>'+
       '<div class="pm-qty"><button disabled>&minus;</button><input readonly placeholder="?" value=""><button disabled>+</button></div></div>'+
@@ -1456,10 +1458,10 @@ function quizVisual(key){
   }
   if(key==='address'){
     var inner = '<table class="pm-summarytable"><tr><th>Service</th><th style="text-align:center;">Quantity</th><th>Points Each</th><th>Total Points</th><th>Actions</th></tr>'+
-      '<tr><td><b>Homemaker-2 hr</b><br><span style="color:#999;font-size:9.5px;">Added: 12/3/2026</span></td><td><div class="pm-qty pm-sumqty"><button disabled>&minus;</button><input readonly value="1"><button disabled>+</button></div></td><td>12.00 pts</td><td><b>12.00 pts</b></td><td class="trash"><span class="pm-eye">'+ICON_EYE+'</span>&#128465;</td></tr>'+
+      '<tr><td><b>Hive to Table 14 Meals per Week</b><br><span style="color:#999;font-size:9.5px;">Added: 12/3/2026</span></td><td><div class="pm-qty pm-sumqty"><button disabled>&minus;</button><input readonly value="1"><button disabled>+</button></div></td><td>14.00 pts</td><td><b>14.00 pts</b></td><td class="trash"><span class="pm-eye">'+ICON_EYE+'</span>&#128465;</td></tr>'+
       '</table>'+
       '<div class="pm-addr-card pm-focus-ring"><h5>Service Address</h5><p>333 helpful way<br>Chicago, IL 60608</p></div>'+
-      '<div class="pm-bottomrow"><div class="pm-total-label">Total Points: 12.00</div>'+
+      '<div class="pm-bottomrow"><div class="pm-total-label">Total Points: 14.00</div>'+
       '<div class="pm-btnrow"><button class="pm-btn-outline danger" disabled>Clear Cart</button><button class="pm-btn-outline" disabled>Continue Shopping</button><button class="pm-btn-checkout" disabled>Checkout</button></div></div>';
     return '<div class="browser wide" style="margin-bottom:18px;">'+storyUrlBar('centenebenefits.thehelperbees.com/member/test333')+
       '<div class="body pm-body"><div class="pm">'+storyTopbar()+storyBackrow('Member Test3','Member #: test333')+inner+'</div></div></div>';

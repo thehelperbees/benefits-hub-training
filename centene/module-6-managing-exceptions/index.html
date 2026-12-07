@@ -229,6 +229,9 @@
   .cta-btn{display:inline-flex;align-items:center;gap:9px;background:var(--yellow);color:var(--green);font-weight:800;font-size:15px;text-decoration:none;border-radius:12px;padding:14px 22px;margin-top:22px;letter-spacing:.2px;}
   .cta-btn svg{width:16px;height:16px;flex:none;}
   .cta-btn:hover{filter:brightness(0.96);}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-start;align-items:center;margin-top:22px;}
+  .cta-row .cta-btn{margin-top:0;}
+  .cta-tag{background:rgba(0,56,38,.12);border-radius:20px;padding:2px 9px;font-size:11px;font-weight:800;letter-spacing:.4px;}
   .cta-note{font-size:12px;color:#8a7a55;font-weight:700;margin-top:10px;font-style:italic;}
 
   /* ---------- try-it-yourself confirmation ---------- */
@@ -441,7 +444,8 @@ var TIP_STEP = { t:'tip',
   au:'13_tip_prompt.mp3', auReveal:'14_tip_reveal.mp3' };
 
 var TRYIT_STEP = { t:'tryit', au:'15_tryit.mp3',
-  zdUrl:'https://thbcentene.zendesk.com/hc/en-us/requests/new?ticket_form_id=46492737725723' };
+  zdUrl:'https://thbcentene.zendesk.com/hc/en-us/requests/new?ticket_form_id=46492737725723',
+  zdUrlMeals:'https://thbcentene.zendesk.com/hc/en-us/requests/new?ticket_form_id=48664240486939' };
 
 var OUTRO_STEP = { t:'outro', au:'16_outro.mp3' };
 
@@ -861,8 +865,11 @@ function render(){
       '<div class="eyebrow"><span class="dot"></span>Your turn</div>'+
       '<h1 class="hl">Now try it yourself</h1>'+
       '<p class="sub">Open the support form and walk through it. You don\'t need to submit a real ticket for this practice — just get comfortable with where everything lives.</p>'+
-      '<a class="cta-btn" href="'+s.zdUrl+'" target="_blank" rel="noopener">Open the Centene IHS support form<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
-      '<p class="cta-note">This links to the Centene support form.</p>'+
+      '<div class="cta-row">'+
+      '<a class="cta-btn" href="'+s.zdUrl+'" target="_blank" rel="noopener">Open the Centene Support form<span class="cta-tag">IHS</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
+      '<a class="cta-btn" href="'+s.zdUrlMeals+'" target="_blank" rel="noopener">Open the Centene Support form<span class="cta-tag">Meals</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
+      '</div>'+
+      '<p class="cta-note">Centene has one support form for each benefit. Open either one to practice.</p>'+
       '<div class="confirm-prompt">Were you able to find your way through the form?</div>'+
       '<div class="confirm-row">'+
         '<button type="button" class="confirm-btn'+(picked==='yes'?' picked-yes':'')+'" id="pickYes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Yes, I found my way through it</button>'+
