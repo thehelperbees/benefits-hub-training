@@ -352,15 +352,27 @@
 </footer>
 
 <script>
-  // Tab switching
+  // Tab switching (remembers the open tab so "Training Home" returns to it)
+  function showTab(name) {
+    var panel = document.getElementById('tab-' + name);
+    if (!panel) return false;
+    document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === name); });
+    document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+    panel.classList.add('active');
+    return true;
+  }
   document.querySelectorAll('.tab-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
-      document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
-      btn.classList.add('active');
-      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      showTab(btn.dataset.tab);
+      try { sessionStorage.setItem('humanaTab', btn.dataset.tab); } catch (e) {}
+      try { history.replaceState(null, '', '#' + btn.dataset.tab); } catch (e) {}
     });
   });
+  (function () {
+    var want = (location.hash || '').replace('#', '');
+    if (!want) { try { want = sessionStorage.getItem('humanaTab') || ''; } catch (e) {} }
+    if (want) showTab(want);
+  })();
 </script>
 
 </body>
