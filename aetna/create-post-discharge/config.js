@@ -64,8 +64,8 @@
 
       { id: 'address', au: 'pd_04b_address.mp3', info: true,
         h: 'Where will care take place?',
-        sub: 'Before you choose the service, check <b>where care will take place</b>. If it is somewhere other than the member\'s home, select <b>(change service address)</b> and enter that address. Services refresh for the new location. <b>After checkout the address cannot be edited.</b>',
-        say: 'Before you pick the service, check where care will take place. If it\'s the member\'s home, you\'re all set. If it\'s somewhere else, click change service address and enter that address now. The services shown depend on that location, and once you check out, the address can\'t be edited. So this is the moment to set it.',
+        sub: 'Before you choose the service, check <b>where care will take place</b>. The member\'s address on file is shown in the <b>Overview</b> at the top of the screen. If it is somewhere other than the member\'s home, select <b>(change service address)</b> and enter that address. Services refresh for the new location. <b>After checkout the address cannot be edited.</b>',
+        say: 'Before you pick the service, check where care will take place. The member\'s address on file is shown in the Overview at the top of the screen. If it\'s the member\'s home, you\'re all set. If it\'s somewhere else, click change service address and enter that address now. The services shown depend on that location, and once you check out, the address can\'t be edited. So this is the moment to set it.',
         enter: function (H) { A.ensureAdd(H, false); },
         target: '[data-addr]', tag: 'Change service address' },
 
@@ -79,8 +79,8 @@
 
       { id: 'contact', au: 'pd_06_contact.mp3',
         h: 'Who should THB work with?',
-        sub: 'Under <b>Service Questions</b>, enter the <b>best number to reach the member</b> and <b>point person 1</b>: name, relationship to the member, and whether PHI can be shared with them. Optional fields can be left blank, and you can add point persons 2 and 3 if the member has them.',
-        say: 'The questions start with who the Helper Bees should work with. Enter the best number to reach the member, and a mobile is best. Then complete point person one: name, relationship, and whether health information can be shared with them. That last answer tells the Helper Bees who they\'re allowed to talk to about the member\'s care. The other point person details are optional, and you can add more contacts if the member has them.',
+        sub: 'Under <b>Service Questions</b>, enter the <b>best number to reach the member</b> and <b>main contact</b>: name, relationship to the member, and whether PHI can be shared with them. Optional fields can be left blank, and you can add a second and third contact if the member has them.',
+        say: 'The questions start with who the Helper Bees should work with. Enter the best number to reach the member, and a mobile is best. Then complete the main contact: name, relationship, and whether health information can be shared with them. That last answer tells the Helper Bees who they\'re allowed to talk to about the member\'s care. The other contact details are optional, and you can add more contacts if the member has them.',
         enter: function (H) { A.ensureForm(H, -1); },
         target: function (H) { return A.missing(H, ['bestNumber', 'pp1_name', 'pp1_rel', 'pp1_phi']); }, tag: 'Answer this question',
         done: function (H) { return A.answered(H, ['bestNumber', 'pp1_name', 'pp1_rel', 'pp1_phi']); } },
@@ -140,8 +140,8 @@
 
       { id: 'checkout', au: 'pd_14_checkout.mp3',
         h: 'Check out and confirm',
-        sub: 'Select <b>Checkout</b>. Benefits Hub asks you to confirm. THB will contact the member or their point person to confirm interest before any provider outreach. Select <b>Confirm</b>.',
-        say: 'Click Checkout, then Confirm. Once you confirm, the Helper Bees reach out to the member or their point person to confirm interest, before any provider is contacted. Provider scheduling comes after a provider accepts.',
+        sub: 'Select <b>Checkout</b>. Benefits Hub asks you to confirm. THB will contact the member or their main contact to confirm interest before any provider outreach. Select <b>Confirm</b>.',
+        say: 'Click Checkout, then Confirm. Once you confirm, the Helper Bees reach out to the member or their main contact to confirm interest, before any provider is contacted. Provider scheduling comes after a provider accepts.',
         enter: function (H) { A.ensureCart(H); },
         target: A.confirmTarget, tag: A.confirmTag, done: A.submittedDone },
 

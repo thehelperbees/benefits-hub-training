@@ -59,8 +59,8 @@
 
       { id: 'address', au: 'cc_03b_address.mp3', info: true,
         h: 'Where will care take place?',
-        sub: 'Before you choose the service, check <b>where care will take place</b>. If it is somewhere other than the address on file, select <b>(change service address)</b> and enter that address. Services refresh for the new location. <b>After checkout the address cannot be edited.</b>',
-        say: 'Before you choose the service, check where care will take place. If it\'s the address on file, you\'re set. If it\'s somewhere else, click change service address and enter it now. The services available depend on that location, and the address can\'t be edited after checkout.',
+        sub: 'Before you choose the service, check <b>where care will take place</b>. The member\'s address on file is shown in the <b>Overview</b> at the top of the screen. If it is somewhere other than the address on file, select <b>(change service address)</b> and enter that address. Services refresh for the new location. <b>After checkout the address cannot be edited.</b>',
+        say: 'Before you choose the service, check where care will take place. The member\'s address on file is shown in the Overview at the top of the screen. If it\'s the address on file, you\'re set. If it\'s somewhere else, click change service address and enter it now. The services available depend on that location, and the address can\'t be edited after checkout.',
         enter: function (H) { K.ensureAdd(H, false); },
         target: '[data-addr]', tag: 'Change service address' },
 
@@ -143,8 +143,8 @@
 
       { id: 'checkout', au: 'cc_14_checkout.mp3',
         h: 'Check out and confirm',
-        sub: 'Select <b>Checkout</b>. Benefits Hub asks you to confirm. THB will contact the member or their point person to confirm interest before any provider outreach. Select <b>Confirm</b>.',
-        say: 'Click Checkout, then Confirm. After you confirm, the Helper Bees reach out to the member or their point person to confirm interest, before any provider outreach.',
+        sub: 'Select <b>Checkout</b>. Benefits Hub asks you to confirm. THB will contact the member or their main contact to confirm interest before any provider outreach. Select <b>Confirm</b>.',
+        say: 'Click Checkout, then Confirm. After you confirm, the Helper Bees reach out to the member or their main contact to confirm interest, before any provider outreach.',
         enter: function (H) { K.ensureCart(H); },
         target: K.confirmTarget, tag: K.confirmTag, done: K.submittedDone },
 

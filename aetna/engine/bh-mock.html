@@ -339,13 +339,13 @@ const CONFIG = {
   },
 
   pointPerson: [
-    { k: "name", q: "Point person {n} name", type: "Text", req1: true, help1: "Who THB should work with to arrange care." },
-    { k: "rel", q: "Point person {n} relationship to member", type: "DropDown", req1: true, options: ["Member (self)", "Power of Attorney (POA)", "Point of Contact (POC) / family", "Facility / discharge planner"] },
-    { k: "phi", q: "Can PHI be shared with point person {n}?", type: "DropDown", req1: true, options: ["Yes - PHI may be shared", "No - treat as non-authorized", "Member contact only"] },
-    { k: "email", q: "Point person {n} email", type: "Text" },
-    { k: "mobile", q: "Point person {n} mobile", type: "Text" },
-    { k: "home", q: "Point person {n} home phone", type: "Text" },
-    { k: "time", q: "Point person {n} best time to reach", type: "Text" },
+    { k: "name", q: "{C} name", type: "Text", req1: true, help1: "Who THB should work with to arrange care." },
+    { k: "rel", q: "{C} relationship to member", type: "DropDown", req1: true, options: ["Member (self)", "Power of Attorney (POA)", "Point of Contact (POC) / family", "Facility / discharge planner"] },
+    { k: "phi", q: "Can PHI be shared with {c}?", type: "DropDown", req1: true, options: ["Yes - PHI may be shared", "No - treat as non-authorized", "Member contact only"] },
+    { k: "email", q: "{C} email", type: "Text" },
+    { k: "mobile", q: "{C} mobile", type: "Text" },
+    { k: "home", q: "{C} home phone", type: "Text" },
+    { k: "time", q: "{C} best time to reach", type: "Text" },
   ],
 
   lists: {
@@ -674,6 +674,16 @@ function addView(m, authId) {
   return `<div class="narrow">
     <div class="pagehead"><button class="back" data-back="${m.id}" aria-label="Back to member">${ICONS.back}</button>
       <div><h1>Add Referral</h1><div class="sub">${esc(m.first)} ${esc(m.last)} | Aetna Member ID: ${m.id}</div></div></div>
+    <section class="card" style="margin-bottom:20px"><h2>Overview</h2>
+      <dl class="ov">
+        <dt>Full Name</dt><dd>${esc(m.first)} ${esc(m.last)}</dd>
+        <dt>Date of Birth</dt><dd>${fmt(m.dob)}</dd>
+        <dt>Address</dt><dd>${esc(m.addr)}, ${esc(m.city)}, ${m.state}, ${m.zip}</dd>
+        <dt>Phone</dt><dd>${esc(m.phone || "N/A")}</dd>
+        <dt>Email</dt><dd>${esc(m.email || "N/A")}</dd>
+        <dt>Preferred Language</dt><dd>${esc(m.lang)}</dd>
+      </dl>
+    </section>
     <div class="ar-top">
       <section class="card"><h2>Authorization Information</h2>
         <div class="tscroll"><table><thead><tr><th>Auth ID</th><th>Client Program</th><th>Plan Code</th><th>Plan Option</th><th>Status</th><th>Expires</th></tr></thead>
@@ -757,9 +767,10 @@ function questionHTML(key, def, val, f) {
 function pointPersonFields(f) {
   const svcNow = (() => { try { const a = authOf(member(S.route.id), S.route.auth); return CONFIG.services[svcKey(CONFIG.programs[a.program], f.svc)]; } catch (e) { return null; } })();
   const order = (n) => { let L = CONFIG.pointPerson.filter((pp) => !(n === 1 && pp.k === "home")); if (n === 1 && svcNow && svcNow.pp1Order) L = svcNow.pp1Order.map((k) => L.find((pp) => pp.k === k)).filter(Boolean); return L; };
-  const block = (n) => order(n).map((pp) => questionHTML(`pp${n}_${pp.k}`, { q: pp.q.replace("{n}", n), type: pp.type, options: pp.options, required: n === 1 && pp.req1, help: n === 1 ? pp.help1 : "" }, f.answers[`pp${n}_${pp.k}`], f)).join("");
+  const ppq = (q, n) => q.replace("{C}", ["Main contact", "Second contact", "Third contact"][n - 1]).replace("{c}", ["main contact", "second contact", "third contact"][n - 1]);
+  const block = (n) => order(n).map((pp) => questionHTML(`pp${n}_${pp.k}`, { q: ppq(pp.q, n), type: pp.type, options: pp.options, required: n === 1 && pp.req1, help: n === 1 ? pp.help1 : "" }, f.answers[`pp${n}_${pp.k}`], f)).join("");
   return `${block(1)}
-    ${f.morePP ? `${block(2)}${block(3)}` : `<p style="margin:0 0 20px"><button class="link" data-more-pp type="button">Show questions for point person 2 and 3 (optional)</button></p>`}`;
+    ${f.morePP ? `${block(2)}${block(3)}` : `<p style="margin:0 0 20px"><button class="link" data-more-pp type="button">Show questions for second and third contacts (optional)</button></p>`}`;
 }
 function formValid(svc, f) {
   if (!f.qty || f.qty < 1) return false;
@@ -887,7 +898,7 @@ function showLink(url) { dialog(`<h2>Tracking link</h2><div class="body"><p>Copy
 function showSdq(svc, answers, title) {
   const rows = [];
   svc.sdqs.forEach((k) => {
-    if (k === "pp") { [1, 2, 3].forEach((n) => CONFIG.pointPerson.forEach((pp) => { const v = answers[`pp${n}_${pp.k}`]; if (v) rows.push([pp.q.replace("{n}", n), v]); })); return; }
+    if (k === "pp") { [1, 2, 3].forEach((n) => CONFIG.pointPerson.forEach((pp) => { const v = answers[`pp${n}_${pp.k}`]; if (v) rows.push([ppq(pp.q, n), v]); })); return; }
     const v = answers[k]; if (v && (!Array.isArray(v) || v.length)) rows.push([CONFIG.sdqs[k].q, Array.isArray(v) ? v.join(", ") : CONFIG.sdqs[k].type === "Date" ? fmt(v) : v]);
   });
   dialog(`<h2>${esc(title)}</h2><div class="body">${rows.length ? rows.map(([q, a]) => `<div style="margin-bottom:12px"><div style="color:var(--ink-2);font-size:13.5px;font-weight:500">${esc(q)}</div><div>${esc(a)}</div></div>`).join("") : '<p style="color:var(--ink-2)">No answers recorded.</p>'}</div><div class="acts"><button class="btn btn-primary" data-x type="button">Close</button></div>`, (el) => el.querySelector("[data-x]").onclick = closeDialog);
@@ -939,7 +950,7 @@ function checkoutErrors() {
   return errs;
 }
 function doCheckout() {
-  dialog(`<h2>Confirm referrals?</h2><div class="body"><p style="margin-top:4px">You're about to submit ${S.cart.length} referral${S.cart.length > 1 ? "s" : ""} for ${S.cart.reduce((s, i) => s + i.qty, 0)} points. THB will contact the member or their point person to confirm interest before any provider outreach.</p></div><div class="acts"><button class="btn btn-text" data-x type="button">Cancel</button><button class="btn btn-primary" id="confirmCo" type="button">Confirm</button></div>`, (el) => {
+  dialog(`<h2>Confirm referrals?</h2><div class="body"><p style="margin-top:4px">You're about to submit ${S.cart.length} referral${S.cart.length > 1 ? "s" : ""} for ${S.cart.reduce((s, i) => s + i.qty, 0)} points. THB will contact the member or their main contact to confirm interest before any provider outreach.</p></div><div class="acts"><button class="btn btn-text" data-x type="button">Cancel</button><button class="btn btn-primary" id="confirmCo" type="button">Confirm</button></div>`, (el) => {
     el.querySelector("[data-x]").onclick = closeDialog;
     el.querySelector("#confirmCo").onclick = () => {
       const errs = checkoutErrors();
@@ -1040,7 +1051,7 @@ function addressDialog() {
 const SCENARIOS = [
   { t: "Refer a member to Recovery at Home Program", who: "TEST-1001", tile: "RAH60",
     why: "Member has In-Home Support Personal Care Services and Recovery at Home Program on the same plan. Personal Care pauses after discharge while Recovery at Home runs.",
-    steps: ["Search TEST-1001 and open the member.", "Select the Recovery at Home Program tile, then Add Referral.", "Pick the Recovery at home - Aetna service and answer the questions: point person, anticipated discharge date, the qualifying diagnosis, support needs.", "Add to Cart (one item for the full 60 points), then Checkout and Confirm.", "Personal Care does not change at checkout. When the confirmed discharge date is recorded (Add menu, Discharge date), Personal Care shows Paused from the day after discharge, with the same provider and hours. It is active again the day after Recovery at Home ends.", "The referral expires 30 days after submission until THB enters the actual discharge date. Then it expires 30 days after discharge."] },
+    steps: ["Search TEST-1001 and open the member.", "Select the Recovery at Home Program tile, then Add Referral.", "Pick the Recovery at home - Aetna service and answer the questions: main contact, anticipated discharge date, the qualifying diagnosis, support needs.", "Add to Cart (one item for the full 60 points), then Checkout and Confirm.", "Personal Care does not change at checkout. When the confirmed discharge date is recorded (Add menu, Discharge date), Personal Care shows Paused from the day after discharge, with the same provider and hours. It is active again the day after Recovery at Home ends.", "The referral expires 30 days after submission until THB enters the actual discharge date. Then it expires 30 days after discharge."] },
   { t: "A second discharge in the same year", who: "TEST-1002", tile: "PD12",
     why: "Group In-Home Support Post-Discharge gives 12 hours per discharge. The member used all 12 in January.",
     steps: ["Open TEST-1002 and select In-Home Support Post-Discharge.", "Note Remaining is 0. Choose Add Referral.", "Answer Yes, new discharge. Hours go back to 12.", "Complete the questions, including the discharge date, and submit the referral (one item, 12 points). It expires 30 days after today."] },
@@ -1090,7 +1101,7 @@ const NOTE_TYPES = ["Visit Scheduled Within 1 Week", "Visit Scheduled Within 2 W
 SCENARIOS.push(
   { t: "Create an In-Home Support Personal Care Services referral", who: "TEST-1002", tile: "IHSPC80",
     why: "In-Home Support Personal Care Services is help with activities of daily living at home, 80 hours for the year on this plan. This member has no referral for it yet.",
-    steps: ["Search TEST-1002 and select In-Home Support Personal Care Services.", "Choose Add Referral and select the Personal Care service.", "Answer the questions: best number, point person, a primary ADL and at least one different secondary ADL. Care interest and notes are optional.", "Add to Cart (one item for the full allotment), then Checkout and Confirm.", "The new referral expires on 12/31/2027, the end of the plan year."] },
+    steps: ["Search TEST-1002 and select In-Home Support Personal Care Services.", "Choose Add Referral and select the Personal Care service.", "Answer the questions: best number, main contact, a primary ADL and at least one different secondary ADL. Care interest and notes are optional.", "Add to Cart (one item for the full allotment), then Checkout and Confirm.", "The new referral expires on 12/31/2027, the end of the plan year."] },
   { t: "Create a Companion Care referral", who: "TEST-1006", tile: "CC40",
     why: "Companion Care is for members who live in a partner facility, 40, 45, or 50 hours per calendar quarter depending on the plan (this member has 40). This member has no Companion Care referral yet.",
     steps: ["Search TEST-1006 and select Companion Care.", "Choose Add Referral and select the Companion Care service.", "Answer the six facility questions and choose at least one SSBCI chronic condition. Every question is required.", "Add to Cart (one item for the full allotment), then Checkout and Confirm.", "The new referral expires on 3/31/2027, the end of Q1 2027."] }

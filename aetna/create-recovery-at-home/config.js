@@ -94,8 +94,8 @@
 
       { id: 'address', au: 'rah4_04b_address.mp3',
         h: 'Care somewhere other than home?',
-        sub: 'Before you choose the service, check <b>where care will take place</b>. If the member will receive care somewhere other than their home, select <b>(change service address)</b> and enter that address. Here the member is recovering at a relative\'s home: <b>12 Sample Road, Faketon, FL 33101</b>. Services refresh for the new location, and the address carries through to checkout. <b>After checkout it cannot be edited.</b>',
-        say: 'Next, a step people often skip: check where care will actually happen. By default, Benefits Hub uses the member\'s address on file. But sometimes care happens somewhere else, like when a member recovers at a family member\'s home. If that\'s the case, click change service address and enter that address. Do it now, before you choose a service, because the services available depend on where care will take place. A few rules to remember. You can use only one alternative address per checkout, the address on the member\'s record doesn\'t change, and once you check out, the address can\'t be edited. So take a moment to get it right. In this example, enter twelve Sample Road, Faketon, Florida, three three one zero one.',
+        sub: 'Before you choose the service, check <b>where care will take place</b>. The member\'s address on file is shown in the <b>Overview</b> at the top of the screen. If the member will receive care somewhere other than their home, select <b>(change service address)</b> and enter that address. Here the member is recovering at a relative\'s home: <b>12 Sample Road, Faketon, FL 33101</b>. Services refresh for the new location, and the address carries through to checkout. <b>After checkout it cannot be edited.</b>',
+        say: 'Next, a step people often skip: check where care will actually happen. By default, Benefits Hub uses the member\'s address on file, which you can see in the Overview at the top of the screen. But sometimes care happens somewhere else, like when a member recovers at a family member\'s home. If that\'s the case, click change service address and enter that address. Do it now, before you choose a service, because the services available depend on where care will take place. A few rules to remember. You can use only one alternative address per checkout, the address on the member\'s record doesn\'t change, and once you check out, the address can\'t be edited. So take a moment to get it right. In this example, enter twelve Sample Road, Faketon, Florida, three three one zero one.',
         enter: function (H) { ensureAdd(H, false); },
         target: function (H, doc) {
           if (doc.querySelector('#saveAddr')) {
@@ -122,8 +122,8 @@
 
       { id: 'contact', au: 'rah4_06_contact.mp3',
         h: 'Who should THB work with?',
-        sub: 'Under <b>Service Questions</b>, enter the <b>best number to reach the member</b> and <b>point person 1</b>: name, relationship to the member, and whether PHI can be shared with them. Optional fields can be left blank, and you can add point persons 2 and 3 if the member has them.',
-        say: 'The first questions are about who the Helper Bees should work with. Start with the best number to reach the member. A mobile is ideal, since the phone on file comes from Aetna\'s eligibility file. Then fill in point person one: their name, how they\'re related to the member, and whether health information can be shared with them. That last question matters, because it tells the Helper Bees whether they can discuss the member\'s care with that person. The email and phone details are optional, and you can add a second and third point person if the member has more than one contact.',
+        sub: 'Under <b>Service Questions</b>, enter the <b>best number to reach the member</b> and <b>main contact</b>: name, relationship to the member, and whether PHI can be shared with them. Optional fields can be left blank, and you can add a second and third contact if the member has them.',
+        say: 'The first questions are about who the Helper Bees should work with. Start with the best number to reach the member. A mobile is ideal, since the phone on file comes from Aetna\'s eligibility file. Then fill in the main contact: their name, how they\'re related to the member, and whether health information can be shared with them. That last question matters, because it tells the Helper Bees whether they can discuss the member\'s care with that person. The email and phone details are optional, and you can add a second and third contact if the member has more than one.',
         enter: function (H) { ensureForm(H, 0); },
         target: function (H) { return missingFirst(H, ['bestNumber', 'pp1_name', 'pp1_rel', 'pp1_phi'], ['#q-bestNumber', '#q-pp1_name', '#q-pp1_rel', '#q-pp1_phi']); },
         tag: 'Answer this question',
@@ -186,8 +186,8 @@
 
       { id: 'checkout', au: 'rah4_13_checkout.mp3',
         h: 'Check out and confirm',
-        sub: 'Select <b>Checkout</b>. Benefits Hub asks you to confirm. THB will contact the member or their point person to confirm interest before any provider outreach. Select <b>Confirm</b>.',
-        say: 'Click Checkout, then Confirm. When you confirm, the referral is submitted. Next, the Helper Bees reach out to the member or their point person to confirm they\'re interested, before any provider is contacted.',
+        sub: 'Select <b>Checkout</b>. Benefits Hub asks you to confirm. THB will contact the member or their main contact to confirm interest before any provider outreach. Select <b>Confirm</b>.',
+        say: 'Click Checkout, then Confirm. When you confirm, the referral is submitted. Next, the Helper Bees reach out to the member or their main contact to confirm they\'re interested, before any provider is contacted.',
         enter: function (H) { if (!(H.route().name === 'cart' && S(H).cart.length)) buildCart(H); },
         target: function (H, doc) { return doc.querySelector('#confirmCo') || doc.querySelector('#checkout'); },
         tag: function (H) { return H.q('#confirmCo') ? 'Select Confirm' : 'Select Checkout'; },

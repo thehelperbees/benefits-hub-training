@@ -1,5 +1,5 @@
 /* Personal Care: create the referral. Member TEST-1002 (IHSPC80, no Personal Care referral yet).
-   Questions follow the final SME mock: best number, point person(s), support needs (primary need + at least one different secondary need, per UAT Nov 2026),
+   Questions follow the final SME mock: best number, main/second/third contact, support needs (primary need + at least one different secondary need, per UAT Nov 2026),
    care interest, narrative. `say` = narration script, `sub` = on-screen caption. */
 (function () {
   var K = GuideKit({
@@ -58,8 +58,8 @@
 
       { id: 'address', au: 'pc_03b_address.mp3', info: true,
         h: 'Where will care take place?',
-        sub: 'Before you choose the service, check <b>where care will take place</b>. If it is somewhere other than the address on file, select <b>(change service address)</b> and enter that address. Services refresh for the new location. <b>After checkout the address cannot be edited.</b>',
-        say: 'Before you choose the service, think about where care will take place. If it\'s the member\'s home, you\'re set. If it\'s somewhere else, click change service address and enter it now. The services available depend on that location, and once you check out, the address can\'t be edited.',
+        sub: 'Before you choose the service, check <b>where care will take place</b>. The member\'s address on file is shown in the <b>Overview</b> at the top of the screen. If it is somewhere other than the address on file, select <b>(change service address)</b> and enter that address. Services refresh for the new location. <b>After checkout the address cannot be edited.</b>',
+        say: 'Before you choose the service, think about where care will take place. The member\'s address on file is shown in the Overview at the top of the screen. If it\'s the member\'s home, you\'re set. If it\'s somewhere else, click change service address and enter it now. The services available depend on that location, and once you check out, the address can\'t be edited.',
         enter: function (H) { K.ensureAdd(H, false); },
         target: '[data-addr]', tag: 'Change service address' },
 
@@ -73,8 +73,8 @@
 
       { id: 'contact', au: 'pc_05_contact.mp3',
         h: 'Who should THB work with?',
-        sub: 'Under <b>Service Questions</b>, enter the <b>best number to reach the member</b> and <b>point person 1</b>: name, relationship to the member, and whether PHI can be shared with them. Optional fields can be left blank, and you can add point persons 2 and 3 if the member has them.',
-        say: 'These questions tell the Helper Bees who to work with. Enter the best number to reach the member, and a mobile is best, since the phone on file comes from Aetna\'s eligibility file. Then complete point person one: name, relationship, and whether health information can be shared with them. Email, best time to reach, and mobile are optional, and you can add more point persons if the member has them.',
+        sub: 'Under <b>Service Questions</b>, enter the <b>best number to reach the member</b> and <b>main contact</b>: name, relationship to the member, and whether PHI can be shared with them. Optional fields can be left blank, and you can add a second and third contact if the member has them.',
+        say: 'These questions tell the Helper Bees who to work with. Enter the best number to reach the member, and a mobile is best, since the phone on file comes from Aetna\'s eligibility file. Then complete the main contact: name, relationship, and whether health information can be shared with them. Email, best time to reach, and mobile are optional, and you can add more contacts if the member has them.',
         enter: function (H) { K.ensureForm(H, -1); },
         target: function (H) { return K.missing(H, ['bestNumber', 'pp1_name', 'pp1_rel', 'pp1_phi']); }, tag: 'Answer this question',
         done: function (H) { return K.answered(H, ['bestNumber', 'pp1_name', 'pp1_rel', 'pp1_phi']); } },
@@ -127,8 +127,8 @@
 
       { id: 'checkout', au: 'pc_12_checkout.mp3',
         h: 'Check out and confirm',
-        sub: 'Select <b>Checkout</b>. Benefits Hub asks you to confirm. THB will contact the member or their point person to confirm interest before any provider outreach. Select <b>Confirm</b>.',
-        say: 'Click Checkout, then Confirm. After you confirm, the Helper Bees contact the member or their point person to confirm interest before reaching out to any provider.',
+        sub: 'Select <b>Checkout</b>. Benefits Hub asks you to confirm. THB will contact the member or their main contact to confirm interest before any provider outreach. Select <b>Confirm</b>.',
+        say: 'Click Checkout, then Confirm. After you confirm, the Helper Bees contact the member or their main contact to confirm interest before reaching out to any provider.',
         enter: function (H) { K.ensureCart(H); },
         target: K.confirmTarget, tag: K.confirmTag,
         done: K.submittedDone },
