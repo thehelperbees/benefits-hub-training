@@ -1,6 +1,6 @@
 /* Managing C3A referrals. Member Test999 (Member Test9) has two seeded training referrals: #2385 Urinal (Completed, with one encounter and its service tasks)
    and #2384 Incontinence underwear for women (Expired). Nothing is submitted in this module.
-   Part 1: read the referral. Part 2: keep it up to date (note, view notes, encounter notes, documents). Part 3: spot an expired referral.
+   Part 1: read the referral. Part 2: explore the details (view notes, encounter notes, documents). Part 3: spot an expired referral.
    Status meanings reuse the validated Aetna glossary; the Expired meaning is confirmed by the SME.
    `say` = narration script, `sub` = on-screen caption. */
 (function () {
@@ -36,15 +36,15 @@
     engine: '../engine/bh-mock.html',
     logo: '../assets/img/bee-icon.png',
     finishHref: '../Begin-Training.html',
-    scenarios: ['Read and update a C3A referral'],
+    scenarios: ['Read and explore a C3A referral'],
 
     cover: {
       badge: 'Benefits Hub',
       title: 'Managing C3A Referrals',
-      sub: 'Once a referral is submitted, you can follow it from Benefits Hub: read its status, details, and encounter, and add notes and documents. You will work with two training referrals for a C3A member.',
-      meta: [['~9 minutes', 'self-paced'], ['3 parts', 'read, update, expired']],
+      sub: 'Once a referral is submitted, you can follow it from Benefits Hub: read its status, details, and encounter, and find its notes and documents. You will work with two training referrals for a C3A member.',
+      meta: [['~9 minutes', 'self-paced'], ['3 parts', 'read, explore, expired']],
       au: 'cm_00_cover.mp3',
-      say: 'After a referral is submitted, you\'ll want to follow it. In this module, you\'ll read a completed C3A referral, including its encounter and service tasks, add a note, and look at the notes and documents. Then you\'ll look at an expired referral. It\'s a training member, so nothing here is real.'
+      say: 'After a referral is submitted, you\'ll want to follow it. In this module, you\'ll read a completed C3A referral, including its encounter and service tasks, and look at the notes and documents. Then you\'ll look at an expired referral. It\'s a training member, so nothing here is real.'
     },
 
     steps: [
@@ -101,27 +101,15 @@
         target: 'tr[data-enc]', tag: 'Open the encounter',
         done: function (H) { return S(H).encOpen === 1351; } },
 
-      { id: 'note', au: 'cm_08_note.mp3', kicker: 'Part 2 · Keep it up to date',
-        h: 'Add a note',
-        sub: 'Select <b>Add</b>, then <b>Add Note</b>. Choose a <b>Note Type</b>, write your note, and select <b>Add Note</b>. <b>Adding a note does not alert The Helper Bees.</b> If something needs action, submit a Zendesk ticket.',
-        say: 'Notes record what\'s happening on a referral. Click Add, then Add Note. Choose a note type, write your note, and click Add Note. One important thing: adding a note does not alert The Helper Bees. A note is a record, not a request. If something needs someone to act, submit a Zendesk ticket.',
-        enter: function (H) { fresh(H, true, true); },
-        target: function (H, doc) {
-          if (doc.querySelector('#saveNote')) { var ty = doc.querySelector('#noteType'), tx = doc.querySelector('#noteText'); return !ty.value ? ty : (!tx.value.trim() ? tx : doc.querySelector('#saveNote')); }
-          return btnThenItem('.actbtn.add', 'note')(H, doc); }, tag: function (H) {
-          if (H.q('#saveNote')) { if (!H.q('#noteType').value) return 'Choose a note type'; return H.q('#noteText').value.trim() ? 'Select Add Note' : 'Write a note'; }
-          return btnTag('Add', 'Add Note')(H); },
-        done: function (H) { return ref(H).notes.length > 0; } },
-
-      { id: 'viewnotes', au: 'cm_09_viewnotes.mp3', kicker: 'Part 2 · Keep it up to date',
+      { id: 'viewnotes', au: 'cm_09_viewnotes.mp3', kicker: 'Part 2 · Find more detail',
         h: 'View the notes',
-        sub: 'The <b>Notes</b> count is now 1. Select <b>View</b>, then <b>View Notes</b> to see each note\'s type, text, who created it, and when.',
-        say: 'The notes count is now one. To read the notes on a referral, click View, then View Notes. Each note shows its type, the text, who created it, and when.',
-        enter: function (H) { fresh(H, true, true); var r = ref(H); if (!r.notes.length) r.notes.push({ t: 'Training', ty: 'General', d: H.TM.CONFIG.today, by: 'Casey T' }); H.TM.render(); },
+        sub: 'The <b>Notes</b> column shows how many notes are on the referral. Select <b>View</b>, then <b>View Notes</b> to read each note\'s type, text, who created it, and when. Case managers don\'t add notes. If you need to reach The Helper Bees, submit a Zendesk ticket.',
+        say: 'The Notes column shows how many notes are on a referral. To read them, click View, then View Notes. Each note shows its type, the text, who created it, and when. Case managers don\'t add notes. If you need to reach The Helper Bees, submit a Zendesk ticket.',
+        enter: function (H) { fresh(H, true, true); var r = ref(H); if (!r.notes.length) r.notes.push({ t: 'Training', ty: 'General', d: H.TM.CONFIG.today, by: 'Training U' }); H.TM.render(); },
         target: function (H, doc) { return doc.querySelector('.menu [data-act="notes"]') || doc.querySelector('.actbtn.view'); }, tag: function (H) { return H.q('.menu') ? 'Select View Notes' : 'Select View'; },
         done: modalOpen(/Referral Notes/) },
 
-      { id: 'encnotes', au: 'cm_10_encnotes.mp3', kicker: 'Part 2 · Keep it up to date',
+      { id: 'encnotes', au: 'cm_10_encnotes.mp3', kicker: 'Part 2 · Find more detail',
         h: 'View encounter notes',
         sub: 'Select <b>View</b>, then <b>View Encounter Notes</b>. These are notes tied to the encounters on the referral. This referral has none.',
         say: 'Encounter notes are separate from referral notes. They\'re tied to the encounters on the referral. Click View, then View Encounter Notes. This referral doesn\'t have any.',
@@ -129,7 +117,7 @@
         target: function (H, doc) { return doc.querySelector('.menu [data-act="encnotes"]') || doc.querySelector('.actbtn.view'); }, tag: function (H) { return H.q('.menu') ? 'Select View Encounter Notes' : 'Select View'; },
         done: modalOpen(/Encounter Notes/) },
 
-      { id: 'docs', au: 'cm_11_docs.mp3', kicker: 'Part 2 · Keep it up to date',
+      { id: 'docs', au: 'cm_11_docs.mp3', kicker: 'Part 2 · Find more detail',
         h: 'View documents',
         sub: 'Select <b>View</b>, then <b>View Documents</b>. Documents attached to the referral are listed here, and <b>Upload Document</b> adds a new one. <b>Add Document</b> in the <b>Add</b> menu is another way to add one.',
         say: 'Documents work the same way. Click View, then View Documents to see what\'s attached to the referral. This one has nothing yet. The Upload Document button adds a new file, and Add Document in the Add menu is another way to get there.',
@@ -156,10 +144,10 @@
     outro: {
       eyebrow: 'All set',
       title: 'You can follow a C3A referral.',
-      sub: 'You read the status, service details, and encounter, added a note, checked notes and documents, and looked at an expired referral.',
+      sub: 'You read the status, service details, and encounter, checked notes and documents, and looked at an expired referral.',
       links: [{ href: '../library.html', label: 'Resource library' }],
       au: 'cm_14_outro.mp3',
-      say: 'You can now follow a C3A referral: you read the status, service details, and encounter, added a note, checked notes and documents, and looked at an expired referral. The resource library is linked here. Next, learn how to get help when something goes wrong.'
+      say: 'You can now follow a C3A referral: you read the status, service details, and encounter, checked notes and documents, and looked at an expired referral. The resource library is linked here. Next, learn how to get help when something goes wrong.'
     }
   };
 })();

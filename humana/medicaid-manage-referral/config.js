@@ -1,6 +1,6 @@
 /* Managing a Medicaid Referral. Member TESTIS333 (Member Test3), who has a Completed Meals referral (2382) and a Completed
    Fall Prevention Kit referral (1352 encounter / ref 2380), as seeded in the mock from the Humana UAT captures (Dec 2026).
-   Part 1: read a Meals referral. Part 2: keep it up to date (note, view notes, encounter notes, documents, SDQ). Part 3: the Fall Kit.
+   Part 1: read a Meals referral. Part 2: explore the details (view notes, encounter notes, documents, SDQ). Part 3: the Fall Kit.
    Status meanings reuse the validated Aetna glossary for Approved, Accepted By Provider and Completed (Medicaid wording still to be confirmed).
    `say` = narration script, `sub` = on-screen caption. */
 (function () {
@@ -35,15 +35,15 @@
     engine: '../engine/bh-mock.html',
     logo: '../assets/img/bee-icon.png',
     finishHref: '../Begin-Training.html',
-    scenarios: ['Read and update a Meals referral', 'Compare it with a Fall Prevention Kit referral'],
+    scenarios: ['Read and explore a Meals referral', 'Compare it with a Fall Prevention Kit referral'],
 
     cover: {
       badge: 'Benefits Hub',
       title: 'Managing a Medicaid Referral',
-      sub: 'Once a referral is submitted, you can follow it from Benefits Hub: read its status and details, see what the provider has recorded, and add notes and documents. You will do this for a Meals referral, then compare it with a Fall Prevention Kit referral.',
-      meta: [['~12 minutes', 'self-paced'], ['3 parts', 'read, update, compare']],
+      sub: 'Once a referral is submitted, you can follow it from Benefits Hub: read its status and details, see what the provider has recorded, and find its notes and documents. You will do this for a Meals referral, then compare it with a Fall Prevention Kit referral.',
+      meta: [['~12 minutes', 'self-paced'], ['3 parts', 'read, explore, compare']],
       au: 'mm_00_cover.mp3',
-      say: 'After a referral is submitted, you\'ll want to follow it. In this module, you\'ll read a Meals referral, see what the provider has recorded, add a note, and look at the documents and service questions. Then you\'ll compare it with a Fall Prevention Kit referral. It\'s a training member, so nothing here is real.'
+      say: 'After a referral is submitted, you\'ll want to follow it. In this module, you\'ll read a Meals referral, see what the provider has recorded, and look at the notes, documents and service questions. Then you\'ll compare it with a Fall Prevention Kit referral. It\'s a training member, so nothing here is real.'
     },
 
     steps: [
@@ -76,7 +76,7 @@
         sub: 'The <b>Status</b> shows where the referral is. This one is <b>Completed</b>. The card shows what the statuses you will see most often mean.',
         say: 'The first thing to check on any referral is its status. This one is Completed. The card shows the statuses you\'ll see most often and what each one means, so take a moment to read it.',
         enter: function (H) { fresh(H, MEALS, true, false); },
-        target: function (H, doc) { return doc.querySelector('.exp .xl .chip'); }, tag: 'Status',
+        target: function (H, doc) { return doc.querySelector('.exp .xl .chip') || (doc.querySelector('.exp .xl .k') && doc.querySelector('.exp .xl .k').nextElementSibling); }, tag: 'Status',
         callout: STATUS_CARD, calloutWidth: 720 },
 
       { id: 'details', au: 'mm_05_details.mp3', info: true, kicker: 'Part 1 · Read a referral',
@@ -108,30 +108,17 @@
         enter: function (H) { fresh(H, MEALS, true, true); },
         target: '.tasks', tag: 'Service tasks' },
 
-      /* ---------------- Part 2: keep it up to date ---------------- */
-      { id: 'note', au: 'mm_09_note.mp3', kicker: 'Part 2 · Keep it up to date',
-        h: 'Add a note',
-        sub: 'Select <b>Add</b>, then <b>Add Note</b>. Choose a <b>Note Type</b>, write your note, and select <b>Add Note</b>. <b>Adding a note does not alert The Helper Bees.</b> If something needs action, submit a Zendesk ticket.',
-        say: 'Notes record what\'s happening on a referral. Click Add, then Add Note. Choose a note type, write your note, and click Add Note. One important thing: adding a note does not alert The Helper Bees. A note is a record, not a request. If something needs someone to act, submit a Zendesk ticket.',
-        enter: function (H) { fresh(H, MEALS, true, false); },
-        target: function (H, doc) {
-          if (doc.querySelector('#saveNote')) { var ty = doc.querySelector('#noteType'), tx = doc.querySelector('#noteText'); return !ty.value ? ty : (!tx.value.trim() ? tx : doc.querySelector('#saveNote')); }
-          return btnThenItem('.actbtn.add', 'note')(H, doc); },
-        tag: function (H) {
-          if (H.q('#saveNote')) { if (!H.q('#noteType').value) return 'Choose a note type'; return H.q('#noteText').value.trim() ? 'Select Add Note' : 'Write a note'; }
-          return btnTag('Add', 'Add Note')(H); },
-        done: function (H) { return ref(H, MEALS).notes.length > 0; } },
-
-      { id: 'viewnotes', au: 'mm_10_viewnotes.mp3', kicker: 'Part 2 · Keep it up to date',
+      /* ---------------- Part 2: explore the details ---------------- */
+      { id: 'viewnotes', au: 'mm_10_viewnotes.mp3', kicker: 'Part 2 · Find more detail',
         h: 'View the notes',
-        sub: 'The <b>Notes</b> count is now 1. Select <b>View</b>, then <b>View Notes</b> to see each note\'s type, text, who created it, and when.',
-        say: 'The notes count is now one. To read the notes on a referral, click View, then View Notes. Each note shows its type, the text, who created it, and when.',
-        enter: function (H) { fresh(H, MEALS, true, false); var r = ref(H, MEALS); if (!r.notes.length) r.notes.push({ t: 'Training', ty: 'General', d: H.TM.CONFIG.today, by: 'Casey T' }); H.TM.render(); },
+        sub: 'The <b>Notes</b> column shows how many notes are on the referral. Select <b>View</b>, then <b>View Notes</b> to read each note\'s type, text, who created it, and when. Case managers don\'t add notes. If you need to reach The Helper Bees, submit a Zendesk ticket.',
+        say: 'The Notes column shows how many notes are on a referral. To read them, click View, then View Notes. Each note shows its type, the text, who created it, and when. Case managers don\'t add notes. If you need to reach The Helper Bees, submit a Zendesk ticket.',
+        enter: function (H) { fresh(H, MEALS, true, false); var r = ref(H, MEALS); if (!r.notes.length) r.notes.push({ t: 'Training', ty: 'General', d: H.TM.CONFIG.today, by: 'Training U' }); H.TM.render(); },
         target: function (H, doc) { return doc.querySelector('.menu [data-act="notes"]') || doc.querySelector('.actbtn.view'); },
         tag: function (H) { return H.q('.menu') ? 'Select View Notes' : 'Select View'; },
         done: modalOpen(/Referral Notes/) },
 
-      { id: 'encnotes', au: 'mm_11_encnotes.mp3', kicker: 'Part 2 · Keep it up to date',
+      { id: 'encnotes', au: 'mm_11_encnotes.mp3', kicker: 'Part 2 · Find more detail',
         h: 'View encounter notes',
         sub: 'Select <b>View</b>, then <b>View Encounter Notes</b>. These are notes tied to the encounters on the referral. This referral has none.',
         say: 'Encounter notes are separate from referral notes. They\'re tied to the encounters on the referral. Click View, then View Encounter Notes. This referral doesn\'t have any.',
@@ -140,7 +127,7 @@
         tag: function (H) { return H.q('.menu') ? 'Select View Encounter Notes' : 'Select View'; },
         done: modalOpen(/Encounter Notes/) },
 
-      { id: 'docs', au: 'mm_12_docs.mp3', kicker: 'Part 2 · Keep it up to date',
+      { id: 'docs', au: 'mm_12_docs.mp3', kicker: 'Part 2 · Find more detail',
         h: 'View documents',
         sub: 'Select <b>View</b>, then <b>View Documents</b>. Documents attached to the referral are listed here, and <b>Upload Document</b> adds a new one. <b>Add Document</b> in the <b>Add</b> menu is another way to add one.',
         say: 'Documents work the same way. Click View, then View Documents to see what\'s attached to the referral. This one has nothing yet. The Upload Document button adds a new file, and Add Document in the Add menu is another way to get there.',
@@ -149,7 +136,7 @@
         tag: function (H) { return H.q('.menu') ? 'Select View Documents' : 'Select View'; },
         done: modalOpen(/Referral Documents/) },
 
-      { id: 'sdq', au: 'mm_13_sdq.mp3', kicker: 'Part 2 · Keep it up to date',
+      { id: 'sdq', au: 'mm_13_sdq.mp3', kicker: 'Part 2 · Find more detail',
         h: 'See the answers submitted',
         sub: 'Select <b>View</b>, then <b>View SDQ</b> to see the <b>Service Detail Questions</b> answered when the referral was created, such as the dietary meal type and allergens.',
         say: 'One last tool. To see the answers that were submitted with the referral, click View, then View S-D-Q. S-D-Q stands for service detail questions. For meals, that\'s the dietary meal type, the allergens, and any special delivery instructions.',
@@ -186,10 +173,10 @@
     outro: {
       eyebrow: 'All set',
       title: 'You can manage a Medicaid referral.',
-      sub: 'You read a Meals referral and its service tasks, added a note, looked at notes, documents, and service questions, and compared a Fall Prevention Kit referral. Next, what to do when something can\'t be solved inside Benefits Hub.',
+      sub: 'You read a Meals referral and its service tasks, looked at notes, documents, and service questions, and compared a Fall Prevention Kit referral. Next, what to do when something can\'t be solved inside Benefits Hub.',
       links: [{ href: '../library.html', label: 'Resource library' }],
       au: 'mm_17_outro.mp3',
-      say: 'You can now read a Medicaid referral, check its service tasks, add notes, and find its documents and service questions. The resource library is linked here. Next, what to do when something can\'t be solved inside Benefits Hub.'
+      say: 'You can now read a Medicaid referral, check its service tasks, read its notes, and find its documents and service questions. The resource library is linked here. Next, what to do when something can\'t be solved inside Benefits Hub.'
     }
   };
 })();
