@@ -394,7 +394,7 @@ var SCREENS = [
       'Two 12-count items at 14 points each, one 24-count item at 28, or a <b>Hive to Table</b> plan (14) plus a 12-count item (14).',
       'The cart will not go over the points available.',
       'Meals are available for up to <b>45 days</b> after the inpatient stay, as a 14-day benefit of up to 2 meals a day.',
-      'No points left? Confirming a <b>new discharge</b> adds another 28.'
+      'A <b>new discharge event</b> allows you to add another <b>28 points</b>.'
     ], au:'15b_postacute_points.mp3' },
 
   { t:'practicecheck', au:'16_practice_intro.mp3' },
@@ -439,22 +439,22 @@ var HIVE_QUESTIONS = [
   {k:'chronic', l:"Please provide the member's Chronic Condition:", type:'select', opts:CHRONIC_OPTS, r:1}
 ];
 var BENEFITS = {
-  walk: {key:'walk', tile:'Post-Acute Meals Program', auth:68, category:'Meals', allow:28, allowStr:'28.00', pendingStr:'0.00', remStr:'28.00', s2Allow:28, s2Pending:0, availStr:'28.00',
+  walk: {key:'walk', tile:'Post-Acute Meals Program', auth:68, category:'All Categories', allow:28, allowStr:'28.00', pendingStr:'0.00', remStr:'28.00', s2Allow:28, s2Pending:0, availStr:'28.00',
         effective:'11/17/2026', expires:'12/31/2027',
-        options:MEALS_OPTIONS, target:"Hive to Table 14 Meals per Week", maxQty:1,
+        options:MEALS_OPTIONS, target:"Hive to Table 14 Meals per Week", maxQty:2, needTotal:28,
         questions:HIVE_QUESTIONS,
         tileNote:"Members can have more than one tile. This member has a <b>Homemaking</b> tile and a <b>Post-Acute Meals Program</b> tile. This walkthrough uses meals, so select the <b>Post-Acute Meals Program</b> tile.",
         allowNote:"Post-Acute meals are measured in points, not meal counts. Each discharge gets <b>28 points</b>. This member has all 28 available, so <b>Remaining</b> reads 28.00. Always check <b>Remaining</b> before you add a referral. Select <b>Add Referral</b> to continue.",
-        step2note:"Meals services are listed under the <b>Meals</b> category. Select <b>Hive to Table 14 Meals per Week</b> to continue. Each service shows its <b>Points</b>, and the total for a discharge is 28.",
-        qtyNote:"Leave the quantity at 1. This plan is 14 points, half of the 28 for this discharge. You could add a second item before you check out, as long as the cart stays within 28."},
-  practice: {key:'practice', tile:'Post-Acute Meals Program', auth:69, category:'Meals', allow:28, allowStr:'28.00', pendingStr:'28.00', remStr:'0.00', s2Allow:56, s2Pending:28, availStr:'28.00', topup:true,
+        step2note:"The list shows every service available to this member, <b>meals and shakes together</b>, so read the names carefully. Select <b>Hive to Table 14 Meals per Week</b> to continue. Each service shows its <b>Points</b>, and the total for a discharge is 28.",
+        qtyNote:"Post-Acute is meant to use the whole discharge. This plan is 14 points, so set the quantity to <b>2</b>. Total Points then reads 28, and Add to Cart turns on. The quantity will not go above what the points allow."},
+  practice: {key:'practice', tile:'Post-Acute Meals Program', auth:69, category:'All Categories', allow:28, allowStr:'28.00', pendingStr:'28.00', remStr:'0.00', s2Allow:56, s2Pending:28, availStr:'28.00', topup:true,
         effective:'11/17/2026', expires:'12/31/2027',
-        options:MEALS_OPTIONS, target:"Premier Protein Shake - 11.5 fl oz, 12 count - Vanilla", maxQty:1,
+        options:MEALS_OPTIONS, target:"Premier Protein Shake - 11.5 fl oz, 12 count - Vanilla", maxQty:2, needTotal:28,
         questions:[{k:'chronic', l:"Please provide the member's Chronic Condition:", type:'select', opts:CHRONIC_OPTS, r:1}],
         tileNote:"This member has a <b>Homemaking</b> tile and a <b>Post-Acute Meals Program</b> tile. For this practice, select the <b>Post-Acute Meals Program</b> tile.",
         allowNote:"Meal items are measured in points, not meal counts. Post-Acute Meals follow the member's discharge: up to 2 meals or shakes per day, a 14-day duration, and up to 28 meals per occurrence. The benefit does not roll over. Meals are available for up to 45 days after the inpatient stay. This member shows <b>Remaining 0.00</b> because the earlier referral already holds all 28 points as Pending. Select <b>Add Referral</b> to continue.",
         step2note:"After you confirmed the new discharge, Benefits Hub added 28 points, so <b>Plan Allowance</b> now reads 56. Each discharge gets 28 points, and you can mix services up to that total: two 12-count items at 14 points each, or one 24-count item at 28. The system will not let the cart go over the points available. <b>Service Questions</b> depend on the service. Shakes ask for the member\'s chronic condition, while <b>Hive to Table 14 Meals per Week</b> asks more, such as dietary meal type, allergens, and special delivery instructions. Required questions are marked with a red asterisk and block Add to Cart until answered.",
-        qtyNote:"Leave the quantity at 1 and add the service to the cart. This item is 14 points, half of the 28 for this discharge. To use the rest, add a second item before you check out; the cart stops at 28."}
+        qtyNote:"Use the whole discharge: this item is 14 points, so set the quantity to <b>2</b>. Total Points reads 28, and Add to Cart turns on once the required question is answered."}
 };
 var CUR = 'walk';
 function B(){ return BENEFITS[CUR]; }
@@ -797,6 +797,7 @@ function renderStep3(vwrap){
   var added = !!answered['s3_added'];
   function canAdd(){
     if(getQty()<1) return false;
+    if(B().needTotal && Math.round(getQty()*svc.points)!==B().needTotal) return false;
     return B().questions.every(function(q){ if(!q.r) return true; var v=answered['s3_q_'+q.k]; return Array.isArray(v) ? v.length>0 : (v||'').trim().length>0; });
   }
   var ok = canAdd();

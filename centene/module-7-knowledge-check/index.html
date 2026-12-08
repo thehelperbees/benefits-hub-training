@@ -513,7 +513,7 @@
 <script>
 /* ================================================================
    CENTENE BUILD NOTE: the scenario and quiz follow a Hive to Table
-   14 Meals per Week referral (14.00 points, quantity 1) on the
+   14 Meals per Week referral (14.00 points, quantity 2 = 28) on the
    Post-Acute Meals Program tile (28 points per discharge) for tester
    Member Test3 / test333, Service ID 29377 (12/7 UAT captures).
    One quiz question keeps the Homemaking visit rule.
@@ -607,14 +607,14 @@ var SCREENS = [
 
   { t:'quiz', qtype:'mc', graded:true, stepLabel:'Question 2 of 8',
     eyebrow:'Creating and Submitting a Referral', visual:'quantity',
-    q:"This Post-Acute member has 28 points. Hive to Table 14 Meals per Week is 14.00 points per unit. What quantity do you enter?",
+    q:"This Post-Acute member has 28 points available. Hive to Table 14 Meals per Week is 14.00 points per unit. What quantity uses the whole discharge?",
     opts:[
+      {label:"1 \u2014 one plan, which uses 14 of the 28 points.", correct:false},
+      {label:"2 \u2014 two plans, which total 28 points.", correct:true},
       {label:"14 \u2014 one for each meal in the week.", correct:false},
-      {label:"28 \u2014 to use the whole discharge at once.", correct:false},
-      {label:"1 \u2014 one plan, which uses 14 of the 28 points.", correct:true},
-      {label:"0 \u2014 the quantity fills in automatically after checkout.", correct:false}
+      {label:"28 \u2014 one for each point.", correct:false}
     ],
-    explain:"Hive to Table is 14.00 points per unit, so a quantity of 1 is the referral and leaves 14 points for another item on the same discharge. Entering 14 would ask for 196 points, and the cart will not go over the points available."},
+    explain:"Post-Acute gives 28 points per discharge, and Hive to Table is 14.00 points per unit, so a quantity of 2 totals 28. Entering 14 or 28 would ask for far more points than the member has, and the cart will not go over the points available."},
 
   { t:'quiz', qtype:'mc', graded:true, stepLabel:'Question 3 of 8',
     eyebrow:'Creating and Submitting a Referral', visual:'address',
@@ -1280,7 +1280,7 @@ function renderChapterSubmit(vwrap){
       (addedToCart ?
         '<div style="margin-top:10px;font-size:11px;color:#1E7A46;font-weight:800;">&#10003; Added to cart — Quantity: '+qty+'</div>'
         :
-        '<div class="infonote" style="margin-top:10px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>In the real form, Hive to Table asks Service Questions first (dietary meal type, allergens, chronic condition). This practice skips them. It is <b>14.00 points per unit</b>, half of the 28 for this discharge, so quantity stays at 1.</span></div>'+
+        '<div class="infonote" style="margin-top:10px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>In the real form, Hive to Table asks Service Questions first (dietary meal type, allergens, chronic condition). This practice skips them. It is <b>14.00 points per unit</b>, so a quantity of 2 uses the full 28 for this discharge.</span></div>'+
         '<div style="margin-top:6px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">'+
         '<div class="pm-qty"><button type="button" id="storyQtyMinus" '+(qty<=1?'disabled':'')+'>&minus;</button>'+
           '<input type="text" id="storyQtyInput" inputmode="numeric" placeholder="0" value="'+(qty?qty:'')+'">'+
@@ -1349,7 +1349,7 @@ function renderChapterSubmit(vwrap){
     opt.onclick=function(){
       var key = opt.getAttribute('data-svckey');
       story.serviceDropdownOpen=false;
-      if(key==='hive'){ story.serviceSelected=true; story.serviceMiss=null; story.qty=1; }
+      if(key==='hive'){ story.serviceSelected=true; story.serviceMiss=null; story.qty=2; }
       else { story.serviceMiss=key; }
       render();
     };
