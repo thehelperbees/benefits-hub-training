@@ -1,0 +1,1410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="../../gate.js" data-home="../../index.html"></script>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<title>Benefits Hub — Knowledge Check | SCAN &amp; The Helper Bees</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#003322; --green-soft:#0B4A36;
+    --cream:#FCF7EE; --cream-dim:#F5EEE0;
+    --yellow:#FFD646; --lime:#E6EC82; --teal:#82D2CA;
+    --peach:#FDA761; --pink:#FEB3D3; --rasp:#CC4983;
+    --sand:#E3D7BB; --ink:#0F2E23;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;overflow-x:hidden;background:var(--green);font-family:'Manrope',system-ui,-apple-system,Arial,sans-serif;color:var(--ink);}
+  #app{max-width:1080px;margin:0 auto;height:100vh;display:flex;flex-direction:column;padding:22px 22px 26px;width:100%;box-sizing:border-box;}
+
+  /* ---------- top chrome ---------- */
+  .top{display:flex;align-items:center;gap:16px;padding:2px 4px 14px;flex:none;}
+  .brand{display:flex;align-items:center;gap:9px;white-space:nowrap;}
+  .brand svg{width:20px;height:20px;flex:none;}
+  .brand span{color:var(--cream);font-weight:800;font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;}
+  .track{flex:1;display:flex;align-items:center;gap:10px;}
+  .prog{flex:1;height:6px;background:rgba(252,247,238,.16);border-radius:6px;overflow:hidden;}
+  .prog>i{display:block;height:100%;width:0;background:var(--yellow);border-radius:6px;transition:width .35s ease;}
+  .stepnum{font-size:12px;font-weight:700;color:var(--cream);opacity:.55;white-space:nowrap;letter-spacing:.2px;}
+  .home-link{display:inline-flex;align-items:center;gap:6px;color:var(--cream);opacity:.72;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px;flex:none;transition:opacity .15s ease,background .15s ease;}
+  .home-link:hover{opacity:1;background:rgba(252,247,238,.08);}
+  .home-link svg{width:13px;height:13px;flex:none;}
+
+  /* ---------- stage ---------- */
+  .stage{flex:1;min-height:0;background:var(--cream);border-radius:22px;overflow:hidden;position:relative;box-shadow:0 20px 50px -20px rgba(0,0,0,.45);}
+  .ix{position:absolute;inset:0;overflow-y:auto;padding:38px 64px;box-sizing:border-box;}
+  .center{display:flex;flex-direction:column;}
+  .ix.center>*:first-child{margin-top:auto;}
+  .ix.center>*:last-child{margin-bottom:auto;}
+  .wrap{max-width:620px;width:100%;}
+  .wrap.wide{max-width:760px;width:100%;}
+
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--rasp);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:12.5px;margin-bottom:16px;}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--rasp);}
+  h1.hl{font-size:30px;font-weight:800;line-height:1.15;letter-spacing:-.3px;margin:0 0 10px;color:var(--green);}
+  .sub{font-size:15px;line-height:1.5;color:#3C5A4D;margin:0 0 4px;max-width:60ch;}
+
+  /* ---------- cover ---------- */
+  .cover-badge{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:var(--cream);border-radius:999px;padding:8px 16px 8px 10px;font-size:13px;font-weight:800;letter-spacing:.3px;margin-bottom:26px;}
+  .cover-badge svg{width:16px;height:16px;}
+  .cover-meta{display:flex;gap:22px;margin-top:28px;flex-wrap:wrap;}
+  .cover-meta div{display:flex;flex-direction:column;gap:2px;}
+  .cover-meta b{font-size:13px;color:var(--green);font-weight:800;}
+  .cover-meta span{font-size:12.5px;color:#5c7568;}
+
+  /* ---------- note banner / draft tag ---------- */
+  .notebanner{background:var(--cream-dim);border:1.5px dashed var(--sand);border-radius:12px;padding:14px 16px;font-size:13.5px;color:#5c7568;line-height:1.5;margin-top:22px;max-width:56ch;}
+  .notebanner b{color:var(--rasp);}
+  .draft-tag{display:inline-flex;align-items:center;gap:6px;background:var(--peach);color:#5c3200;font-weight:800;font-size:11px;letter-spacing:.3px;text-transform:uppercase;border-radius:20px;padding:5px 12px;margin-bottom:14px;}
+
+  /* ---------- name capture ---------- */
+  .namebox{margin-top:24px;}
+  .namebox input{width:100%;max-width:380px;font-family:inherit;font-size:17px;font-weight:700;color:var(--green);border:2px solid var(--sand);border-radius:12px;padding:14px 16px;background:#fff;}
+  .namebox input:focus{outline:none;border-color:var(--teal);}
+  .namebox label{display:block;font-size:13px;font-weight:800;color:var(--green);margin-bottom:8px;letter-spacing:.2px;}
+  .namehint{font-size:12.5px;color:#8a7a55;margin-top:8px;font-style:italic;}
+
+  /* ---------- how-it-works steps (scenario screen) ---------- */
+  .howsteps{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap;}
+  .howsteps .hs{flex:1;min-width:150px;background:#fff;border:1.5px solid var(--sand);border-radius:12px;padding:16px 16px;}
+  .howsteps .hs .hn{width:26px;height:26px;border-radius:50%;background:var(--green);color:var(--yellow);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;}
+  .howsteps .hs b{display:block;font-size:14px;color:var(--green);margin-bottom:3px;}
+  .howsteps .hs span{font-size:12.5px;color:#5c7568;line-height:1.4;}
+
+  /* ---------- walkthrough task card ---------- */
+  .activity-card{background:var(--green);color:var(--cream);border-radius:14px;padding:20px 22px;margin:8px 0 12px;}
+  .activity-card .lbl{font-size:11px;font-weight:800;color:var(--yellow);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:12px;}
+  .task-steps{list-style:none;margin:0;padding:0;counter-reset:task;}
+  .task-steps li{counter-increment:task;display:flex;gap:11px;font-size:14.5px;line-height:1.5;margin:9px 0;color:var(--cream);}
+  .task-steps li::before{content:counter(task);flex:none;width:20px;height:20px;border-radius:50%;background:var(--yellow);color:var(--green);font-weight:800;font-size:11.5px;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .task-steps li b{color:var(--yellow);}
+
+  /* ---------- check-in (ungraded, walkthrough) ---------- */
+  .checkin-prompt{font-size:17px;font-weight:700;color:var(--green);margin-bottom:16px;line-height:1.45;}
+  .confirm-box label{display:block;font-size:13px;font-weight:800;color:var(--green);margin-bottom:8px;}
+  .confirm-box input{width:100%;font-family:inherit;font-size:15.5px;font-weight:600;color:var(--ink);border:1.5px solid var(--sand);border-radius:12px;padding:12px 14px;background:#fff;margin-bottom:12px;max-width:420px;}
+  .confirm-box input:focus{outline:none;border-color:var(--teal);}
+  .checkbtn{background:var(--yellow);border:none;color:var(--green);font-family:inherit;font-weight:800;font-size:14.5px;border-radius:12px;padding:12px 20px;cursor:pointer;}
+  .checkbtn:hover{filter:brightness(0.96);}
+  .checkin-reveal{background:#EAF6E9;border:1.5px solid #8FCB86;border-radius:12px;padding:15px 16px;font-size:14.5px;color:#256b1c;line-height:1.55;margin-top:6px;}
+  .checkin-reveal b{display:block;margin-bottom:3px;}
+
+  /* ---------- referral story (scenario walkthrough — reuses Module 4/5's recreated UI) ---------- */
+  .story-sub{font-size:15.5px;line-height:1.5;color:#3C5A4D;margin:0 0 14px;max-width:60ch;}
+  .browser.wide{max-width:760px;}
+  .browser .body.pm-body{line-height:normal;}
+  .pm{padding:26px 30px;font-size:15px;color:#1a1a1a;}
+  .pm-topbar{display:flex;align-items:center;justify-content:space-between;background:var(--green);margin:-16px -20px 14px;padding:11px 20px;}
+  .pm-topbar .pm-logo{display:flex;align-items:center;gap:8px;color:var(--lime);font-weight:800;font-size:14px;letter-spacing:.3px;}
+  .pm-topbar .pm-logo svg{width:20px;height:20px;}
+  .pm-topbar .pm-icons{display:flex;align-items:center;gap:14px;}
+  .pm-topbar .pm-icons svg{width:20px;height:20px;color:var(--lime);}
+  .pm-backrow{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+  .pm-back-circle{width:30px;height:30px;border-radius:50%;border:1.5px solid #ddd;display:flex;align-items:center;justify-content:center;flex:none;}
+  .pm-back-circle svg{width:14px;height:14px;color:#555;}
+  .pm-h1{font-size:28px;font-weight:800;color:#1a1a1a;margin:0 0 4px;}
+  .pm-sub{font-size:14px;color:#8a8a8a;margin:0;}
+  .pm-section-title{font-size:20px;font-weight:800;margin:18px 0 10px;color:#1a1a1a;}
+  .pm-link{font-size:10.5px;color:#5c7568;text-decoration:underline;font-weight:600;}
+
+  .pm-fieldblock{margin-bottom:8px;}
+  .pm-fieldblock-label{display:block;font-size:13px;color:#888;font-weight:500;margin-bottom:6px;}
+  .pm-fieldtrigger{display:inline-flex;align-items:center;gap:9px;background:none;border:none;padding:4px 6px;margin-left:-6px;cursor:pointer;font:inherit;border-radius:8px;}
+  .pm-fieldtrigger:hover{background:var(--cream-dim);}
+  .pm-fieldtrigger b{font-size:11.5px;color:#1a1a1a;}
+  .pm-reveal-chev{flex:none;transition:transform .15s;color:var(--green);}
+  .pm-reveal-pill{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;background:var(--yellow);color:var(--green);padding:5px 9px;border-radius:999px;flex:none;white-space:nowrap;}
+  .pm-reveal-pill.done{background:#E9F3EC;color:#1E7A46;}
+  .pm-badge-status{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:9.5px;font-weight:800;white-space:nowrap;background:#E9F3EC;color:#1E7A46;}
+  .pm-badge-status i{width:6px;height:6px;border-radius:50%;background:#1E7A46;display:block;}
+  .pm-badge-status.amber{background:#FBEEDC;color:#B8860B;}
+  .pm-badge-status.amber i{background:#B8860B;}
+  .pm-badge-status.neutral{background:var(--cream-dim);color:#6b7d72;}
+  .pm-badge-status.neutral i{background:#6b7d72;}
+
+  .pm-revealpanel{margin-top:6px;padding:9px 13px;background:var(--cream-dim);border-left:4px solid var(--rasp);border-radius:0 10px 10px 0;}
+  .pm-revealpanel h6{margin:0 0 6px;font-size:11.5px;font-weight:800;color:var(--green);text-transform:uppercase;letter-spacing:.4px;}
+  .pm-glossary table{width:100%;border-collapse:collapse;font-size:10px;}
+  .pm-glossary th{text-align:left;padding:2px 6px;color:#999;font-size:9px;text-transform:uppercase;}
+  .pm-glossary td{padding:3.5px 6px;border-top:1px solid #F1F1F1;color:#333;vertical-align:top;line-height:1.25;}
+  .pm-glossary td:first-child{font-weight:800;white-space:nowrap;color:#1a1a1a;}
+
+  .pm-dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:11px;margin-bottom:8px;}
+  .pm-dl div{display:flex;flex-direction:column;gap:2px;}
+  .pm-dl span{color:#888;font-size:13px;font-weight:500;}
+  .pm-dl b{color:#1a1a1a;font-size:15px;font-weight:700;}
+
+  .pm-providerpanel{max-width:460px;}
+  .pm-provider-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;font-size:11px;}
+  .pm-provider-grid div{display:flex;flex-direction:column;gap:2px;}
+  .pm-provider-grid span{color:#999;font-size:9px;text-transform:uppercase;font-weight:700;}
+  .pm-provider-grid b{color:#1a1a1a;font-size:11.5px;}
+  .pm-provider-locked{display:flex;align-items:center;gap:8px;font-size:12px;color:#999;font-style:italic;}
+
+  .pm-notespanel{background:#F7F3EA;border-radius:10px;padding:12px 14px;font-size:11px;margin-top:10px;}
+  .pm-notespanel h6{margin:0 0 8px;font-size:11px;font-weight:800;color:#1a1a1a;}
+  .pm-noteitem{border-top:1px solid #E3D7BB;padding-top:8px;margin-top:8px;}
+  .pm-noteitem:first-of-type{border-top:none;padding-top:0;margin-top:0;}
+  .pm-noteitem b{display:block;font-size:11px;}
+  .pm-noteitem span{color:#999;font-size:9.5px;}
+  .pm-noteempty{color:#999;font-size:11px;}
+
+  .pm-actionrow{display:flex;gap:10px;margin-top:10px;position:relative;}
+  .pm-btn-blue{background:#1D5FBF;color:#fff;border:none;border-radius:8px;padding:9px 16px;font-weight:800;font-size:11.5px;cursor:pointer;font-family:inherit;position:relative;display:inline-flex;align-items:center;gap:10px;}
+  .pm-btn-blue .pm-reveal-pill.done{background:rgba(255,255,255,.4);color:#fff;}
+
+  .pm-toast{display:flex;align-items:center;gap:10px;background:var(--green);color:#fff;border-radius:9px;padding:11px 14px;margin-top:12px;font-size:12px;font-weight:700;}
+  .pm-toast svg{width:16px;height:16px;color:var(--lime);flex:none;}
+
+  .pm-modal-overlay{position:fixed;inset:0;background:rgba(80,80,80,.55);display:flex;align-items:flex-start;justify-content:center;z-index:50;overflow-y:auto;padding:40px 20px;}
+  .pm-modal-overlay .pm-modal{margin:auto;}
+  .pm-modal{background:#fff;border-radius:14px;padding:26px 30px;text-align:left;max-width:360px;width:100%;box-shadow:0 20px 40px -10px rgba(0,0,0,.3);}
+  .pm-modal.wide{max-width:520px;}
+  .pm-notestable{width:100%;border-collapse:collapse;font-size:11px;}
+  .pm-notestable th{text-align:left;color:#999;font-size:9.5px;text-transform:uppercase;font-weight:800;padding:0 10px 8px 0;border-bottom:1px solid var(--sand);}
+  .pm-notestable td{padding:10px 10px 10px 0;border-bottom:1px solid var(--sand);vertical-align:top;color:#333;}
+  .infonote{display:flex;align-items:flex-start;gap:10px;font-size:12px;line-height:1.5;color:#3C5A4D;background:var(--cream-dim);border:1.5px solid var(--sand);border-radius:12px;padding:12px 14px;}
+  .infonote svg{width:15px;height:15px;flex:none;color:var(--rasp);margin-top:1px;}
+  .infonote b{color:var(--green);}
+  .pm-modal h5{font-size:15px;font-weight:800;color:#1a1a1a;margin:0 0 18px;}
+  .pm-modal-btns{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;}
+  .pm-notemodal-field{margin-bottom:14px;position:relative;}
+  .pm-notemodal-field label{display:block;font-size:9.5px;color:#999;font-weight:700;text-transform:uppercase;margin-bottom:5px;}
+  .pm-notemodal-field textarea{width:100%;min-height:80px;border:1.5px solid #ddd;border-radius:8px;padding:10px 12px;font-family:inherit;font-size:12px;resize:none;color:#333;}
+  .pm-notemodal-field textarea:focus{outline:none;border-color:var(--rasp);}
+  .pm-field .box{border:1.5px solid #ddd;border-radius:8px;padding:9px 11px;font-size:11.5px;color:#333;background:#fff;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-family:inherit;}
+  .pm-field .box.placeholder{color:#aaa;}
+  .pm-field .box:hover{border-color:var(--rasp);}
+  /* Deliberately NOT position:absolute — this used to float over the page
+     positioned against the nearest positioned ancestor, which for the
+     service-selection dropdown was a grid row nested inside `.browser`'s
+     overflow:hidden, so the list rendered but was clipped/invisible. Kept as
+     a normal in-flow block instead (matches every other reveal/panel in this
+     file), so it always has room and can never be clipped. */
+  .pm-dropdown{margin-top:4px;background:#fff;border:1px solid #ddd;border-radius:8px;box-shadow:0 8px 20px -6px rgba(0,0,0,.2);overflow:hidden;max-height:220px;overflow-y:auto;}
+  .pm-dropdown div{padding:9px 12px;font-size:11.5px;color:#333;cursor:pointer;}
+  .pm-dropdown div:hover{background:#F5EEE0;}
+  .pm-modal-cancel{background:transparent;border:none;color:#5c7568;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit;padding:9px 6px;}
+  .pm-modal-submit{background:var(--yellow);color:var(--green);border:none;border-radius:8px;padding:9px 18px;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit;}
+
+  .pm-encbox{display:flex;gap:16px;background:#F7F3EA;border-radius:10px;padding:12px 14px;margin:10px 0;}
+  .pm-encbox div{display:flex;flex-direction:column;gap:2px;}
+  .pm-encbox b{font-size:22px;}
+  .pm-encbox span{font-size:12.5px;color:#888;font-weight:500;}
+
+  .pm-tilegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 4px;max-width:460px;}
+  .pm-tile{background:#fff;border:1.5px solid #eee;border-radius:12px;padding:18px 12px;text-align:center;font-size:13px;font-weight:700;color:#333;cursor:pointer;position:relative;transition:.15s;font-family:inherit;}
+  .pm-tile svg{width:30px;height:30px;margin:0 auto 10px;display:block;color:#333;}
+  .pm-tile.active{background:var(--lime);border-color:#1a1a1a;}
+  .pm-hint-wrong{font-size:11px;color:#9c3a1f;font-weight:700;margin-top:6px;}
+  .pm-note-static{font-size:11.5px;color:#5c7568;margin-top:6px;font-style:italic;line-height:1.4;}
+  .pm-locked-phone{color:#999;font-style:italic;font-weight:700;font-size:11.5px;}
+  .pm-share-tag{display:inline-block;margin-left:8px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;padding:2px 7px;border-radius:20px;vertical-align:middle;}
+  .pm-share-tag.no{background:rgba(199,60,101,.12);color:var(--rasp);}
+  .pm-share-tag.yes{background:rgba(30,122,70,.12);color:#1E7A46;}
+  /* service-selection layout, matching Creating and Submitting a Referral's real pattern
+     (the .box/.dropdown styling itself is shared with the Add Note type picker above) */
+  .pm-fieldrow{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;max-width:440px;}
+  .pm-field{display:flex;flex-direction:column;gap:4px;}
+  .pm-field label{font-size:12.5px;color:#888;font-weight:500;}
+  /* Service Tasks (install-service encounter confirmation), matching Understanding
+     Benefits, Balances, Referrals, and Notes's real pattern */
+  .pm-tasklist{margin-top:0;}
+  .pm-tasklist h5{font-size:11.5px;font-weight:800;margin:0 0 8px;color:#1a1a1a;}
+  .pm-taskgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;}
+  .pm-taskitem{display:flex;align-items:flex-start;gap:8px;}
+  .pm-taskitem svg{width:16px;height:16px;color:#3C8B3C;flex:none;margin-top:1px;}
+  .pm-taskitem-body{display:flex;flex-direction:column;gap:2px;}
+  .pm-taskitem-body b{font-size:11px;color:#1a1a1a;}
+  .pm-taskitem-body span{font-size:9.5px;color:#999;}
+  .pm-req-badge{background:#FBEEDC;color:#B8860B;font-size:8.5px;font-weight:800;padding:2px 7px;border-radius:10px;margin-left:6px;text-transform:uppercase;}
+  .pm-authblock{background:#fff;border-radius:10px;padding:14px 16px;margin-top:10px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+  .pm-authblock h4{font-size:19px;font-weight:800;margin:0 0 12px;line-height:1.35;}
+  .pm-authrow{display:flex;gap:18px;font-size:11px;flex-wrap:wrap;align-items:flex-end;}
+  .pm-authrow div{display:flex;flex-direction:column;gap:2px;}
+  .pm-authrow b{font-size:15px;color:#1a1a1a;font-weight:700;}
+  .pm-authrow span{color:#888;font-size:13px;font-weight:500;}
+  .pm-btn-dark{background:var(--green);color:var(--lime);border:none;border-radius:24px;padding:11px 22px;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit;margin-left:auto;position:relative;}
+  .pm-btn-dark:hover{background:var(--green-soft);}
+  .pm-qty{display:flex;align-items:center;gap:8px;}
+  .pm-qty button{width:26px;height:26px;border-radius:6px;border:1.5px solid #ddd;background:#fff;font-size:15px;cursor:pointer;line-height:1;}
+  .pm-qty input{width:56px;text-align:center;border:1.5px solid #ddd;border-radius:6px;padding:5px;font-size:12px;font-family:inherit;}
+  .pm-btn-checkout{background:var(--green);color:var(--lime);border:none;border-radius:20px;padding:8px 18px;font-weight:800;font-size:11px;cursor:pointer;font-family:inherit;position:relative;}
+  .pm-btn-checkout:hover{background:var(--green-soft);}
+  .pm-btn-checkout[disabled]{opacity:.4;cursor:default;}
+  .pm-btn-outline{background:#fff;border:1.5px solid #ddd;border-radius:20px;padding:8px 14px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;}
+  .pm-btn-outline.danger{color:#C0392B;border-color:#f0c4c4;}
+
+  .pm-svcdetail{background:#fff;border:1.5px solid #eee;border-radius:10px;padding:12px 14px;margin-top:10px;}
+  .pm-svcdetail h5{margin:0 0 8px;font-size:12.5px;font-weight:800;color:#1a1a1a;}
+  /* checkout — matching Creating and Submitting a Referral's real cart/address/summary */
+  .pm-summarytable{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px;}
+  .pm-summarytable th{background:#F1F1F1;text-align:left;padding:6px 8px;font-weight:800;color:#333;}
+  .pm-summarytable td{padding:7px 8px;color:#333;}
+  .pm-summarytable .trash{color:#C0392B;}
+  .pm-addr-card{background:#F7F3EA;border-radius:8px;padding:10px 12px;margin-top:8px;font-size:11px;color:#333;}
+  .pm-addr-card h5{font-size:11px;font-weight:800;margin:0 0 4px;color:#1a1a1a;}
+  .pm-addr-card p{margin:0;font-size:11px;color:#555;line-height:1.4;}
+  .pm-bottomrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px;flex-wrap:wrap;gap:10px;}
+  .pm-bottomrow .pm-total-label{font-weight:800;font-size:12.5px;color:#1a1a1a;}
+  .pm-btnrow{display:flex;gap:8px;flex-wrap:wrap;}
+
+  @keyframes hotpulse{
+    0%,100%{box-shadow:0 0 0 4px rgba(204,73,131,.22);}
+    50%{box-shadow:0 0 0 9px rgba(204,73,131,.06);}
+  }
+  .pm-hot{animation:hotpulse 1.6s ease-in-out infinite;border-color:var(--rasp) !important;}
+  .pm-hot-tag{position:absolute;top:-25px;left:50%;transform:translateX(-50%);background:var(--rasp);color:#fff !important;font-size:9.5px;font-weight:800;padding:4px 9px;border-radius:6px;white-space:nowrap;box-shadow:0 4px 10px -4px rgba(0,0,0,.4);pointer-events:none;z-index:6;}
+  .pm-hot-tag:after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:4px solid transparent;border-top-color:var(--rasp);}
+  /* Highlight-tag placement fallbacks: used automatically when the default spot (centered above) would cover text */
+  .pm-hot-tag.tp-ra{left:auto;right:0;transform:none;} .pm-hot-tag.tp-ra:after{left:auto;right:12px;transform:none;}
+  .pm-hot-tag.tp-la{left:0;transform:none;} .pm-hot-tag.tp-la:after{left:12px;transform:none;}
+  .pm-hot-tag.tp-side{top:50%;left:calc(100% + 10px);transform:translateY(-50%);} .pm-hot-tag.tp-side:after{top:50%;left:auto;right:100%;transform:translateY(-50%);border-top-color:transparent;border-right-color:var(--rasp);}
+  .pm-hot-tag.tp-below{top:calc(100% + 8px);} .pm-hot-tag.tp-below:after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:var(--rasp);}
+  .pm-focus-ring{box-shadow:0 0 0 3px rgba(204,73,131,.3);border-radius:10px;}
+
+  /* ---------- real screenshot step (search for the member) ---------- */
+  .shot-wrap{position:relative;line-height:0;}
+  .shot-img{display:block;width:100%;height:auto;transition:opacity .18s ease;}
+  .shot-hitbox{position:absolute;border:2.5px solid var(--rasp);border-radius:9px;background:rgba(204,73,131,.07);cursor:pointer;padding:0;}
+  .shot-caption{display:flex;align-items:flex-start;gap:8px;margin-top:12px;font-size:13px;color:#5c7568;font-weight:700;line-height:1.4;}
+  .shot-caption svg{width:14px;height:14px;flex:none;color:var(--rasp);margin-top:1px;}
+  .shot-inputoverlay{position:absolute;}
+  .shot-inputoverlay input{width:100%;height:100%;border:2px solid #ccc;border-radius:999px;padding:0 18px;font-family:inherit;font-size:15px;font-weight:700;color:#1a1a1a;background:#fff;box-sizing:border-box;position:relative;}
+  .shot-inputoverlay input:focus{outline:none;border-color:var(--rasp);}
+  .shot-inputoverlay input.right{border-color:#2f9e44;background:#EAF6E9;color:#256b1c;}
+  .shot-inputoverlay input.wrongans{border-color:#e0575c;background:#FDEDEA;color:#9c3a1f;}
+  .shot-actionrow{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap;}
+  .shot-searchbtn{background:var(--green);color:var(--lime);border:none;border-radius:10px;padding:11px 20px;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit;position:relative;}
+  .shot-searchbtn:hover{background:var(--green-soft);}
+  .shot-searchbtn[disabled]{opacity:.4;cursor:default;}
+  .shot-tip{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-size:12.5px;color:#8a7a55;font-style:italic;line-height:1.4;}
+
+  /* ---------- quiz: multiple choice ---------- */
+  .q{font-size:19px;font-weight:800;margin-bottom:14px;color:var(--green);line-height:1.35;}
+  .opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--sand);border-radius:12px;padding:13px 16px;margin:9px 0;font-size:15px;color:var(--ink);cursor:pointer;font-family:inherit;font-weight:600;transition:.15s;}
+  .opt .ltr{flex:none;width:22px;height:22px;border-radius:50%;background:var(--cream-dim);color:var(--green);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
+  .opt:hover:not(:disabled){border-color:var(--teal);}
+  .opt:disabled{cursor:default;}
+  .opt.correct{background:#EAF6E9;border-color:#8FCB86;}
+  .opt.correct .ltr{background:#8FCB86;color:#fff;}
+  .opt.wrong{opacity:.4;}
+  .answer{background:var(--cream-dim);border:1.5px solid var(--sand);border-radius:12px;padding:16px 18px;font-size:14.5px;margin-top:14px;line-height:1.55;color:#3C5A4D;}
+  .answer b{color:var(--rasp);}
+
+  /* ---------- quiz: fill in the blank ---------- */
+  .blankbox input{width:100%;max-width:420px;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);border:1.5px solid var(--sand);border-radius:12px;padding:13px 16px;background:#fff;margin:6px 0 14px;}
+  .blankbox input:focus{outline:none;border-color:var(--teal);}
+  .blankbox input:disabled{background:var(--cream-dim);}
+  .blankbox input.right{border-color:#8FCB86;background:#EAF6E9;color:#256b1c;}
+  .blankbox input.wrongans{border-color:#F0B6A4;background:#FDEDEA;color:#9c3a1f;}
+  .submitbtn{background:var(--yellow);border:none;color:var(--green);font-family:inherit;font-weight:800;font-size:14.5px;border-radius:12px;padding:12px 20px;cursor:pointer;}
+  .submitbtn:hover{filter:brightness(0.96);}
+  .submitbtn[disabled]{opacity:.4;cursor:default;}
+
+  /* ---------- quiz: screen-recreation visuals (look-at-this-and-identify questions) ---------- */
+  .qv-card{background:#fff;border:1.5px solid var(--sand);border-radius:14px;padding:16px 18px;margin-bottom:18px;max-width:520px;box-shadow:0 6px 16px -10px rgba(0,50,34,.2);}
+  .qv-card.qv-center{text-align:center;}
+  .qv-card.qv-narrow{max-width:320px;}
+  .qv-label{display:block;font-size:9.5px;color:#999;font-weight:700;text-transform:uppercase;letter-spacing:.3px;margin-bottom:8px;}
+  .qv-tile-title{font-size:13.5px;font-weight:800;color:var(--green);margin-bottom:10px;}
+  .qv-dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:11.5px;}
+  .qv-dl div{display:flex;flex-direction:column;gap:2px;}
+  .qv-dl span{color:#999;font-size:9px;text-transform:uppercase;font-weight:700;}
+  .qv-dl b{color:#1a1a1a;font-size:13px;}
+  .qv-dl-row{display:flex;align-items:center;gap:18px;margin-bottom:8px;flex-wrap:wrap;}
+  .qv-dl-row div{display:flex;flex-direction:column;gap:2px;}
+  .qv-dl-row span{color:#999;font-size:9px;text-transform:uppercase;font-weight:700;}
+  .qv-dl-row b{color:#1a1a1a;font-size:13px;}
+  .qv-note{font-size:12.5px;color:#3C5A4D;font-style:italic;margin:8px 0 0;}
+  .qv-addr{font-size:13.5px;color:#1a1a1a;line-height:1.5;margin:0;font-weight:600;}
+
+  .qv-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:10.5px;font-weight:800;white-space:nowrap;}
+  .qv-badge:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;}
+  .qv-badge-green{background:#E9F3EC;color:#1E7A46;}
+  .qv-badge-amber{background:#FBEEDC;color:#B8860B;}
+  .qv-badge-neutral{background:var(--cream-dim);color:#6b7d72;}
+
+  .qv-cmprow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #F1F1F1;font-size:12px;}
+  .qv-cmprow:first-child{border-top:none;padding-top:0;}
+  .qv-locked{color:#999;font-style:italic;}
+  .qv-unlocked{color:#1a1a1a;font-weight:700;}
+
+  .qv-codebox{display:flex;gap:8px;margin:4px 0 12px;}
+  .qv-codedigit{width:34px;height:40px;border:1.5px solid var(--sand);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#bbb;background:#F7F3EA;}
+  .qv-expired{display:inline-flex;align-items:center;gap:6px;background:#FDEDEA;color:#9c3a1f;border:1.5px solid #F0B6A4;font-size:11px;font-weight:800;padding:5px 10px;border-radius:20px;}
+
+  .qv-searchtabs{display:flex;gap:8px;margin-bottom:14px;}
+  .qv-tab{font-size:11.5px;font-weight:800;color:#8a8a8a;background:var(--cream-dim);border-radius:8px;padding:8px 14px;}
+  .qv-tab.qv-tab-active{background:var(--green);color:var(--lime);}
+
+  .qv-qtyrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;font-size:12px;font-weight:700;color:#1a1a1a;}
+  .qv-qty{display:flex;align-items:center;gap:8px;}
+  .qv-qty button{width:26px;height:26px;border-radius:50%;border:1.5px solid #ddd;background:#fff;color:#999;font-weight:800;}
+  .qv-qty input{width:64px;text-align:center;border:1.5px solid #ddd;border-radius:8px;padding:6px 4px;font-family:inherit;font-weight:800;font-size:12.5px;color:#1a1a1a;background:#fff;}
+
+  .qv-encbox{display:flex;gap:20px;}
+  .qv-encbox div{display:flex;flex-direction:column;gap:2px;}
+  .qv-encbox b{font-size:20px;color:var(--green);}
+  .qv-encbox span{font-size:9px;color:#999;text-transform:uppercase;font-weight:700;}
+
+  .qv-exgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .qv-exitem{background:var(--cream-dim);border:1.5px solid var(--sand);border-radius:10px;padding:10px 12px;font-size:12px;font-weight:700;color:var(--green);}
+
+  .qv-doneicon{width:46px;height:46px;border-radius:50%;background:#EAF6E9;border:2px solid #8FCB86;color:#256b1c;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:22px;font-weight:800;}
+  .qv-sub{font-size:13px;color:#5c7568;margin:2px 0 0;font-weight:700;}
+
+  /* ---------- quiz: click-the-screen (hotspot) ---------- */
+  .browser{border:1.5px solid var(--sand);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 10px 26px -14px rgba(0,50,34,.25);max-width:520px;width:100%;}
+  .browser .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--cream-dim);border-bottom:1px solid var(--sand);}
+  .browser .dots{display:flex;gap:5px;flex:none;}
+  .browser .dots i{width:8px;height:8px;border-radius:50%;background:#D8CDB0;display:block;}
+  .browser .url{flex:1;min-width:0;background:#fff;border:1px solid var(--sand);border-radius:8px;padding:6px 12px;font-size:12.5px;color:#5c7568;font-weight:700;display:flex;align-items:center;gap:7px;overflow:hidden;}
+  .browser .url span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .browser .url svg{width:11px;height:11px;flex:none;opacity:.6;}
+  .browser .body{position:relative;line-height:0;}
+  .browser .body img{display:block;width:100%;height:auto;cursor:crosshair;}
+  .hotspot-hitbox{position:absolute;inset:0;}
+  .hotspot-correct{position:absolute;border:2.5px solid #2f9e44;border-radius:9px;background:rgba(47,158,68,.12);pointer-events:none;}
+  .hotspot-miss{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--rasp);border:2px solid #fff;box-shadow:0 0 0 3px rgba(204,73,131,.25);pointer-events:none;}
+  .hotspot-hint{font-size:12.5px;color:#8a7a55;margin-top:12px;font-style:italic;}
+
+  /* ---------- results ---------- */
+  .scorebig{font-size:56px;font-weight:800;color:var(--green);margin:6px 0 4px;}
+  .resultbanner{border-radius:14px;padding:18px 20px;margin-top:18px;font-size:15px;line-height:1.55;font-weight:700;}
+  .resultbanner.pass{background:#EAF6E9;color:#256b1c;border:1.5px solid #8FCB86;}
+  .resultbanner.fail{background:#FDEDEA;color:#9c3a1f;border:1.5px solid #F0B6A4;}
+
+  /* ---------- certificate preview (on-screen) ---------- */
+  .certpreview{background:#fff;border:2px solid var(--green);border-radius:16px;padding:36px 40px;margin-top:8px;text-align:center;font-family:'Karla',Arial,sans-serif;}
+  .certpreview .certeyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--rasp);margin-bottom:10px;}
+  .certpreview h2{font-size:26px;font-weight:800;color:var(--green);margin:0 0 18px;}
+  .certpreview .certname{font-size:30px;font-weight:800;color:var(--green);margin:14px 0;border-bottom:2px solid var(--lime);display:inline-block;padding:0 8px 6px;}
+  .certpreview p{font-size:14.5px;color:#3C5A4D;margin:6px 0;line-height:1.5;}
+  .cert-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px;}
+  .cert-btn{display:inline-flex;align-items:center;gap:9px;background:var(--yellow);color:var(--green);font-weight:800;font-size:15px;border:none;border-radius:12px;padding:14px 22px;cursor:pointer;font-family:inherit;letter-spacing:.2px;}
+  .cert-btn:hover{filter:brightness(0.96);}
+  .cert-btn svg{width:16px;height:16px;}
+  .cert-link{display:inline-flex;align-items:center;gap:9px;background:transparent;color:var(--green);border:1.5px solid var(--green);font-weight:800;font-size:15px;border-radius:12px;padding:14px 22px;text-decoration:none;font-family:inherit;}
+  .printhint{font-size:12.5px;color:#8a7a55;margin-top:14px;font-style:italic;}
+
+  /* ---------- bottom nav ---------- */
+  .bot{display:flex;align-items:center;gap:12px;padding:14px 4px 2px;flex:none;}
+  .audiobtn{background:transparent;border:1.5px solid rgba(252,247,238,.3);color:var(--cream);border-radius:12px;padding:12px 18px;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:700;min-width:168px;display:inline-flex;align-items:center;gap:8px;justify-content:center;}
+  .audiobtn svg{width:14px;height:14px;flex:none;}
+  .audiobtn[hidden]{display:none;}
+  button.nav{font-family:inherit;font-weight:800;font-size:15px;border:none;border-radius:12px;padding:13px 24px;cursor:pointer;letter-spacing:.2px;}
+  .back{background:transparent;color:var(--cream);border:1.5px solid rgba(252,247,238,.3);}
+  .back[disabled]{opacity:.25;cursor:default;}
+  .next{background:var(--yellow);color:var(--green);}
+  .next[disabled]{opacity:.35;cursor:default;}
+  .ready-hint{font-size:12px;color:#5c7568;font-style:italic;opacity:0;transform:translateY(3px);transition:opacity .3s ease, transform .3s ease;margin-left:auto;}
+  .ready-hint.show{opacity:1;transform:translateY(0);}
+  @keyframes nextpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,214,70,.55);}50%{box-shadow:0 0 0 7px rgba(255,214,70,0);}}
+  .next.ready{animation:nextpulse 1.6s ease-out 2;}
+
+  /* ---------- start overlay ---------- */
+  #startOverlay{position:fixed;inset:0;background:var(--green);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:100;text-align:center;padding:24px;}
+  #startOverlay svg{width:40px;height:40px;}
+  .so-brand{color:var(--cream);font-weight:800;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;opacity:.75;}
+  #startOverlay h1{color:var(--cream);font-size:32px;font-weight:800;margin:2px 0 0;letter-spacing:-.5px;}
+  #startOverlay p{color:#B9CFC3;font-size:15.5px;margin:0 0 10px;max-width:40ch;}
+  #startBtn{display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:var(--green);font-family:inherit;font-weight:800;font-size:16px;border:none;border-radius:14px;padding:16px 28px;cursor:pointer;letter-spacing:.2px;}
+  #startBtn svg{width:18px;height:18px;}
+  #startBtn:hover{filter:brightness(0.97);}
+  #startOverlay.hide{display:none;}
+
+  /* ---------- print-only certificate sheet ---------- */
+  #certSheet{display:none;}
+  @media print{
+    #startOverlay, #app{display:none!important;}
+    #certSheet{display:block!important;}
+    body{background:#fff!important;}
+  }
+  #certSheet{
+    font-family:'Karla',Arial,sans-serif;
+    width:100%;
+    padding:60px 70px;
+    box-sizing:border-box;
+    background:#fff;
+    border:14px solid #003322;
+    outline:2px solid #E6EC82;
+    outline-offset:-30px;
+    text-align:center;
+  }
+  #certSheet .cs-eyebrow{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#003322;margin-bottom:18px;}
+  #certSheet h1{font-size:36px;font-weight:800;color:#000;margin:0 0 30px;letter-spacing:-.01em;}
+  #certSheet .cs-sub{font-size:15px;color:#2c2c2c;margin:0 0 6px;}
+  #certSheet .cs-name{font-size:32px;font-weight:800;color:#003322;margin:16px 0 28px;border-bottom:2px solid #E6EC82;display:inline-block;padding:0 14px 10px;}
+  #certSheet .cs-desc{font-size:15px;color:#2c2c2c;line-height:1.6;max-width:60ch;margin:0 auto 34px;}
+  #certSheet .cs-footrow{display:flex;justify-content:space-between;margin-top:50px;padding-top:16px;border-top:1px solid #e7ddc7;}
+  #certSheet .cs-footrow div{text-align:left;font-size:12.5px;color:#4a4636;}
+  #certSheet .cs-footrow b{display:block;font-size:14px;color:#003322;margin-bottom:2px;}
+
+  @media(max-width:640px){
+    .ix{padding:32px 22px;} h1.hl{font-size:22px;}
+    .cover-meta{flex-direction:column;gap:10px;}
+    .howsteps{flex-direction:column;}
+    #app{padding:16px 14px 20px;}
+    .certpreview{padding:26px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<div id="startOverlay">
+  <img src="assets/img/bee-icon.png" alt="" style="width:20px;height:20px;flex:none;">
+  <div class="so-brand">The Helper Bees</div>
+  <h1>SCAN Knowledge Check</h1>
+  <p>One real SCAN scenario, a short knowledge check, and your certificate of completion.</p>
+  <button id="startBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Start</button>
+</div>
+
+<div id="app">
+  <div class="top">
+    <div class="brand">
+      <img src="assets/img/bee-icon.png" alt="" style="width:20px;height:20px;flex:none;">
+      <span>The Helper Bees</span>
+    </div>
+    <div class="track">
+      <span class="prog"><i id="bar"></i></span>
+      <span class="stepnum" id="stepnum"></span>
+    </div>
+    <a class="home-link" href="../../Begin-Training.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5"/><path d="M5 10v10a1 1 0 0 0 1 1h3v-6h6v6h3a1 1 0 0 0 1-1V10"/></svg>Training Home</a>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="bot">
+    <button class="nav back" id="back">Back</button>
+    <button class="audiobtn" id="audioToggle" hidden></button>
+    <span class="ready-hint" id="readyHint">Ready when you are — select Next to continue.</span>
+    <button class="nav next" id="next">Next</button>
+  </div>
+  <audio id="au"></audio>
+</div>
+
+<!-- Print-only certificate, kept in sync via updateCertSheet() -->
+<div id="certSheet">
+  <div class="cs-eyebrow">The Helper Bees &middot; Partner Training</div>
+  <h1>Certificate of Completion</h1>
+  <p class="cs-sub">This certifies that</p>
+  <div class="cs-name" id="csName">&nbsp;</div>
+  <p class="cs-desc">has successfully completed the Benefits Hub Partner Training, including all training modules and the final knowledge check.</p>
+  <div class="cs-footrow">
+    <div><b id="csDate">&nbsp;</b>Date completed</div>
+    <div><b>The Helper Bees</b>Training Team</div>
+  </div>
+</div>
+
+<script>
+/* ================================================================
+   SCAN 2027 Knowledge Check
+   Built Dec 7, 2026
+   Scenario: Rosa Delgado (synthetic), H0976-001 LTC member
+   8 quiz questions covering IHS, Meals, LTSS rules, Home Mod
+   ================================================================ */
+
+var SCREENS = [
+
+  { t:'cover', au:'01_cover.mp3' },
+
+  { t:'name', au:'02_name.mp3' },
+
+  { t:'scenario',
+    eyebrow:'Put it all together',
+    h:'A SCAN member calls in',
+    sub:'Rosa Delgado is a 78-year-old SCAN member in Los Angeles enrolled in H0976-001 (Connections). Her plan code ends in \'LALF\' — she has LTSS eligibility. She calls asking about her meal delivery schedule and whether she can get help around the house.',
+    au:'03_scenario_intro.mp3',
+    steps:[
+      {n:1, b:'Find the member', s:'Search for Rosa in Benefits Hub and review her profile.'},
+      {n:2, b:'Check her benefits', s:'Look at her meal and IHS referrals, understand what she has.'},
+      {n:3, b:'Finish with a quiz', s:'Once the story\'s done, one knowledge check covers everything — that\'s what unlocks your certificate.'}
+    ]},
+
+  { t:'story', chapter:'findmember', stepLabel:'Scenario 1 of 5',
+    eyebrow:'Find the member',
+    h:'Search for Rosa in Benefits Hub',
+    sub:'Rosa gives you her name and date of birth. Search for her to pull up her profile.',
+    au:'04_story_find.mp3'},
+
+  { t:'story', chapter:'checkmeals', stepLabel:'Scenario 2 of 5',
+    eyebrow:'Check her meal benefit',
+    h:'What does Rosa\'s meal referral look like?',
+    sub:'Rosa\'s profile shows two benefit tiles: AT Home Support LTSS and LTSS Monthly Meals. Click the LTSS Monthly Meals tile to see what\'s there.',
+    au:'05_story_meals.mp3'},
+
+  { t:'story', chapter:'checkihs', stepLabel:'Scenario 3 of 5',
+    eyebrow:'Check her in-home support',
+    h:'What about her IHS referral?',
+    sub:'Now check the AT Home Support LTSS tile. Rosa asks if she can get help around the house.',
+    au:'06_story_ihs.mp3'},
+
+  { t:'story', chapter:'ltssrules', stepLabel:'Scenario 4 of 5',
+    eyebrow:'Apply the LTSS rules',
+    h:'What does her plan code tell you?',
+    sub:'Rosa\'s plan code is 2027H0976001LALF. The \'LF\' suffix means LTC — under 001 plans, the member must exhaust 100 hours of in-home support before LTSS activates.',
+    au:'07_story_ltss.mp3'},
+
+  { t:'story', chapter:'addnote', stepLabel:'Scenario 5 of 5', needsNote:true,
+    eyebrow:'Document the call',
+    h:'Add a note and wrap up',
+    sub:'You\'ve answered Rosa\'s questions. Now document the call with a note on her referral.',
+    au:'08_story_note.mp3'},
+
+  { t:'transition',
+    h:'Nice work — you handled Rosa\'s call',
+    sub:'You found the member, identified her plan and benefits, checked both meal and IHS referrals, applied the LTSS rules for her plan code, and documented the call. Now let\'s do one complete knowledge check covering everything you\'ve learned. Pass it, and your certificate is next.',
+    au:'09_transition.mp3'},
+
+  { t:'quiz', qtype:'mc', graded:true, stepLabel:'Question 1 of 8', au:'quiz_start.mp3',
+    eyebrow:'Referral Types',
+    q:'Most SCAN referrals arrive in Benefits Hub through:',
+    opts:[
+      {label:'SCAN\'s eligibility and referral files (file-fed)', correct:true},
+      {label:'Case managers creating them manually', correct:false},
+      {label:'Member self-service portal', correct:false},
+      {label:'Automatic enrollment', correct:false}
+    ],
+    explain:'The majority of SCAN referrals — IHS, LTSS, Meals, and more — are file-fed from SCAN\'s M-file and referral files. Only Embrace and Home Modification are created by case managers as wallet referrals.'},
+
+  { t:'quiz', qtype:'mc', graded:true, stepLabel:'Question 2 of 8',
+    eyebrow:'Wallet Referrals',
+    q:'Which two benefits require case managers to create referrals in Benefits Hub?',
+    opts:[
+      {label:'In-Home Care and Respite', correct:false},
+      {label:'Embrace and Home Modification', correct:true},
+      {label:'Meals and Transportation Escort', correct:false},
+      {label:'LTSS and Employer Group', correct:false}
+    ],
+    explain:'Embrace (ISNP Personal Care) and Home Modification are digital wallet programs where CMs browse a catalog, select services, and check out. Everything else is file-fed or admin-allotted.'},
+
+  { t:'quiz', qtype:'mc', graded:true, stepLabel:'Question 3 of 8',
+    eyebrow:'Embrace',
+    q:'An Embrace member needs their next personal care visit. How many visits should you add to the cart?',
+    opts:[
+      {label:'All remaining visits', correct:false},
+      {label:'4 visits (one week)', correct:false},
+      {label:'1 visit', correct:true},
+      {label:'As many as the member requests', correct:false}
+    ],
+    explain:'The guidance is one visit at a time. Each visit is 4 hours at 1 point. Enter quantity 1, not the full allotment.'},
+
+  { t:'quiz', qtype:'mc', graded:true, stepLabel:'Question 4 of 8',
+    eyebrow:'LTSS Rules',
+    q:'A member on H0976-001 (Connections) with plan code ending in \'LF\' — what does this mean for LTSS?',
+    opts:[
+      {label:'No LTSS eligibility', correct:false},
+      {label:'LTC plan — must exhaust 100 hours before LTSS activates', correct:true},
+      {label:'LTSS activates immediately', correct:false},
+      {label:'EGWP plan with copays', correct:false}
+    ],
+    explain:'The \'LF\' suffix means LTC. Under 001 plans, the member must exhaust 100 hours of in-home support before LTSS benefits activate. The \'AF\' suffix means ABD (standard, no LTSS).'},
+
+  { t:'quiz', qtype:'mc', graded:true, stepLabel:'Question 5 of 8',
+    eyebrow:'Benefits Hub',
+    q:'A file-fed referral shows dashes where you\'d expect a points balance. This means:',
+    opts:[
+      {label:'The referral is misconfigured', correct:false},
+      {label:'The benefit has been exhausted', correct:false},
+      {label:'It\'s an admin allotment — hours are tracked, not points', correct:true},
+      {label:'The referral hasn\'t been activated yet', correct:false}
+    ],
+    explain:'Admin-allotment benefits track authorization hours through encounters, not through a point balance. Dashes in the balance fields are normal for all file-fed IHS and Meals referrals.'},
+
+  { t:'quiz', qtype:'mc', graded:true, stepLabel:'Question 6 of 8',
+    eyebrow:'Meals',
+    q:'A member on an Oregon plan (H3879) asks about meal benefits. What do you tell them?',
+    opts:[
+      {label:'They receive 21 meals per week for 4 weeks', correct:false},
+      {label:'Oregon plans have no meal coverage', correct:true},
+      {label:'They receive 14 meals per month', correct:false},
+      {label:'Direct them to the SCAN Meals Zendesk form', correct:false}
+    ],
+    explain:'Oregon (H3879) and Washington (H4026) plans have no meal coverage at all. The member\'s plan determines what benefits are available.'},
+
+  { t:'quiz', qtype:'mc', graded:true, stepLabel:'Question 7 of 8',
+    eyebrow:'Meals Routing',
+    q:'A member asks about changing their meal menu selections. Where do you direct them?',
+    opts:[
+      {label:'Submit a Zendesk ticket', correct:false},
+      {label:'To their SCAN care manager', correct:false},
+      {label:'To the meal vendor (Hive to Table)', correct:true},
+      {label:'Change it in Benefits Hub', correct:false}
+    ],
+    explain:'Menu selection questions go to the meal vendor (Hive to Table for SCAN). Cancellation, pause, delivery, and quality issues go to THB through Zendesk.'},
+
+  { t:'quiz', qtype:'mc', graded:true, stepLabel:'Question 8 of 8',
+    eyebrow:'Home Modification',
+    q:'An SSBCI-eligible member\'s Home Modification benefit shows categories that a non-SSBCI member wouldn\'t see. Which additional categories?',
+    opts:[
+      {label:'Meals and Transportation', correct:false},
+      {label:'Personal Care and Respite', correct:false},
+      {label:'Home & Bathroom Safety only', correct:false},
+      {label:'Pest Control and Indoor Air Quality', correct:true}
+    ],
+    explain:'SSBCI members see three categories: Pest Control, Home & Bathroom Safety, and Indoor Air Quality. Non-SSBCI members see only Home & Bathroom Safety.'},
+
+  { t:'results', auPass:'10_results_pass.mp3', auFail:'11_results_fail.mp3' },
+
+  { t:'certificate', au:'12_certificate.mp3' }
+];
+
+
+/* ================= ENGINE ================= */
+var i=0, learnerName='', quizAnswered={}, blankState={};
+
+// Force a fresh reload if the page is restored from the back/forward cache
+// (e.g. leaving via Training Home and returning) so practice exercises reset.
+window.addEventListener('pageshow', function(e){
+  if(e.persisted){ window.location.reload(); }
+});
+
+/* Shared across all partners — this module has no partner folder of its own,
+   so the calling Begin-Training page passes ?partner=<folder-name> in the link.
+   Falls back to Training Home if that's ever missing, rather than guessing. */
+function getPartnerLibraryLink(){ return {href:'../library.html', label:'Go to Resource Library'}; }
+var stage=document.getElementById('stage'), bar=document.getElementById('bar'),
+    back=document.getElementById('back'), next=document.getElementById('next'),
+    stepnum=document.getElementById('stepnum'), au=document.getElementById('au'),
+    audioToggle=document.getElementById('audioToggle');
+var AUDIO_DIR='assets/audio/';
+var L=['A','B','C','D','E'];
+
+function markReady(){
+  var hint = document.getElementById('readyHint');
+  if(hint) hint.classList.add('show');
+  if(next) next.classList.add('ready');
+}
+(function(){
+  if(!next) return;
+  new MutationObserver(function(){
+    if(!next.disabled) markReady();
+  }).observe(next, {attributes:true, attributeFilter:['disabled']});
+})();
+var __au = document.getElementById('au');
+if(__au) __au.addEventListener('ended', function(){ if(next && !next.disabled) markReady(); });
+
+function play(src){
+  if(!src){ audioToggle.hidden=true; return; }
+  au.src=AUDIO_DIR+src; audioToggle.hidden=false;
+  au.play().catch(function(){ updateAudioBtn(); });
+  updateAudioBtn();
+}
+function stopAu(){ try{au.pause();}catch(e){} au.removeAttribute('src'); audioToggle.hidden=true; }
+
+var ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+var ICON_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+
+function updateAudioBtn(){
+  audioToggle.innerHTML = au.paused
+    ? ICON_PLAY+'<span>Play narration</span>'
+    : ICON_PAUSE+'<span>Pause narration</span>';
+}
+au.addEventListener('play', updateAudioBtn);
+au.addEventListener('pause', updateAudioBtn);
+au.addEventListener('ended', updateAudioBtn);
+
+audioToggle.onclick=function(){
+  if(au.paused){
+    if(au.ended){ au.currentTime=0; }
+    au.play().catch(function(){});
+  } else {
+    au.pause();
+  }
+};
+
+var gradedIdx=[];
+for(var k=0;k<SCREENS.length;k++){ if(SCREENS[k].graded) gradedIdx.push(k); }
+
+function el(tag,cls){var e=document.createElement(tag); if(cls)e.className=cls; return e;}
+
+/* ================= SCAN SCENARIO (file-fed member walkthrough) =================
+   Rosa Delgado — an LTSS member with Meals and IHS. The scenario walks through
+   viewing her file-fed referrals, understanding the LTSS rules, and adding a note. */
+var ICON_ACCOUNT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>';
+var ICON_BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>';
+var ICON_CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>';
+var ICON_STORE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1.5-5h15L21 9M3 9v10a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9M3 9h18M8 13a2 2 0 0 1-4 0M12 13a2 2 0 0 1-4 0M16 13a2 2 0 0 1-4 0M20 13a2 2 0 0 1-4 0"/></svg>';
+var LOGO_SVG='<img src="assets/img/bee-icon.png" alt="" style="width:20px;height:20px;flex:none;">';
+
+var STORY_NOTE_TYPES = [
+  "Visit Scheduled Within 1 Week","Visit Scheduled Within 2 Weeks","Visit Scheduled Within 1 Month",
+  "Member Outreach in Progress (Contact Attempts)","Member Declined Services","Unable to Contact Member",
+  "Unable to Staff","Provider Outreach - Sent Email","Provider Outreach - Left Message",
+  "Provider Outreach - Sent Text","Member Request to Delay Services","Status Change","General","Escalation"
+];
+
+var story = {};
+
+function storyTopbar(){
+  return '<div class="pm-topbar"><div class="pm-logo">'+LOGO_SVG+'<span>THE HELPER BEES</span></div>'+
+    '<div class="pm-icons">'+ICON_ACCOUNT+'</div></div>';
+}
+function storyBackrow(title, sub){
+  return '<div class="pm-backrow"><div class="pm-back-circle">'+ICON_BACK+'</div>'+
+    '<div><div class="pm-h1">'+title+'</div><div class="pm-sub">'+sub+'</div></div></div>';
+}
+function storyUrlBar(url){
+  return '<div class="bar"><div class="dots"><i></i><i></i><i></i></div>'+
+    '<div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>'+url+'</span></div></div>';
+}
+function storyHotTag(text){ return '<span class="pm-hot-tag">'+text+'</span>'; }
+
+function allStoryGated(chapter){
+  var s=SCREENS[i];
+  if(chapter==='findmember' && !story.memberFound) return false;
+  if(chapter==='checkmeals' && !story.mealsViewed) return false;
+  if(chapter==='checkihs' && !story.ihsViewed) return false;
+  if(chapter==='ltssrules' && story.ltssAnswered===undefined) return false;
+  if(s.needsNote && !story.noteDone) return false;
+  return true;
+}
+
+function renderChapterFindmember(vwrap){
+  var memberFound = !!story.memberFound;
+  var inner = storyTopbar() +
+    '<div class="pm-h1" style="margin-bottom:12px;">Welcome to Benefits Hub</div>'+
+    '<div style="max-width:400px;margin:0 auto;">'+
+    '<div style="background:#fff;border:1.5px solid #ddd;border-radius:999px;padding:10px 18px;font-size:13px;color:#aaa;display:flex;align-items:center;gap:8px;">'+
+    '<span style="flex:1;">Search by member name or ID</span>'+
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>'+
+    '</div>'+
+    '<div style="text-align:right;margin-top:6px;font-size:12px;color:#5c7568;font-weight:700;">Advanced Search ▾</div>'+
+    '</div>';
+
+  if(!memberFound){
+    inner += '<div style="margin-top:16px;text-align:center;">'+
+      '<button class="pm-btn-dark pm-hot" id="storySearchBtn" style="position:relative;margin:0;">Search for Rosa Delgado'+storyHotTag('Click to search')+'</button>'+
+      '</div>';
+  } else {
+    inner += '<div style="margin-top:16px;">'+
+      '<div style="background:#F1F1F1;padding:6px 10px;font-size:11px;font-weight:800;color:#333;border-radius:8px 8px 0 0;">SEARCH PARAMETERS</div>'+
+      '<div style="display:flex;gap:8px;padding:8px 10px;font-size:11px;"><span style="background:#eee;padding:4px 8px;border-radius:4px;">First Name: Rosa</span><span style="background:#eee;padding:4px 8px;border-radius:4px;">Last Name: Delgado</span><span style="background:#eee;padding:4px 8px;border-radius:4px;">Date of Birth: 1948-08-22</span></div>'+
+      '<table class="pm-summarytable"><tr><th>Name</th><th>City, State</th><th>MRN</th></tr>'+
+      '<tr><td>Rosa Delgado</td><td>Los Angeles, CA</td><td>SCN2027-7293</td></tr></table>'+
+      '</div>'+
+      '<div class="pm-toast" style="margin-top:10px;">'+ICON_CHECK+'<span>Found Rosa — click Next to view her profile.</span></div>';
+  }
+
+  var wrapDiv = el('div','browser wide');
+  wrapDiv.innerHTML = storyUrlBar('benefitshub.thehelperbees.com/search') + '<div class="body pm-body"><div class="pm">'+inner+'</div></div>';
+  vwrap.innerHTML=''; vwrap.appendChild(wrapDiv);
+
+  var searchBtn = vwrap.querySelector('#storySearchBtn');
+  if(searchBtn){ searchBtn.onclick=function(){ story.memberFound=true; render(); }; }
+  next.disabled = !allStoryGated('findmember');
+}
+
+function renderChapterCheckmeals(vwrap){
+  var mealsClicked = !!story.mealsClicked;
+  var mealsViewed = !!story.mealsViewed;
+
+  var tilesHtml = '<div class="pm-section-title" style="margin-top:0;">Benefits</div>'+
+    '<div class="pm-tilegrid" style="grid-template-columns:repeat(2,1fr);max-width:300px;">'+
+    '<button type="button" class="pm-tile'+(mealsClicked?' active':'')+(!mealsClicked?' pm-hot':'')+'" id="storyMealsTile" style="position:relative;">'+ICON_STORE+'<div>LTSS Monthly Meals</div>'+(!mealsClicked?storyHotTag('Click to view'):'')+'</button>'+
+    '<div class="pm-tile">'+ICON_STORE+'<div>AT Home Support LTSS</div></div>'+
+    '</div>';
+
+  var referralHtml = '';
+  if(mealsClicked){
+    referralHtml = '<div class="pm-authblock"><h4>Authorizations for LTSS Monthly Meals</h4>'+
+      '<div class="pm-authrow">'+
+      '<div><span>Effective</span><b>12/7/2026</b></div>'+
+      '<div><span>Expires</span><b>12/31/2027</b></div>'+
+      '<div><span>Plan code / option</span><b>2027H0976001LALF/-</b></div>'+
+      '<div><span>Plan Allowance</span><b>—</b></div>'+
+      '<div><span>Used</span><b>—</b></div>'+
+      '<div><span>Pending</span><b>—</b></div>'+
+      '<div><span>Remaining</span><b>—</b></div>'+
+      '</div></div>'+
+      '<div class="pm-section-title">Referrals for LTSS Monthly Meals (1)</div>'+
+      '<table class="pm-summarytable"><tr><th>Received</th><th>Status</th><th>Service</th><th>Provider</th><th>Encounters</th></tr>'+
+      '<tr><td>12/7/2026</td><td><span class="pm-badge-status neutral"><i></i>New</span></td><td>Hive to Table 21 Meals per Week</td><td>—</td><td>0</td></tr></table>';
+    if(!mealsViewed){
+      referralHtml += '<div style="margin-top:12px;"><button class="pm-btn-dark pm-hot" id="storyMealsViewedBtn" style="position:relative;margin:0;">I see the meal referral'+storyHotTag('Click to continue')+'</button></div>';
+    } else {
+      referralHtml += '<div class="pm-toast" style="margin-top:10px;">'+ICON_CHECK+'<span>Rosa\'s meals are delivered weekly by Hive to Table. Menu questions go to the vendor.</span></div>';
+    }
+  }
+
+  var inner = storyTopbar() + storyBackrow('Rosa Delgado','Member #: SCN2027-7293') + tilesHtml + referralHtml;
+  var wrapDiv = el('div','browser wide');
+  wrapDiv.innerHTML = storyUrlBar('benefitshub.thehelperbees.com/member/SCN2027-7293') + '<div class="body pm-body"><div class="pm">'+inner+'</div></div>';
+  vwrap.innerHTML=''; vwrap.appendChild(wrapDiv);
+
+  var mealsTile = vwrap.querySelector('#storyMealsTile');
+  if(mealsTile && !mealsClicked){ mealsTile.onclick=function(){ story.mealsClicked=true; render(); }; }
+  var viewedBtn = vwrap.querySelector('#storyMealsViewedBtn');
+  if(viewedBtn){ viewedBtn.onclick=function(){ story.mealsViewed=true; render(); }; }
+  next.disabled = !allStoryGated('checkmeals');
+}
+
+function renderChapterCheckihs(vwrap){
+  var ihsClicked = !!story.ihsClicked;
+  var ihsViewed = !!story.ihsViewed;
+
+  var tilesHtml = '<div class="pm-section-title" style="margin-top:0;">Benefits</div>'+
+    '<div class="pm-tilegrid" style="grid-template-columns:repeat(2,1fr);max-width:300px;">'+
+    '<div class="pm-tile">'+ICON_STORE+'<div>LTSS Monthly Meals</div></div>'+
+    '<button type="button" class="pm-tile'+(ihsClicked?' active':'')+(!ihsClicked?' pm-hot':'')+'" id="storyIhsTile" style="position:relative;">'+ICON_STORE+'<div>AT Home Support LTSS</div>'+(!ihsClicked?storyHotTag('Click to view'):'')+'</button>'+
+    '</div>';
+
+  var referralHtml = '';
+  if(ihsClicked){
+    referralHtml = '<div class="pm-authblock"><h4>Authorizations for AT Home Support LTSS</h4>'+
+      '<div class="pm-authrow">'+
+      '<div><span>Effective</span><b>12/7/2026</b></div>'+
+      '<div><span>Expires</span><b>12/31/2026</b></div>'+
+      '<div><span>Plan code / option</span><b>—</b></div>'+
+      '<div><span>Plan Allowance</span><b>—</b></div>'+
+      '<div><span>Used</span><b>—</b></div>'+
+      '<div><span>Pending</span><b>—</b></div>'+
+      '<div><span>Remaining</span><b>—</b></div>'+
+      '</div></div>'+
+      '<div class="pm-section-title">Referrals for AT Home Support LTSS (1)</div>'+
+      '<table class="pm-summarytable"><tr><th>Received</th><th>Status</th><th>Service</th><th>Provider</th><th>Encounters</th></tr>'+
+      '<tr><td>12/7/2026</td><td><span class="pm-badge-status"><i></i>Accepted By Provider</span></td><td>LTSS - At Home Support-4 hr</td><td>Test Provider II #4180</td><td>0</td></tr></table>'+
+      '<div class="infonote" style="margin-top:10px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>The authorization shows <b>dashes</b> for balance — this is an <b>admin allotment</b>. Hours are tracked through encounters, not points. This is normal for all file-fed IHS referrals.</span></div>';
+    if(!ihsViewed){
+      referralHtml += '<div style="margin-top:12px;"><button class="pm-btn-dark pm-hot" id="storyIhsViewedBtn" style="position:relative;margin:0;">I see the IHS referral'+storyHotTag('Click to continue')+'</button></div>';
+    } else {
+      referralHtml += '<div class="pm-toast" style="margin-top:10px;">'+ICON_CHECK+'<span>Rosa has an active At Home Support referral — file-fed, view only.</span></div>';
+    }
+  }
+
+  var inner = storyTopbar() + storyBackrow('Rosa Delgado','Member #: SCN2027-7293') + tilesHtml + referralHtml;
+  var wrapDiv = el('div','browser wide');
+  wrapDiv.innerHTML = storyUrlBar('benefitshub.thehelperbees.com/member/SCN2027-7293') + '<div class="body pm-body"><div class="pm">'+inner+'</div></div>';
+  vwrap.innerHTML=''; vwrap.appendChild(wrapDiv);
+
+  var ihsTile = vwrap.querySelector('#storyIhsTile');
+  if(ihsTile && !ihsClicked){ ihsTile.onclick=function(){ story.ihsClicked=true; render(); }; }
+  var viewedBtn = vwrap.querySelector('#storyIhsViewedBtn');
+  if(viewedBtn){ viewedBtn.onclick=function(){ story.ihsViewed=true; render(); }; }
+  next.disabled = !allStoryGated('checkihs');
+}
+
+function renderChapterLtssrules(vwrap){
+  var answered = story.ltssAnswered !== undefined;
+  var correct = story.ltssAnswered === true;
+
+  var planCodeHtml = '<div style="background:#fff;border:1.5px solid #eee;border-radius:12px;padding:16px 18px;margin-bottom:16px;">'+
+    '<div style="font-size:11px;color:#999;font-weight:700;text-transform:uppercase;margin-bottom:6px;">Plan Code</div>'+
+    '<div style="font-size:22px;font-weight:800;color:#1a1a1a;letter-spacing:.5px;">2027H0976001LALF</div>'+
+    '<div style="margin-top:8px;font-size:12px;color:#5c7568;">H0976-001 · Connections · <b style="color:var(--rasp);">LF = LTC (LTSS eligible)</b></div>'+
+    '</div>';
+
+  var questionHtml = '<div class="q" style="font-size:15.5px;">Under this 001 plan, what must happen before Rosa\'s LTSS benefits activate?</div>';
+
+  var optsArr = [
+    {key:'exhaust', label:'She must exhaust 100 hours of in-home support first.', correct:true},
+    {key:'immediate', label:'LTSS activates immediately — no requirement.', correct:false}
+  ];
+  optsArr.forEach(function(o){
+    var cls='opt';
+    if(answered) cls += (o.correct?' correct':(story.ltssChoice===o.key && !o.correct?' wrong':''));
+    questionHtml += '<button type="button" class="'+cls+'" data-key="'+o.key+'" '+(answered?'disabled':'')+'>'+o.label+'</button>';
+  });
+  if(answered){
+    questionHtml += '<div class="answer"><b>'+(correct?'Correct. ':'Not quite. ')+'</b>Under H0976-001 (Connections) plans with the LF suffix, the member must exhaust 100 hours of in-home support before LTSS activates. H0976-002 (Connections at Home) does NOT have this requirement for its own LTSS.</div>';
+  }
+
+  var inner = storyTopbar() + storyBackrow('Rosa Delgado','Member #: SCN2027-7293') + planCodeHtml + questionHtml;
+  var wrapDiv = el('div','browser wide');
+  wrapDiv.innerHTML = storyUrlBar('benefitshub.thehelperbees.com/member/SCN2027-7293') + '<div class="body pm-body"><div class="pm">'+inner+'</div></div>';
+  vwrap.innerHTML=''; vwrap.appendChild(wrapDiv);
+
+  if(!answered){
+    vwrap.querySelectorAll('.opt').forEach(function(btn){
+      btn.onclick=function(){
+        var key = btn.getAttribute('data-key');
+        story.ltssChoice = key;
+        story.ltssAnswered = (key === 'exhaust');
+        render();
+      };
+    });
+  }
+  next.disabled = !allStoryGated('ltssrules');
+}
+
+function renderChapterAddnote(vwrap){
+  var modalOpen = !!story.noteModalOpen, dropdownOpen=!!story.noteDropdownOpen;
+  var noteType = story.noteType, noteText = story.noteText||'', noteDone=!!story.noteDone;
+
+  var referralHtml = '<div class="pm-section-title" style="margin-top:0;">Service Details (Ref ID 8438)</div>'+
+    '<div class="pm-fieldblock"><span class="pm-fieldblock-label">Status</span><span class="pm-badge-status"><i></i>Accepted By Provider</span></div>'+
+    '<div class="pm-dl"><div><span>Service</span><b>LTSS - At Home Support-4 hr</b></div><div><span>Provider</span><b>Test Provider II</b></div></div>';
+
+  var hotAddBtn = !noteDone && !modalOpen;
+  var addBtnHtml = noteDone
+    ? '<button class="pm-btn-blue" disabled style="opacity:.5;">+ ADD NOTE <span class="pm-reveal-pill done">Note added</span></button>'
+    : '<button class="pm-btn-blue'+(hotAddBtn?' pm-hot':'')+'" id="storyAddNoteBtn" style="position:relative;">+ ADD NOTE <span class="pm-reveal-pill">Select to open</span>'+(hotAddBtn?storyHotTag('Click to add a note'):'')+'</button>';
+
+  var toastHtml = noteDone ? '<div class="pm-toast">'+ICON_CHECK+'<span>Note added to referral</span></div>' : '';
+  var notesInner = noteDone
+    ? '<h6>Notes</h6><div class="pm-noteitem"><b>'+(noteType||'General')+'</b><span>Just now</span><div style="margin-top:4px;">'+noteText+'</div></div>'
+    : '<h6>Notes</h6><div class="pm-noteempty">No notes yet.</div>';
+
+  referralHtml += '<div class="pm-actionrow">'+addBtnHtml+'</div>'+toastHtml+'<div class="pm-notespanel">'+notesInner+'</div>';
+
+  var typeBoxHtml;
+  if(noteType){
+    typeBoxHtml = '<div class="pm-notemodal-field"><label>Note Type *</label><div class="box">'+noteType+'</div></div>';
+  } else {
+    typeBoxHtml = '<div class="pm-notemodal-field"><label>Note Type *</label><div class="box placeholder" style="position:relative;border-color:var(--rasp);" id="storyTypeBox">Note Type <span>▾</span></div>'+
+      (dropdownOpen ? '<div class="pm-dropdown" id="storyTypeDropdown">'+STORY_NOTE_TYPES.map(function(opt){
+        return '<div data-opt="'+opt+'">'+opt+'</div>';
+      }).join('')+'</div>' : '')+
+      '</div>';
+  }
+  var textBoxHtml = '';
+  if(noteType && !noteDone){
+    textBoxHtml = '<div class="pm-notemodal-field"><label>Note *</label>'+
+      '<textarea id="storyNoteText" placeholder="Type your note…" style="'+(!noteText?'border-color:var(--rasp);':'')+'">'+noteText+'</textarea></div>';
+  }
+  var hotSubmit = noteType && !noteDone && !!noteText.trim();
+  var submitBtnHtml = '<button class="pm-modal-submit'+(hotSubmit?' pm-hot':'')+'" id="storySubmitNote" style="position:relative;" '+(noteText.trim()?'':'disabled')+'>ADD NOTE</button>';
+
+  var modalHtml = '';
+  if(modalOpen && !noteDone){
+    modalHtml = '<div class="pm-modal-overlay"><div class="pm-modal"><h5>Add Note to Referral</h5>'+
+      typeBoxHtml + textBoxHtml +
+      '<div class="pm-modal-btns"><button class="pm-modal-cancel" id="storyModalCancel">CANCEL</button>'+submitBtnHtml+'</div>'+
+      '</div></div>';
+  }
+
+  var inner = storyTopbar() + storyBackrow('Rosa Delgado','Member #: SCN2027-7293') + referralHtml;
+  var wrapDiv = el('div','browser wide');
+  wrapDiv.style.position='relative';
+  wrapDiv.innerHTML = storyUrlBar('benefitshub.thehelperbees.com/member/SCN2027-7293') + '<div class="body pm-body"><div class="pm">'+inner+'</div></div>' + modalHtml;
+  vwrap.innerHTML=''; vwrap.appendChild(wrapDiv);
+
+  var addBtn = vwrap.querySelector('#storyAddNoteBtn');
+  if(addBtn){ addBtn.onclick=function(){ story.noteModalOpen=true; render(); }; }
+  var cancelBtn = vwrap.querySelector('#storyModalCancel');
+  if(cancelBtn){ cancelBtn.onclick=function(){ story.noteModalOpen=false; render(); }; }
+  var typeBox = vwrap.querySelector('#storyTypeBox');
+  if(typeBox){ typeBox.onclick=function(){ story.noteDropdownOpen=true; render(); }; }
+  vwrap.querySelectorAll('#storyTypeDropdown div').forEach(function(opt){
+    opt.onclick=function(){ story.noteType=opt.getAttribute('data-opt'); story.noteDropdownOpen=false; render(); };
+  });
+  var textArea = vwrap.querySelector('#storyNoteText');
+  if(textArea){
+    textArea.oninput=function(){
+      story.noteText = textArea.value;
+      var hasText = !!textArea.value.trim();
+      textArea.style.borderColor = hasText ? '' : 'var(--rasp)';
+      var submitBtn = vwrap.querySelector('#storySubmitNote');
+      if(submitBtn){ submitBtn.disabled = !hasText; }
+    };
+  }
+  var submitBtn = vwrap.querySelector('#storySubmitNote');
+  if(submitBtn){ submitBtn.onclick=function(){ story.noteDone=true; story.noteModalOpen=false; render(); }; }
+
+  next.disabled = !allStoryGated('addnote');
+}
+
+var STORY_RENDERERS = {
+  findmember: renderChapterFindmember,
+  checkmeals: renderChapterCheckmeals,
+  checkihs: renderChapterCheckihs,
+  ltssrules: renderChapterLtssrules,
+  addnote: renderChapterAddnote
+};
+
+/* ---------- quiz question visuals (SCAN 2027) ----------
+   SCAN quiz questions are text-only multiple choice — no recreated BH screens
+   needed since the scenario covers the visual walkthrough. */
+function quizVisual(key){ return ''; }
+
+
+function defaultNext(){ if(i<SCREENS.length-1){ i++; render(); } }
+
+function quizStats(){
+  var total=gradedIdx.length, correct=0;
+  for(var x=0;x<gradedIdx.length;x++){ if(quizAnswered[gradedIdx[x]]===true) correct++; }
+  var need=Math.ceil(total*0.7);
+  return {total:total, correct:correct, need:need, passed: correct>=need};
+}
+
+function resetQuiz(){
+  for(var x=0;x<gradedIdx.length;x++){ delete quizAnswered[gradedIdx[x]]; delete blankState[gradedIdx[x]]; }
+  i=gradedIdx[0];
+}
+
+function updateCertSheet(){
+  var nameEl=document.getElementById('csName'), dateEl=document.getElementById('csDate');
+  if(nameEl) nameEl.textContent = learnerName || '';
+  if(dateEl){
+    var d=new Date();
+    var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    dateEl.textContent = months[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();
+  }
+}
+
+function selectOpt(qIndex, optIndex){
+  if(quizAnswered[qIndex]!==undefined) return;
+  var s=SCREENS[qIndex];
+  quizAnswered[qIndex] = !!s.opts[optIndex].correct;
+  render();
+}
+
+function matchAnswer(input, answers){
+  var norm=(input||'').trim().toLowerCase();
+  if(!norm) return false;
+  for(var a=0;a<answers.length;a++){
+    var ans=answers[a].toLowerCase();
+    if(norm.indexOf(ans)!==-1 || ans.indexOf(norm)!==-1) return true;
+  }
+  return false;
+}
+
+var lastRenderedIndex = -1;
+function render(){
+  var s=SCREENS[i];
+  var sameScreen = (i===lastRenderedIndex);
+  var preservedScroll = null;
+  var scrollTargetAfterAnswer = null;
+  if(sameScreen){
+    var oldIx = stage.querySelector('.ix');
+    if(oldIx) preservedScroll = oldIx.scrollTop;
+  }
+  stage.innerHTML='';
+  stopAu();
+  bar.style.width = Math.round(i/(SCREENS.length-1)*100)+'%';
+  stepnum.textContent = s.stepLabel || '';
+  back.disabled = (i===0);
+  next.onclick = defaultNext;
+  next.textContent = 'Next';
+  next.disabled = false;
+  lastRenderedIndex = i;
+
+  if(s.t==='cover'){
+    var d=el('div','ix center');
+    d.innerHTML =
+      '<div class="wrap">'+
+      '<div class="cover-badge"><img src="assets/img/bee-icon.png" alt="" style="width:20px;height:20px;flex:none;">Benefits Hub</div>'+
+      '<h1 class="hl">You\'ve completed the SCAN training</h1>'+
+      '<p class="sub">Great work making it through every module. Now let\'s put it all together: a real SCAN scenario and a knowledge check covering IHS, Meals, and escalation.</p>'+
+      '<div class="cover-meta"><div><b>1 SCAN scenario</b><span>a file-fed member with Meals and IHS</span></div><div><b>8-question quiz</b><span>70% to pass, unlimited retakes</span></div></div>'+
+      '</div>';
+    stage.appendChild(d);
+  }
+
+  else if(s.t==='name'){
+    var d0=el('div','ix center');
+    d0.innerHTML =
+      '<div class="wrap">'+
+      '<div class="eyebrow"><span class="dot"></span>Before we begin</div>'+
+      '<h1 class="hl">What\'s your name?</h1>'+
+      '<p class="sub">We\'ll add this to your certificate of completion once you pass the knowledge check.</p>'+
+      '<div class="namebox">'+
+      '<label for="nameInput">Full name</label>'+
+      '<input type="text" id="nameInput" placeholder="Jane Doe" autocomplete="name">'+
+      '<div class="namehint">This stays in your browser for this session only — it isn\'t sent anywhere.</div>'+
+      '</div>'+
+      '</div>';
+    stage.appendChild(d0);
+    var input=document.getElementById('nameInput');
+    input.value = learnerName;
+    next.disabled = !learnerName.trim();
+    input.oninput=function(){ learnerName=input.value; updateCertSheet(); next.disabled=!learnerName.trim(); };
+    setTimeout(function(){ input.focus(); }, 50);
+  }
+
+  else if(s.t==='scenario'){
+    var d1=el('div','ix');
+    var wrap=el('div','wrap wide');
+    var html='<div class="eyebrow"><span class="dot"></span>'+s.eyebrow+'</div>';
+    html += '<h1 class="hl">'+s.h+'</h1><p class="sub">'+s.sub+'</p>';
+    html += '<div class="howsteps">';
+    for(var hs=0; hs<s.steps.length; hs++){
+      var st=s.steps[hs];
+      html += '<div class="hs"><div class="hn">'+st.n+'</div><b>'+st.b+'</b><span>'+st.s+'</span></div>';
+    }
+    html += '</div>';
+    wrap.innerHTML = html;
+    d1.appendChild(wrap);
+    stage.appendChild(d1);
+  }
+
+  else if(s.t==='story'){
+    var d2=el('div','ix');
+    var wrap2b=el('div','wrap wide');
+    var html2b='<div class="eyebrow"><span class="dot"></span>'+s.eyebrow+'</div>';
+    html2b += '<h1 class="hl">'+s.h+'</h1><p class="story-sub">'+s.sub+'</p>';
+    wrap2b.innerHTML = html2b;
+    d2.appendChild(wrap2b);
+
+    var vwrap2 = el('div','wrap wide'); vwrap2.style.marginTop='6px';
+    d2.appendChild(vwrap2);
+    stage.appendChild(d2);
+
+    STORY_RENDERERS[s.chapter](vwrap2);
+  }
+
+  else if(s.t==='transition'){
+    var d3b=el('div','ix center');
+    d3b.innerHTML =
+      '<div class="wrap">'+
+      '<div class="eyebrow"><span class="dot"></span>Scenario complete</div>'+
+      '<h1 class="hl">'+s.h+'</h1>'+
+      '<p class="sub">'+s.sub+'</p>'+
+      '</div>';
+    stage.appendChild(d3b);
+  }
+
+  else if(s.t==='quiz'){
+    var d5=el('div','ix');
+    var wrap4=el('div','wrap wide');
+    var html4='<div class="eyebrow"><span class="dot"></span>'+s.eyebrow+'</div>';
+    if(s.placeholder) html4 += '<div class="draft-tag">Placeholder</div><br>';
+    if(s.visual) html4 += quizVisual(s.visual);
+    html4 += '<div class="q">'+s.q+'</div>';
+    wrap4.innerHTML = html4;
+
+    if(s.qtype==='mc'){
+      var answered = quizAnswered[i]!==undefined;
+      for(var o=0;o<s.opts.length;o++){
+        (function(o){
+          var opt=s.opts[o];
+          var btn=el('button','opt');
+          btn.type='button';
+          btn.innerHTML='<span class="ltr">'+L[o]+'</span><span>'+opt.label+'</span>';
+          if(answered){
+            btn.disabled=true;
+            if(opt.correct) btn.classList.add('correct');
+            else btn.classList.add('wrong');
+          } else {
+            btn.onclick=function(){ selectOpt(i,o); };
+          }
+          wrap4.appendChild(btn);
+        })(o);
+      }
+      if(answered && s.explain){
+        var ans=el('div','answer');
+        ans.innerHTML='<b>'+(quizAnswered[i]?'Correct. ':'Not quite. ')+'</b>'+s.explain;
+        wrap4.appendChild(ans);
+        if(sameScreen) scrollTargetAfterAnswer = ans;
+      }
+      next.disabled = !answered;
+    }
+
+    else if(s.qtype==='fillblank'){
+      var answered2 = quizAnswered[i]!==undefined;
+      if(!blankState[i]) blankState[i]='';
+      var bbox=el('div','blankbox');
+      var binp=el('input'); binp.type='text'; binp.placeholder='Type your answer';
+      binp.value=blankState[i];
+      if(answered2){
+        binp.disabled=true;
+        binp.classList.add(quizAnswered[i] ? 'right' : 'wrongans');
+      } else {
+        binp.oninput=function(){ blankState[i]=binp.value; };
+      }
+      bbox.appendChild(binp);
+      bbox.appendChild(el('br'));
+      if(!answered2){
+        var subBtn=el('button','submitbtn'); subBtn.textContent='Submit answer';
+        subBtn.onclick=function(){
+          quizAnswered[i] = matchAnswer(blankState[i], s.answers);
+          render();
+        };
+        bbox.appendChild(subBtn);
+      }
+      wrap4.appendChild(bbox);
+      if(answered2 && s.explain){
+        var ans2=el('div','answer');
+        ans2.innerHTML='<b>'+(quizAnswered[i]?'Correct. ':'Not quite — correct answer: "'+s.answers[0]+'". ')+'</b>'+s.explain;
+        wrap4.appendChild(ans2);
+        if(sameScreen) scrollTargetAfterAnswer = ans2;
+      }
+      next.disabled = !answered2;
+    }
+
+    else if(s.qtype==='hotspot'){
+      var answered3 = quizAnswered[i]!==undefined;
+      var browser=el('div','browser');
+      var bar2=el('div','bar');
+      bar2.innerHTML='<div class="dots"><i></i><i></i><i></i></div><div class="url">'+s.url+'</div>';
+      browser.appendChild(bar2);
+      var body=el('div','body');
+      var img=el('img'); img.src=s.img; img.alt='';
+      body.appendChild(img);
+      var h=s.hotspot;
+      if(answered3){
+        var cbox2=el('div','hotspot-correct');
+        cbox2.style.left=h.left+'%'; cbox2.style.top=h.top+'%'; cbox2.style.width=h.width+'%'; cbox2.style.height=h.height+'%';
+        body.appendChild(cbox2);
+        if(!quizAnswered[i] && s._missAt){
+          var missdot=el('div','hotspot-miss');
+          missdot.style.left=s._missAt.x+'%'; missdot.style.top=s._missAt.y+'%';
+          body.appendChild(missdot);
+        }
+      } else {
+        img.onclick=function(e){
+          var rect=img.getBoundingClientRect();
+          var xPct=(e.clientX-rect.left)/rect.width*100;
+          var yPct=(e.clientY-rect.top)/rect.height*100;
+          var hit = xPct>=h.left && xPct<=(h.left+h.width) && yPct>=h.top && yPct<=(h.top+h.height);
+          if(!hit) s._missAt = {x:xPct, y:yPct};
+          quizAnswered[i]=hit;
+          render();
+        };
+      }
+      browser.appendChild(body);
+      wrap4.appendChild(browser);
+      if(!answered3){
+        var hint=el('div','hotspot-hint'); hint.textContent='Click directly on the screen above.';
+        wrap4.appendChild(hint);
+      }
+      if(answered3 && s.explain){
+        var ans3=el('div','answer');
+        ans3.innerHTML='<b>'+(quizAnswered[i]?'Correct. ':'Not quite — the green box shows the right spot. ')+'</b>'+s.explain;
+        wrap4.appendChild(ans3);
+        if(sameScreen) scrollTargetAfterAnswer = ans3;
+      }
+      next.disabled = !answered3;
+    }
+
+    d5.appendChild(wrap4);
+    stage.appendChild(d5);
+  }
+
+  else if(s.t==='results'){
+    var stats=quizStats();
+    var d6=el('div','ix center');
+    var html5 =
+      '<div class="wrap">'+
+      '<div class="eyebrow"><span class="dot"></span>Your results</div>'+
+      '<h1 class="hl">'+(stats.passed ? 'Nice work!' : 'Almost there')+'</h1>'+
+      '<div class="scorebig">'+stats.correct+' / '+stats.total+'</div>'+
+      '<p class="sub">questions correct</p>';
+    if(stats.passed){
+      html5 += '<div class="resultbanner pass">You passed — you needed '+stats.need+' of '+stats.total+' correct (70%). Continue to view and save your certificate of completion.</div>';
+    } else {
+      html5 += '<div class="resultbanner fail">You need at least '+stats.need+' of '+stats.total+' correct (70%) to pass. Review and try again — there\'s no limit on attempts.</div>';
+    }
+    html5 += '</div>';
+    d6.innerHTML = html5;
+    stage.appendChild(d6);
+
+    if(stats.passed){
+      next.textContent='View Certificate';
+      next.disabled=false;
+      next.onclick=defaultNext;
+    } else {
+      next.textContent='Retry Quiz';
+      next.disabled=false;
+      next.onclick=function(){ resetQuiz(); render(); };
+    }
+  }
+
+  else if(s.t==='certificate'){
+    updateCertSheet();
+    var libLink = getPartnerLibraryLink();
+    var d7=el('div','ix center');
+    d7.innerHTML =
+      '<div class="wrap">'+
+      '<div class="eyebrow"><span class="dot"></span>All set</div>'+
+      '<h1 class="hl">Congratulations'+(learnerName? ', '+learnerName.split(' ')[0] : '')+'!</h1>'+
+      '<p class="sub">You\'ve completed the Benefits Hub Partner Training. Save or print your certificate below. When you need a refresher later, the Resource Library has quick-reference job aids and FAQ for day-to-day questions.</p>'+
+      '<div class="certpreview">'+
+        '<div class="certeyebrow">The Helper Bees &middot; Partner Training</div>'+
+        '<h2>Certificate of Completion</h2>'+
+        '<p>This certifies that</p>'+
+        '<div class="certname">'+(learnerName || 'Your Name')+'</div>'+
+        '<p>has successfully completed the SCAN Benefits Hub Partner Training.</p>'+
+        '<div class="cert-actions">'+
+          '<button class="cert-btn" id="printCertBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>Print / Save as PDF</button>'+
+          '<a class="cert-link" href="'+libLink.href+'">'+libLink.label+'</a>'+
+        '</div>'+
+        '<div class="printhint">Clicking Print opens your browser\'s print dialog — choose "Save as PDF" as the destination to download it instead of printing.</div>'+
+      '</div>'+
+      '</div>';
+    stage.appendChild(d7);
+    document.getElementById('printCertBtn').onclick=function(){ updateCertSheet(); window.print(); };
+    next.disabled=true;
+    next.textContent='Finish';
+  }
+
+  if(scrollTargetAfterAnswer){
+    scrollTargetAfterAnswer.scrollIntoView({block:'nearest'});
+  } else if(preservedScroll !== null){
+    var newIx = stage.querySelector('.ix');
+    if(newIx) newIx.scrollTop = preservedScroll;
+  }
+
+  if(!sameScreen){
+    if(s.t==='results'){
+      var passed = quizStats().passed;
+      play(passed ? s.auPass : s.auFail);
+    } else if(s.au){
+      play(s.au);
+    }
+  }
+}
+
+next.onclick=function(){ defaultNext(); };
+back.onclick=function(){ if(i>0){ i--; render(); } };
+
+document.getElementById('startBtn').onclick=function(){
+  document.getElementById('startOverlay').classList.add('hide');
+  render();
+};
+
+/* ---------- Highlight-tag placement ----------
+   Tags default to centered above their target. Field labels usually sit right
+   above a field, so the default can cover the label. After each render, check
+   each visible tag; if it covers text, try the fallbacks in order and keep the
+   first spot that covers nothing and stays inside the mockup frame. */
+(function(){
+  var POS=['','tp-ra','tp-la','tp-side','tp-below'];
+  function textLeaves(scope){ /* every visible text node, including text mixed with bold/links */
+    var out=[], w=document.createTreeWalker(scope, NodeFilter.SHOW_TEXT), n;
+    while((n=w.nextNode())){ if(n.nodeValue.trim() && n.parentElement && n.parentElement.offsetParent) out.push(n); }
+    return out;
+  }
+  function hits(tag, leaves, frame){
+    var tr=tag.getBoundingClientRect(), fr=frame.getBoundingClientRect(), anchor=tag.parentElement;
+    if(tr.left<fr.left-1||tr.right>fr.right+1||tr.top<fr.top-1||tr.bottom>fr.bottom+1) return true;
+    for(var k=0;k<leaves.length;k++){
+      var e=leaves[k]; if(tag.contains(e)||anchor.contains(e)) continue;
+      var rg=document.createRange(); rg.selectNodeContents(e); var r=rg.getBoundingClientRect(); /* actual text, not the full-width box */
+      if(!r.width) continue;
+      if(Math.min(r.right,tr.right)-Math.max(r.left,tr.left)>2 && Math.min(r.bottom,tr.bottom)-Math.max(r.top,tr.top)>2) return true;
+    }
+    return false;
+  }
+  function placeHotTags(){
+    var tags=document.querySelectorAll('.pm-hot-tag');
+    for(var t=0;t<tags.length;t++){
+      var tag=tags[t]; if(!tag.offsetParent) continue;
+      var frame=tag.closest('.browser')||tag.closest('.pm')||document.body;
+      var leaves=textLeaves(frame), chosen=null;
+      for(var p=0;p<POS.length;p++){
+        POS.forEach(function(c){ if(c) tag.classList.remove(c); });
+        if(POS[p]) tag.classList.add(POS[p]);
+        if(!hits(tag,leaves,frame)){ chosen=POS[p]; break; }
+      }
+      if(chosen===null){ POS.forEach(function(c){ if(c) tag.classList.remove(c); }); }
+    }
+  }
+  var queued=false;
+  new MutationObserver(function(){
+    if(queued) return; queued=true;
+    requestAnimationFrame(function(){ queued=false; placeHotTags(); });
+  }).observe(document.body,{childList:true,subtree:true});
+  window.addEventListener('resize',placeHotTags);
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="../../gate.js" data-home="../../index.html"></script>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<title>Benefits Hub — SCAN Meals Benefits | SCAN &amp; The Helper Bees</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#003322; --green-soft:#0B4A36;
+    --cream:#FCF7EE; --cream-dim:#F5EEE0;
+    --yellow:#FFD646; --lime:#E6EC82; --teal:#82D2CA;
+    --peach:#FDA761; --pink:#FEB3D3; --rasp:#CC4983;
+    --sand:#E3D7BB; --ink:#0F2E23;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;overflow-x:hidden;background:var(--green);font-family:'Manrope',system-ui,-apple-system,Arial,sans-serif;color:var(--ink);}
+  #app{max-width:1080px;margin:0 auto;height:100vh;display:flex;flex-direction:column;padding:22px 22px 26px;width:100%;box-sizing:border-box;}
+
+  /* ---------- top chrome ---------- */
+  .top{display:flex;align-items:center;gap:16px;padding:2px 4px 18px;flex:none;}
+  .brand{display:flex;align-items:center;gap:9px;white-space:nowrap;}
+  .brand svg{width:20px;height:20px;flex:none;}
+  .brand span{color:var(--cream);font-weight:800;font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;}
+  .track{flex:1;display:flex;align-items:center;gap:10px;}
+  .prog{flex:1;height:6px;background:rgba(252,247,238,.16);border-radius:6px;overflow:hidden;}
+  .prog>i{display:block;height:100%;width:0;background:var(--yellow);border-radius:6px;transition:width .35s ease;}
+  .stepnum{font-size:12px;font-weight:700;color:var(--cream);opacity:.55;white-space:nowrap;letter-spacing:.2px;}
+  .home-link{display:inline-flex;align-items:center;gap:6px;color:var(--cream);opacity:.72;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px;flex:none;transition:opacity .15s ease,background .15s ease;}
+  .home-link:hover{opacity:1;background:rgba(252,247,238,.08);}
+  .home-link svg{width:13px;height:13px;flex:none;}
+
+  /* ---------- stage ---------- */
+  .stage{flex:1;min-height:0;background:var(--cream);border-radius:22px;overflow:hidden;position:relative;box-shadow:0 20px 50px -20px rgba(0,0,0,.45);}
+  .ix{position:absolute;inset:0;overflow-y:auto;padding:24px 60px;box-sizing:border-box;}
+  .center{display:flex;flex-direction:column;}
+  .ix.center>*:first-child{margin-top:auto;}
+  .ix.center>*:last-child{margin-bottom:auto;}
+  .wrap{max-width:620px;width:100%;}
+  .wrap.wide{max-width:760px;width:100%;}
+
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--rasp);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:12.5px;margin-bottom:16px;}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--rasp);}
+  h1.hl{font-size:26px;font-weight:800;line-height:1.16;letter-spacing:-.3px;margin:0 0 6px;color:var(--green);}
+  .sub{font-size:15px;line-height:1.48;color:#3C5A4D;margin:0 0 4px;max-width:60ch;}
+  .kicker{font-size:15px;font-weight:700;color:var(--green);margin:0 0 4px;}
+
+  /* ---------- cover ---------- */
+  .cover-badge{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:var(--cream);border-radius:999px;padding:8px 16px 8px 10px;font-size:13px;font-weight:800;letter-spacing:.3px;margin-bottom:26px;}
+  .cover-badge svg{width:16px;height:16px;}
+  .cover-meta{display:flex;gap:22px;margin-top:16px;}
+  .cover-meta div{display:flex;flex-direction:column;gap:2px;}
+  .cover-meta b{font-size:13px;color:var(--green);font-weight:800;}
+  .cover-meta span{font-size:12.5px;color:#5c7568;}
+
+  /* ---------- info elements ---------- */
+  .infonote{display:flex;align-items:flex-start;gap:10px;margin-top:16px;font-size:14px;line-height:1.5;color:#3C5A4D;background:var(--cream-dim);border:1.5px solid var(--sand);border-radius:12px;padding:14px 16px;}
+  .infonote svg{width:16px;height:16px;flex:none;color:var(--rasp);margin-top:1px;}
+  .infonote b{color:var(--green);}
+  .infonote.warn{background:#FEF6FA;border-color:rgba(204,73,131,.25);}
+  .infonote.warn svg{color:var(--rasp);}
+  .infonote.pending{background:#FFF8E1;border-color:#E8D48A;}
+  .infonote.pending svg{color:#B8860B;}
+
+  /* ---------- data table ---------- */
+  .data-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px;border-radius:10px;overflow:hidden;border:1.5px solid var(--sand);}
+  .data-table th{background:var(--green);color:var(--cream);text-align:left;font-weight:800;padding:9px 12px;font-size:12px;letter-spacing:.3px;}
+  .data-table td{padding:8px 12px;color:var(--ink);border-top:1px solid var(--sand);background:#fff;vertical-align:top;line-height:1.4;}
+  .data-table tr:nth-child(even) td{background:var(--cream-dim);}
+  .data-table .no{color:#C0392B;font-weight:800;}
+  .data-table .yes{color:#3C8B3C;font-weight:800;}
+  .data-table .note{color:#8a7a55;font-size:11.5px;font-style:italic;}
+
+  /* ---------- type cards ---------- */
+  .type-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px;}
+  .type-card{background:#fff;border:1.5px solid var(--sand);border-radius:14px;padding:16px;text-align:center;}
+  .type-card .tc-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:18px;}
+  .type-card .tc-icon.chronic{background:#E8F5E9;color:#2E7D32;}
+  .type-card .tc-icon.postacute{background:#E3F2FD;color:#1565C0;}
+  .type-card .tc-icon.ltss{background:#FFF3E0;color:#E65100;}
+  .type-card h4{font-size:14px;font-weight:800;color:var(--green);margin:0 0 6px;}
+  .type-card p{font-size:12.5px;color:#5c7568;margin:0;line-height:1.4;}
+
+  /* ---------- browser mock (BH simulation) ---------- */
+  .browser{border:1.5px solid var(--sand);border-radius:14px;overflow:visible;background:#fff;box-shadow:0 10px 26px -14px rgba(0,50,34,.25);max-width:760px;width:100%;}
+  .browser .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--cream-dim);border-bottom:1px solid var(--sand);border-top-left-radius:12.5px;border-top-right-radius:12.5px;}
+  .browser .dots{display:flex;gap:5px;flex:none;}
+  .browser .dots i{width:8px;height:8px;border-radius:50%;background:#D8CDB0;display:block;}
+  .browser .url{flex:1;min-width:0;background:#fff;border:1px solid var(--sand);border-radius:8px;padding:6px 12px;font-size:12.5px;color:#5c7568;font-weight:700;display:flex;align-items:center;gap:7px;overflow:hidden;}
+  .browser .url span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .browser .url svg{width:11px;height:11px;flex:none;opacity:.6;}
+  .browser .body{background:#F7F3EA;padding:20px 24px;border-bottom-left-radius:12.5px;border-bottom-right-radius:12.5px;}
+  .pm-h1{font-size:22px;font-weight:800;color:#1a1a1a;margin:0 0 4px;}
+  .pm-sub{font-size:13px;color:#8a8a8a;margin:0 0 12px;}
+  .pm-tile-inline{display:inline-flex;align-items:center;gap:8px;background:var(--lime);border:1.5px solid #1a1a1a;border-radius:12px;padding:10px 16px;font-size:13px;font-weight:700;color:#333;margin-bottom:12px;}
+  .pm-tile-inline svg{width:22px;height:22px;}
+  .pm-authblock{background:#fff;border-radius:10px;padding:11px 14px;margin-top:8px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+  .pm-authblock h4{font-size:16px;font-weight:800;margin:0 0 10px;line-height:1.3;}
+  .pm-authrow{display:flex;gap:16px;font-size:11px;flex-wrap:wrap;align-items:flex-end;}
+  .pm-authrow div{display:flex;flex-direction:column;gap:2px;}
+  .pm-authrow b{font-size:14px;color:#1a1a1a;font-weight:700;}
+  .pm-authrow span{color:#888;font-size:12px;font-weight:500;}
+  .pm-ref-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px;}
+  .pm-ref-table th{background:#F1F1F1;text-align:left;font-weight:800;padding:6px 8px;color:#333;}
+  .pm-ref-table td{padding:7px 8px;color:#333;border-top:1px solid #eee;}
+  .pm-status{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:800;color:#fff;}
+  .pm-status.new{background:#B8860B;}
+  .pm-btn-dark{background:var(--green);color:var(--lime);border:none;border-radius:20px;padding:8px 18px;font-weight:800;font-size:12px;cursor:default;font-family:inherit;}
+  .pm-enc{display:flex;gap:14px;padding:8px 0;margin-top:4px;}
+  .pm-enc div{display:flex;flex-direction:column;align-items:center;gap:1px;}
+  .pm-enc div b{font-size:16px;}
+  .pm-enc div span{font-size:11px;color:#888;}
+  .pm-enc .green b{color:#3C8B3C;}
+  .pm-enc .orange b{color:#D2691E;}
+
+  /* ---------- routing cards ---------- */
+  .route-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
+  .route-card{background:#fff;border:1.5px solid var(--sand);border-radius:14px;padding:16px;}
+  .route-card h4{font-size:14px;font-weight:800;color:var(--green);margin:0 0 8px;display:flex;align-items:center;gap:8px;}
+  .route-card h4 .rc-dot{width:8px;height:8px;border-radius:50%;flex:none;}
+  .route-card h4 .rc-dot.vendor{background:var(--teal);}
+  .route-card h4 .rc-dot.thb{background:var(--rasp);}
+  .route-card ul{margin:0;padding:0 0 0 18px;font-size:13px;color:#3C5A4D;line-height:1.6;}
+
+  /* ---------- confirm buttons ---------- */
+  .confirm-prompt{font-size:17px;font-weight:700;color:var(--green);margin:22px 0 14px;}
+  .confirm-row{display:flex;gap:12px;flex-wrap:wrap;}
+  .confirm-btn{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--sand);border-radius:12px;padding:13px 20px;font-family:inherit;font-weight:800;font-size:14.5px;color:var(--ink);cursor:pointer;transition:.15s;}
+  .confirm-btn:hover{border-color:var(--teal);}
+  .confirm-btn svg{width:16px;height:16px;flex:none;}
+  .confirm-btn.picked-yes{border-color:#8FCB86;background:#EAF6E9;color:#256b1c;}
+  .confirm-btn.picked-no{border-color:#F0B6A4;background:#FDEDEA;color:#9c3a1f;}
+  .confirm-reveal{border-radius:14px;padding:18px 20px;margin-top:16px;font-size:15px;line-height:1.55;}
+  .confirm-reveal.good{background:#EAF6E9;color:#256b1c;border:1.5px solid #8FCB86;}
+  .confirm-reveal.warn{background:#FDEDEA;color:#9c3a1f;border:1.5px solid #F0B6A4;}
+  .confirm-reveal b{display:block;margin-bottom:4px;}
+
+  /* ---------- resource link ---------- */
+  .reslink{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:13px 18px;background:#fff;border:1.5px solid var(--sand);border-radius:12px;text-decoration:none;font-size:14px;font-weight:700;color:var(--green);transition:.15s;box-shadow:0 6px 16px -10px rgba(0,50,34,.2);}
+  .reslink:hover{border-color:var(--teal);}
+  .reslink .reslink-ic{flex:none;width:18px;height:18px;color:var(--rasp);}
+  .reslink .reslink-arrow{margin-left:auto;width:14px;height:14px;flex:none;color:var(--rasp);}
+
+  /* ---------- bottom nav ---------- */
+  .bot{display:flex;align-items:center;gap:12px;padding:18px 4px 2px;flex:none;}
+  button.nav{font-family:inherit;font-weight:800;font-size:15px;border:none;border-radius:12px;padding:13px 24px;cursor:pointer;letter-spacing:.2px;}
+  .back{background:transparent;color:var(--cream);border:1.5px solid rgba(252,247,238,.3);}
+  .back[disabled]{opacity:.25;cursor:default;}
+  .next{background:var(--yellow);color:var(--green);}
+  .next[disabled]{opacity:.35;cursor:default;}
+  .ready-hint{font-size:12px;color:#5c7568;font-style:italic;opacity:0;transform:translateY(3px);transition:opacity .3s ease, transform .3s ease;margin-left:auto;}
+  .ready-hint.show{opacity:1;transform:translateY(0);}
+  @keyframes nextpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,214,70,.55);}50%{box-shadow:0 0 0 7px rgba(255,214,70,0);}}
+  .next.ready{animation:nextpulse 1.6s ease-out 2;}
+
+  /* ---------- start overlay ---------- */
+  #startOverlay{position:fixed;inset:0;background:var(--green);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:100;text-align:center;padding:24px;}
+  #startOverlay svg{width:40px;height:40px;}
+  .so-brand{color:var(--cream);font-weight:800;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;opacity:.75;}
+  #startOverlay h1{color:var(--cream);font-size:32px;font-weight:800;margin:2px 0 0;letter-spacing:-.5px;}
+  #startOverlay p{color:#B9CFC3;font-size:15.5px;margin:0 0 10px;max-width:40ch;}
+  #startBtn{display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:var(--green);font-family:inherit;font-weight:800;font-size:16px;border:none;border-radius:14px;padding:16px 28px;cursor:pointer;letter-spacing:.2px;}
+  #startBtn svg{width:18px;height:18px;}
+  #startBtn:hover{filter:brightness(0.97);}
+  #startOverlay.hide{display:none;}
+  .audiobtn{background:transparent;border:1.5px solid rgba(252,247,238,.3);color:var(--cream);border-radius:12px;padding:12px 18px;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:700;min-width:168px;display:inline-flex;align-items:center;gap:8px;justify-content:center;}
+  .audiobtn svg{width:14px;height:14px;flex:none;}
+  .audiobtn[hidden]{display:none;}
+
+  @media(max-width:640px){
+    .ix{padding:32px 22px;} h1.hl{font-size:22px;}
+    .cover-meta{flex-direction:column;gap:10px;}
+    #app{padding:16px 14px 20px;}
+    .type-cards{grid-template-columns:1fr;}
+    .route-cards{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div id="startOverlay">
+  <img src="../assets/img/bee-icon.png" alt="" style="width:20px;height:20px;flex:none;">
+  <div class="so-brand">The Helper Bees</div>
+  <h1>SCAN Meals Benefits</h1>
+  <p>Learn the three types of SCAN meal benefits, eligibility rules, and where to route meal questions.</p>
+  <button id="startBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Start module</button>
+</div>
+<div id="app">
+  <div class="top">
+    <div class="brand">
+      <img src="../assets/img/bee-icon.png" alt="" style="width:20px;height:20px;flex:none;">
+      <span>The Helper Bees</span>
+    </div>
+    <div class="track">
+      <span class="prog"><i id="bar"></i></span>
+      <span class="stepnum" id="stepnum"></span>
+    </div>
+    <a class="home-link" href="../../Begin-Training.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5"/><path d="M5 10v10a1 1 0 0 0 1 1h3v-6h6v6h3a1 1 0 0 0 1-1V10"/></svg>Training Home</a>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="bot">
+    <button class="nav back" id="back">Back</button>
+    <button class="audiobtn" id="audioToggle" hidden></button>
+    <span class="ready-hint" id="readyHint">Ready when you are — select Next to continue.</span>
+    <button class="nav next" id="next">Next</button>
+  </div>
+  <audio id="au"></audio>
+</div>
+
+<script>
+/* ================= SHARED ICONS ================= */
+var ICON_STORE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1.5-5h15L21 9M3 9v10a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9M3 9h18M8 13a2 2 0 0 1-4 0M12 13a2 2 0 0 1-4 0M16 13a2 2 0 0 1-4 0M20 13a2 2 0 0 1-4 0"/></svg>';
+var ICON_INFO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>';
+var LOGO_SVG='<img src="../assets/img/bee-icon.png" alt="" style="width:20px;height:20px;flex:none;">';
+
+/* ================= CONTENT ================= */
+var SCREENS = [
+
+  /* [0] COVER */
+  { t:'cover',
+    h:'SCAN Meals Benefits',
+    sub:'Learn the three types of SCAN meal benefits, who qualifies, how many meals each plan provides, and where to route meal-related requests.',
+    minutes:'~7 minutes',
+    au:'01_cover.mp3' },
+
+  /* [1] STEP — Three Meal Types */
+  { t:'step', n:1, of:8,
+    kicker:'Overview',
+    h:'Chronic Condition, Post-Acute, and LTSS Monthly',
+    say:'SCAN offers three distinct meal benefits. Chronic Condition meals are for members with qualifying chronic conditions. Post-Acute meals follow a hospital discharge. LTSS Monthly Meals are ongoing monthly deliveries for members who qualify for LTSS benefits. Each has different quantities, durations, and eligibility rules.',
+    visual:'typecards',
+    au:'02_meal_types.mp3' },
+
+  /* [2] STEP — Chronic Condition Meals */
+  { t:'step', n:2, of:8,
+    kicker:'Chronic Condition Meals',
+    h:'21 Meals Per Week, Up to 4 Weeks',
+    say:'Chronic Condition meals provide 21 meals or shakes per week. California members receive 4 weeks of coverage; Nevada and Texas members receive 3 weeks. Members can choose a 14-meal option if storage is a concern. This is an annual allotment at $0 copay.',
+    note:'Not all plans include chronic condition meals. Oregon and Washington plans have no meal coverage at all.',
+    au:'03_chronic.mp3' },
+
+  /* [3] STEP — Post-Acute Meals */
+  { t:'step', n:3, of:8,
+    kicker:'Post-Acute Meals',
+    h:'21 Meals Per Week After Discharge',
+    say:'Post-Acute meals also provide 21 meals or shakes per week — 4 weeks in California, 3 weeks in Nevada and Texas. These are tied to discharge timing. Some plans do not cover Post-Acute: H0976-002 (Connections at Home D-SNP) is Post-Acute NOT COVERED, as are several Embrace/I-SNP plans.',
+    au:'04_post_acute.mp3' },
+
+  /* [4] STEP — LTSS Monthly Meals */
+  { t:'step', n:4, of:8,
+    kicker:'LTSS Monthly Meals',
+    h:'14, 21, or 28 Meals Per Month — Ongoing',
+    say:'LTSS Monthly Meals are for members who qualify for NFLOC/LTSS benefits. The monthly quantity depends on the member’s plan and needs — 14, 21, or 28 meals per month, delivered ongoing for each year they qualify. There is a 42-meal food-insecurity exception for qualifying members.',
+    visual:'bhMeals',
+    pending:'What determines whether a member gets 14, 21, or 28 meals is pending SME confirmation.',
+    au:'05_ltss_meals.mp3' },
+
+  /* [5] STEP — Coverage Exceptions */
+  { t:'step', n:5, of:8,
+    kicker:'Coverage Exceptions',
+    h:'Not Every Plan Covers Every Meal Type',
+    say:'Coverage varies by plan code. Always verify the member’s specific plan in Benefits Hub before confirming meal eligibility.',
+    visual:'exceptions',
+    au:'06_exceptions.mp3' },
+
+  /* [6] STEP — Meals in Benefits Hub */
+  { t:'step', n:6, of:8,
+    kicker:'Meals in Benefits Hub',
+    h:'What You See vs. What You Do',
+    say:'Meal referrals are file-fed — they arrive through SCAN’s referral files and appear in Benefits Hub for you to view. The benefit tile shows “LTSS Monthly Meals.” You’ll see the vendor name (Hive to Table), the weekly or monthly quantity, and the effective period. You can add notes to a meal referral but you don’t create meal referrals yourself.',
+    visual:'bhMealsView',
+    au:'07_meals_bh.mp3' },
+
+  /* [7] STEP — Routing */
+  { t:'step', n:7, of:8,
+    kicker:'Routing Meal Questions',
+    h:'Vendor Questions vs. THB Requests',
+    say:'Menu selection questions go to the meal vendor — Hive to Table for SCAN. Cancellation, pause, delivery issue, and quality issue requests route to THB.',
+    visual:'routing',
+    note:'A separate SCAN Meals Zendesk form is planned for January 1, 2027, with these issue types: Meal or Shake Change Request, Cancel Meal/Shake Order, Pause Meal/Shake Service, Delivery Issue, and Quality Issue. Use the existing SCAN support form until the meals form goes live.',
+    au:'08_routing.mp3' },
+
+  /* [8] STEP — Rollover */
+  { t:'step', n:8, of:8,
+    kicker:'Allotment vs. Delivery Cadence',
+    h:'No Rollover — But Existing Deliveries Continue',
+    say:'Benefit allotment does not roll over. Unused meals from one period do not carry into the next. However, existing rollover delivery cadence is preserved — a returning member’s established meal delivery schedule continues without restarting. These are two separate concepts.',
+    au:'09_rollover.mp3' },
+
+  /* [9] TIP — Quick check */
+  { t:'tip',
+    prompt:'A member on H3879-001 (Oregon) asks about their meal benefit. What do you tell them?',
+    yes:'Oregon plans have no meal coverage — let the member know their plan does not include meal benefits.',
+    no:'You can’t just look up their meal referral. Oregon plans have no meal coverage at all. The correct response is to let the member know their plan does not include meal benefits.',
+    correctIs:'yes',
+    btnYes:'Their plan has no meal coverage',
+    btnNo:'Look up their meal referral in Benefits Hub',
+    au:'10_tip_prompt.mp3' },
+
+  /* [10] OUTRO */
+  { t:'outro',
+    h:'You Know SCAN Meals',
+    sub:'You can now identify which meal type a member qualifies for, verify their plan-specific coverage, and route meal questions to the right place.',
+    au:'11_outro.mp3' }
+];
+
+/* ================= ENGINE ================= */
+var i=0, answered={};
+
+window.addEventListener('pageshow', function(e){
+  if(e.persisted){ window.location.reload(); }
+});
+
+var stage=document.getElementById('stage'), bar=document.getElementById('bar'),
+    back=document.getElementById('back'), next=document.getElementById('next'),
+    stepnum=document.getElementById('stepnum'), au=document.getElementById('au'),
+    audioToggle=document.getElementById('audioToggle');
+var AUDIO_DIR='assets/audio/';
+
+function markReady(){
+  var hint = document.getElementById('readyHint');
+  if(hint) hint.classList.add('show');
+  if(next) next.classList.add('ready');
+}
+(function(){
+  if(!next) return;
+  new MutationObserver(function(){
+    if(!next.disabled) markReady();
+  }).observe(next, {attributes:true, attributeFilter:['disabled']});
+})();
+var __au = document.getElementById('au');
+if(__au) __au.addEventListener('ended', function(){ if(next && !next.disabled) markReady(); });
+
+function play(src){
+  if(!src){ audioToggle.hidden=true; return; }
+  au.src=AUDIO_DIR+src; audioToggle.hidden=false;
+  au.play().catch(function(){ updateAudioBtn(); });
+  updateAudioBtn();
+}
+function stopAu(){ try{au.pause();}catch(e){} au.removeAttribute('src'); audioToggle.hidden=true; }
+au.addEventListener('error', function(){ audioToggle.hidden=true; });
+
+var ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+var ICON_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+
+function updateAudioBtn(){
+  audioToggle.innerHTML = au.paused
+    ? ICON_PLAY+'<span>Play narration</span>'
+    : ICON_PAUSE+'<span>Pause narration</span>';
+}
+au.addEventListener('play', updateAudioBtn);
+au.addEventListener('pause', updateAudioBtn);
+au.addEventListener('ended', updateAudioBtn);
+
+audioToggle.onclick=function(){
+  if(au.paused){
+    if(au.ended){ au.currentTime=0; }
+    au.play().catch(function(){});
+  } else {
+    au.pause();
+  }
+};
+
+function el(tag,cls){var e=document.createElement(tag); if(cls)e.className=cls; return e;}
+
+function urlBar(url){
+  return '<div class="bar"><div class="dots"><i></i><i></i><i></i></div>'+
+    '<div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>'+url+'</span></div></div>';
+}
+
+/* ---------- Visual builders ---------- */
+
+function buildTypeCards(){
+  return '<div class="type-cards">'+
+    '<div class="type-card"><div class="tc-icon chronic">🌿</div><h4>Chronic Condition</h4><p>For members with qualifying chronic conditions. 21 meals/wk for 3–4 weeks.</p></div>'+
+    '<div class="type-card"><div class="tc-icon postacute">🏥</div><h4>Post-Acute</h4><p>After hospital discharge. 21 meals/wk for 3–4 weeks, tied to discharge timing.</p></div>'+
+    '<div class="type-card"><div class="tc-icon ltss">📅</div><h4>LTSS Monthly</h4><p>Ongoing for NFLOC/LTSS-eligible. 14, 21, or 28 meals/month, year-round.</p></div>'+
+    '</div>';
+}
+
+function buildBhMeals(){
+  return '<div class="browser" style="margin-top:16px;">'+urlBar('yourcompany.benefitshub.com/member/THBTESTMEAL341002303')+
+    '<div class="body">'+
+    '<div class="pm-tile-inline">'+ICON_STORE+' LTSS Monthly Meals</div>'+
+    '<div class="pm-authblock"><h4>Authorizations for LTSS Monthly Meals</h4>'+
+    '<div class="pm-authrow">'+
+    '<div><span>Effective</span><b>12/7/2026</b></div>'+
+    '<div><span>Expires</span><b>12/31/2027</b></div>'+
+    '<div><span>Plan code / option</span><b>2027H0976001LALF/-</b></div>'+
+    '<div><span>Plan Allowance</span><b>—</b></div>'+
+    '<div><span>Used</span><b>—</b></div>'+
+    '<div><span>Pending</span><b>—</b></div>'+
+    '<div><span>Remaining</span><b>—</b></div>'+
+    '</div></div>'+
+    '<h4 style="font-size:16px;font-weight:800;margin:14px 0 8px;">Referrals for LTSS Monthly Meals (1)</h4>'+
+    '<table class="pm-ref-table"><tr><th>Received</th><th>Status</th><th>Service</th><th>Provider</th><th>Notes</th><th>Encounters</th></tr>'+
+    '<tr><td>12/7/2026</td><td><span class="pm-status new">New</span></td><td>Hive to Table 21 Meals per Week</td><td>—</td><td>0</td><td>0</td></tr>'+
+    '</table>'+
+    '</div></div>';
+}
+
+function buildBhMealsView(){
+  return '<div class="browser" style="margin-top:16px;">'+urlBar('yourcompany.benefitshub.com/member/THBTESTMEAL341002303/referral/8445')+
+    '<div class="body">'+
+    '<div style="display:grid;grid-template-columns:1.4fr 1fr;gap:12px;">'+
+    '<div><h4 style="font-size:15px;font-weight:800;margin:0 0 8px;">Service Details (Ref ID 8445)</h4>'+
+    '<div style="font-size:12px;line-height:1.8;color:#333;">'+
+    '<div><span style="color:#888;min-width:110px;display:inline-block;">Status</span> <span class="pm-status new">New</span></div>'+
+    '<div><span style="color:#888;min-width:110px;display:inline-block;">Service</span> <b>Hive to Table 21 Meals per Week</b></div>'+
+    '<div><span style="color:#888;min-width:110px;display:inline-block;">Provider</span> N/A</div>'+
+    '<div><span style="color:#888;min-width:110px;display:inline-block;">Plan code/option</span> 2027H0976001LALF</div>'+
+    '<div><span style="color:#888;min-width:110px;display:inline-block;">Effective Period</span> 1/1/2027 – 1/31/2027</div>'+
+    '</div></div>'+
+    '<div><h4 style="font-size:15px;font-weight:800;margin:0 0 8px;">Encounter Summary</h4>'+
+    '<div class="pm-enc">'+
+    '<div class="green"><b>2</b><span>Allowed</span></div>'+
+    '<div class="orange"><b>0</b><span>Used</span></div>'+
+    '<div class="green"><b>2</b><span>Remaining</span></div>'+
+    '</div></div>'+
+    '</div>'+
+    '<div style="margin-top:12px;font-size:12px;color:#888;"><b style="color:#333;">Referral Narrative</b><br>THBTEST prod-RT script 2026-12-07: synthetic test data, safe to close</div>'+
+    '<div style="margin-top:12px;font-size:12px;color:#888;"><b style="color:#333;">Encounters</b><br>No encounters found for this referral.</div>'+
+    '</div></div>';
+}
+
+function buildExceptions(){
+  return '<table class="data-table" style="margin-top:16px;">'+
+    '<tr><th>Plan / State</th><th>Chronic</th><th>Post-Acute</th><th>LTSS Monthly</th><th>Notes</th></tr>'+
+    '<tr><td><b>H3879</b> (Oregon)</td><td class="no">NO</td><td class="no">NO</td><td class="no">NO</td><td>No meal coverage</td></tr>'+
+    '<tr><td><b>H4026</b> (Washington)</td><td class="no">NO</td><td class="no">NO</td><td class="no">NO</td><td>No meal coverage</td></tr>'+
+    '<tr><td><b>H0976-002</b> (CA D-SNP)</td><td class="yes">✓</td><td class="no">NO</td><td class="yes">✓</td><td>Post-Acute not covered</td></tr>'+
+    '<tr><td><b>H0978-803</b> (NV EGWP)</td><td class="yes">✓</td><td class="no">N/A</td><td class="no">NO</td><td>Fiscal year 7/1–06/30; chronic only</td></tr>'+
+    '<tr><td><b>H0978-012</b> (NV Costco)</td><td class="no">NO</td><td class="no">NO</td><td class="no">NO</td><td>All meals not covered</td></tr>'+
+    '<tr><td><b>H8902-002</b> (TX)</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">NO</td><td>3-week duration (TX)</td></tr>'+
+    '<tr><td><b>SSBCI-only plans</b></td><td class="note" colspan="3">May be gated to SSBCI-eligible members</td><td class="note">Pending SME</td></tr>'+
+    '</table>';
+}
+
+function buildRouting(){
+  return '<div class="route-cards">'+
+    '<div class="route-card"><h4><span class="rc-dot vendor"></span>Vendor (Hive to Table)</h4><ul>'+
+    '<li>Menu selection questions</li>'+
+    '<li>What meals/shakes are available</li>'+
+    '<li>Dietary accommodations</li>'+
+    '</ul></div>'+
+    '<div class="route-card"><h4><span class="rc-dot thb"></span>THB (Zendesk)</h4><ul>'+
+    '<li>Meal or Shake Change Request</li>'+
+    '<li>Cancel Meal/Shake Order</li>'+
+    '<li>Pause Meal/Shake Service</li>'+
+    '<li>Delivery Issue</li>'+
+    '<li>Quality Issue</li>'+
+    '</ul></div>'+
+    '</div>';
+}
+
+var VISUAL_BUILDERS = {
+  typecards: buildTypeCards,
+  bhMeals: buildBhMeals,
+  bhMealsView: buildBhMealsView,
+  exceptions: buildExceptions,
+  routing: buildRouting
+};
+
+/* ---------- Render ---------- */
+
+function render(){
+  var s=SCREENS[i];
+  stage.innerHTML=''; stopAu();
+  bar.style.width = Math.round(i/(SCREENS.length-1)*100)+'%';
+  stepnum.textContent = (s.t==='step') ? ('Step '+s.n+' of '+s.of) : '';
+  back.disabled = (i===0);
+  next.textContent = (i===SCREENS.length-1) ? 'Finish' : 'Next';
+  next.disabled = false;
+
+  var hint = document.getElementById('readyHint');
+  if(hint){ hint.classList.remove('show'); }
+  if(next){ next.classList.remove('ready'); }
+
+  if(s.t==='cover'){
+    var d=el('div','ix center');
+    d.innerHTML =
+      '<div class="wrap">'+
+      '<div class="cover-badge">'+LOGO_SVG.replace('currentColor','#FCF7EE')+'Benefits Hub</div>'+
+      '<h1 class="hl">'+s.h+'</h1>'+
+      '<p class="sub">'+s.sub+'</p>'+
+      '<div class="cover-meta"><div><b>'+s.minutes+'</b><span>self-paced</span></div><div><b>Module 6 of 8</b><span>SCAN 2027</span></div></div>'+
+      '</div>';
+    stage.appendChild(d);
+    play(s.au);
+  }
+
+  else if(s.t==='step'){
+    var d2=el('div','ix');
+    var html =
+      '<div class="wrap wide">'+
+      '<div class="eyebrow"><span class="dot"></span>'+s.kicker+'</div>'+
+      '<h1 class="hl">'+s.h+'</h1>'+
+      '<p class="sub">'+s.say+'</p>';
+
+    if(s.visual && VISUAL_BUILDERS[s.visual]){
+      html += VISUAL_BUILDERS[s.visual]();
+    }
+
+    if(s.note){
+      html += '<div class="infonote" style="margin-top:16px;">'+ICON_INFO+'<span>'+s.note+'</span></div>';
+    }
+    if(s.pending){
+      html += '<div class="infonote pending" style="margin-top:12px;">'+ICON_INFO+'<span><b>Pending SME confirmation:</b> '+s.pending+'</span></div>';
+    }
+
+    html += '</div>';
+    d2.innerHTML = html;
+    stage.appendChild(d2);
+    play(s.au);
+  }
+
+  else if(s.t==='tip'){
+    var d3=el('div','ix');
+    var picked = answered['tip_pick'];
+    var tipHtml =
+      '<div class="wrap wide">'+
+      '<div class="eyebrow"><span class="dot"></span>Quick check</div>'+
+      '<h1 class="hl">Test your knowledge</h1>'+
+      '<p class="confirm-prompt">'+s.prompt+'</p>'+
+      '<div class="confirm-row">'+
+      '<button class="confirm-btn'+(picked==='yes'?' picked-yes':'')+'" data-pick="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>'+s.btnYes+'</button>'+
+      '<button class="confirm-btn'+(picked==='no'?' picked-no':'')+'" data-pick="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>'+s.btnNo+'</button>'+
+      '</div>';
+
+    if(picked){
+      var isCorrect = (picked === s.correctIs);
+      tipHtml += '<div class="confirm-reveal '+(isCorrect?'good':'warn')+'"><b>'+(isCorrect?'That’s right!':'Not quite.')+'</b>'+(isCorrect?s.yes:s.no)+'</div>';
+    }
+
+    tipHtml += '</div>';
+    d3.innerHTML = tipHtml;
+    stage.appendChild(d3);
+
+    if(!picked) next.disabled = true;
+
+    d3.querySelectorAll('.confirm-btn').forEach(function(btn){
+      btn.onclick=function(){
+        if(answered['tip_pick']) return;
+        answered['tip_pick'] = btn.getAttribute('data-pick');
+        next.disabled = false;
+        render();
+      };
+    });
+
+    play(s.au);
+  }
+
+  else if(s.t==='outro'){
+    var d4=el('div','ix center');
+    d4.innerHTML =
+      '<div class="wrap">'+
+      '<div class="eyebrow"><span class="dot"></span>All set</div>'+
+      '<h1 class="hl">'+s.h+'</h1>'+
+      '<p class="sub">'+s.sub+'</p>'+
+      '</div>';
+    stage.appendChild(d4);
+    next.disabled = false;
+    play(s.au);
+  }
+}
+
+function finish(){ window.location.href='../../Begin-Training.html'; }
+
+next.onclick=function(){
+  if(i<SCREENS.length-1){ i++; render(); } else { finish(); }
+};
+back.onclick=function(){
+  if(i>0){ i--; render(); }
+};
+
+document.getElementById('startBtn').onclick=function(){
+  document.getElementById('startOverlay').classList.add('hide');
+  render();
+};
+</script>
+</body>
+</html>

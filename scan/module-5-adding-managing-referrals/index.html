@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="../../gate.js" data-home="../../index.html"></script>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../../scan/assets/img/favicon.png">
+<title>Benefits Hub — Adding and Managing Referrals | SCAN &amp; The Helper Bees</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#003322; --green-soft:#0B4A36;
+    --cream:#FCF7EE; --cream-dim:#F5EEE0;
+    --yellow:#FFD646; --lime:#E6EC82; --teal:#82D2CA;
+    --peach:#FDA761; --pink:#FEB3D3; --rasp:#CC4983;
+    --sand:#E3D7BB; --ink:#0F2E23;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;overflow-x:hidden;background:var(--green);font-family:'Manrope',system-ui,-apple-system,Arial,sans-serif;color:var(--ink);}
+  #app{max-width:1080px;margin:0 auto;height:100vh;display:flex;flex-direction:column;padding:22px 22px 26px;width:100%;box-sizing:border-box;}
+
+  /* ---------- top chrome ---------- */
+  .top{display:flex;align-items:center;gap:16px;padding:2px 4px 18px;flex:none;}
+  .brand{display:flex;align-items:center;gap:9px;white-space:nowrap;}
+  .brand svg{width:20px;height:20px;flex:none;}
+  .brand span{color:var(--cream);font-weight:800;font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;}
+  .track{flex:1;display:flex;align-items:center;gap:10px;}
+  .prog{flex:1;height:6px;background:rgba(252,247,238,.16);border-radius:6px;overflow:hidden;}
+  .prog>i{display:block;height:100%;width:0;background:var(--yellow);border-radius:6px;transition:width .35s ease;}
+  .stepnum{font-size:12px;font-weight:700;color:var(--cream);opacity:.55;white-space:nowrap;letter-spacing:.2px;}
+  .home-link{display:inline-flex;align-items:center;gap:6px;color:var(--cream);opacity:.72;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px;flex:none;transition:opacity .15s ease,background .15s ease;}
+  .home-link:hover{opacity:1;background:rgba(252,247,238,.08);}
+  .home-link svg{width:13px;height:13px;flex:none;}
+
+  /* ---------- stage ---------- */
+  .stage{flex:1;min-height:0;background:var(--cream);border-radius:22px;overflow:hidden;position:relative;box-shadow:0 20px 50px -20px rgba(0,0,0,.45);}
+  .ix{position:absolute;inset:0;overflow-y:auto;padding:24px 60px;box-sizing:border-box;}
+  .center{display:flex;flex-direction:column;}
+  .ix.center>*:first-child{margin-top:auto;}
+  .ix.center>*:last-child{margin-bottom:auto;}
+  .wrap{max-width:620px;width:100%;}
+  .wrap.wide{max-width:760px;width:100%;}
+
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--rasp);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:12.5px;margin-bottom:16px;}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--rasp);}
+  h1.hl{font-size:26px;font-weight:800;line-height:1.16;letter-spacing:-.3px;margin:0 0 6px;color:var(--green);}
+  .sub{font-size:15px;line-height:1.48;color:#3C5A4D;margin:0 0 4px;max-width:60ch;}
+  .kicker{font-size:15px;font-weight:700;color:var(--green);margin:0 0 4px;}
+
+  /* ---------- cover ---------- */
+  .cover-badge{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:var(--cream);border-radius:999px;padding:8px 16px 8px 10px;font-size:13px;font-weight:800;letter-spacing:.3px;margin-bottom:26px;}
+  .cover-badge svg{width:16px;height:16px;}
+  .cover-meta{display:flex;gap:22px;margin-top:16px;}
+  .cover-meta div{display:flex;flex-direction:column;gap:2px;}
+  .cover-meta b{font-size:13px;color:var(--green);font-weight:800;}
+  .cover-meta span{font-size:12.5px;color:#5c7568;}
+
+  /* ---------- browser mock ---------- */
+  .browser{border:1.5px solid var(--sand);border-radius:14px;overflow:visible;background:#fff;box-shadow:0 10px 26px -14px rgba(0,50,34,.25);max-width:760px;width:100%;}
+  .browser .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--cream-dim);border-bottom:1px solid var(--sand);border-top-left-radius:12.5px;border-top-right-radius:12.5px;}
+  .browser .dots{display:flex;gap:5px;flex:none;}
+  .browser .dots i{width:8px;height:8px;border-radius:50%;background:#D8CDB0;display:block;}
+  .browser .url{flex:1;min-width:0;background:#fff;border:1px solid var(--sand);border-radius:8px;padding:6px 12px;font-size:12.5px;color:#5c7568;font-weight:700;display:flex;align-items:center;gap:7px;overflow:hidden;}
+  .browser .url span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .browser .url svg{width:11px;height:11px;flex:none;opacity:.6;}
+  .browser .body{background:#F7F3EA;position:relative;border-bottom-left-radius:12.5px;border-bottom-right-radius:12.5px;}
+  .infonote{display:flex;align-items:flex-start;gap:10px;margin-top:16px;font-size:14px;line-height:1.5;color:#3C5A4D;background:var(--cream-dim);border:1.5px solid var(--sand);border-radius:12px;padding:14px 16px;}
+  .infonote svg{width:16px;height:16px;flex:none;color:var(--rasp);margin-top:1px;}
+  .infonote b{color:var(--green);}
+
+  /* ---------- product mock ---------- */
+  .pm{padding:26px 30px;font-size:15px;color:#1a1a1a;}
+  .pm-topbar{display:flex;align-items:center;justify-content:space-between;background:var(--green);margin:-15px -18px 13px;padding:11px 18px;}
+  .pm-topbar .pm-logo{display:flex;align-items:center;gap:8px;color:var(--lime);font-weight:800;font-size:14px;letter-spacing:.3px;}
+  .pm-topbar .pm-logo svg{width:20px;height:20px;}
+  .pm-topbar .pm-icons{display:flex;align-items:center;gap:14px;}
+  .pm-cart-wrap{position:relative;cursor:pointer;}
+  .pm-cart-wrap svg{width:20px;height:20px;color:var(--lime);display:block;}
+  .pm-badge{position:absolute;top:-6px;right:-7px;background:#C0392B;color:#fff;font-size:9px;font-weight:800;width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .pm-account{width:20px;height:20px;color:var(--lime);}
+  .pm-h1{font-size:28px;font-weight:800;color:#1a1a1a;margin:0 0 4px;}
+  .pm-sub{font-size:14px;color:#8a8a8a;margin:0 0 10px;}
+  .pm-backrow{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .pm-back-circle{width:26px;height:26px;border-radius:50%;border:1.5px solid #ddd;display:flex;align-items:center;justify-content:center;flex:none;}
+  .pm-back-circle svg{width:13px;height:13px;color:#555;}
+  .pm-cards{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;margin-bottom:10px;}
+  .pm-card{background:#fff;border-radius:10px;padding:10px 13px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+  .pm-card h4{font-size:18px;font-weight:800;margin:0 0 10px;color:#1a1a1a;}
+  .pm-table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  .pm-table th{background:#F1F1F1;text-align:left;font-weight:800;padding:6px 8px;color:#333;}
+  .pm-table td{padding:8px 8px;color:#333;border-top:none;}
+  .pm-stats{display:flex;gap:14px;border-top:2px solid #eee;padding-top:8px;margin-top:4px;}
+  .pm-stat b{display:block;font-size:16px;}
+  .pm-stat.orange b{color:#D2691E;}
+  .pm-stat.green b{color:#3C8B3C;}
+  .pm-stat span{font-size:12.5px;color:#888;font-weight:500;}
+  .pm-section-title{font-size:20px;font-weight:800;margin:18px 0 10px;color:#1a1a1a;}
+  .pm-section-divider{display:flex;align-items:center;gap:10px;margin:22px 0 4px;font-size:11.5px;font-weight:800;color:var(--rasp);text-transform:uppercase;letter-spacing:.4px;}
+  .pm-section-divider:before{content:'';flex:none;width:22px;height:1.5px;background:var(--rasp);opacity:.4;}
+  .pm-section-divider:after{content:'';flex:1;height:1.5px;background:var(--sand);}
+
+  .pm-fieldrow{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;position:relative;}
+  .pm-field{display:flex;flex-direction:column;gap:4px;}
+  .pm-field label{font-size:12.5px;color:#888;font-weight:500;}
+  .pm-field .box{border:1.5px solid #ddd;border-radius:8px;padding:9px 11px;font-size:11.5px;color:#333;background:#fff;display:flex;align-items:center;justify-content:space-between;cursor:pointer;}
+  .pm-field .box.placeholder{color:#aaa;}
+  .pm-field .box:hover{border-color:var(--rasp);}
+  .pm-dropdown{position:absolute;top:100%;left:0;right:0;margin-top:4px;background:#fff;border:1px solid #ddd;border-radius:8px;box-shadow:0 8px 20px -6px rgba(0,0,0,.2);z-index:5;overflow:hidden;}
+  .pm-dropdown div{padding:9px 12px;font-size:11.5px;color:#333;cursor:pointer;}
+  .pm-dropdown div:hover{background:#F5EEE0;}
+
+  .pm-servicecard{background:#EEF3F6;border:1.5px solid #D8E2E8;border-radius:10px;padding:11px 14px;margin-top:10px;}
+  .pm-servicecard h5{font-size:12px;font-weight:800;margin:0 0 7px;}
+  .pm-servicegrid{display:grid;grid-template-columns:0.7fr 1.3fr 0.6fr 0.6fr 1.6fr;gap:10px;font-size:10.5px;}
+  .pm-servicegrid > div{display:flex;flex-direction:column;gap:3px;}
+  .pm-servicegrid b{font-size:12px;color:#888;font-weight:500;}
+  .pm-servicegrid span{color:#1a1a1a;font-weight:700;font-size:13.5px;}
+
+  .pm-orderrow{display:flex;align-items:flex-end;justify-content:space-between;margin-top:12px;}
+  .pm-qty{display:flex;align-items:center;gap:8px;}
+  .pm-qty button{width:26px;height:26px;border-radius:6px;border:1.5px solid #ddd;background:#fff;font-size:15px;cursor:pointer;line-height:1;}
+  .pm-qty input{width:44px;text-align:center;border:1.5px solid #ddd;border-radius:6px;padding:5px;font-size:12px;font-family:inherit;}
+  .pm-total{text-align:right;font-size:11px;color:#999;}
+  .pm-total b{display:block;font-size:15px;color:#1a1a1a;}
+  .pm-cart-btn{background:var(--green);color:var(--lime);border:none;border-radius:8px;padding:10px 20px;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit;margin-top:10px;}
+  .pm-cart-btn:disabled{opacity:.4;cursor:default;}
+  .pm-toast{display:flex;align-items:center;gap:10px;background:var(--green);color:#fff;border-radius:9px;padding:9px 13px;margin-top:11px;font-size:12px;font-weight:700;}
+  .pm-toast svg{width:16px;height:16px;color:var(--lime);flex:none;}
+  .pm-minicart{position:absolute;top:44px;right:0;background:#fff;border:1px solid #ddd;border-radius:8px;padding:8px 10px;display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;box-shadow:0 8px 20px -6px rgba(0,0,0,.25);}
+  .pm-minicart svg{width:14px;height:14px;}
+  .pm-minicart .pm-mini-badge{background:#C0392B;color:#fff;font-size:8px;width:13px;height:13px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+
+  .pm-summarytable{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px;}
+  .pm-summarytable th{background:#F1F1F1;text-align:left;padding:6px 8px;font-weight:800;color:#333;}
+  .pm-summarytable td{padding:7px 8px;color:#333;}
+  .pm-summarytable .trash{color:#C0392B;}
+  .pm-addr-card{background:#fff;border-radius:10px;padding:10px 13px;margin-top:9px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+  .pm-addr-card h5{font-size:12px;font-weight:800;margin:0 0 4px;}
+  .pm-addr-card p{margin:0;font-size:11px;color:#555;line-height:1.4;}
+  .pm-bottomrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px;}
+  .pm-bottomrow .pm-total-label{font-weight:800;font-size:12.5px;}
+  .pm-btnrow{display:flex;gap:8px;}
+  .pm-btn-outline{background:#fff;border:1.5px solid #ddd;border-radius:20px;padding:8px 14px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;}
+  .pm-btn-outline.danger{color:#C0392B;border-color:#f0c4c4;}
+  .pm-btn-checkout{background:var(--green);color:var(--lime);border:none;border-radius:20px;padding:8px 18px;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit;}
+  .pm-modal-overlay{position:absolute;inset:0;background:rgba(80,80,80,.55);display:flex;align-items:center;justify-content:center;z-index:10;}
+  .pm-modal{background:#fff;border-radius:14px;padding:26px 30px;text-align:center;max-width:320px;box-shadow:0 20px 40px -10px rgba(0,0,0,.3);}
+  .pm-modal p{font-size:14px;font-weight:800;color:#1a1a1a;margin:0 0 18px;line-height:1.4;}
+  .pm-modal-btns{display:flex;gap:10px;justify-content:center;}
+
+  @keyframes hotpulse{
+    0%,100%{box-shadow:0 0 0 4px rgba(204,73,131,.22);}
+    50%{box-shadow:0 0 0 9px rgba(204,73,131,.06);}
+  }
+  .pm-hot{animation:hotpulse 1.6s ease-in-out infinite;border-color:var(--rasp) !important;}
+  .pm-hot-tag{position:absolute;top:-25px;left:50%;transform:translateX(-50%);background:var(--rasp);color:#fff !important;font-size:9.5px;font-weight:800;padding:4px 9px;border-radius:6px;white-space:nowrap;box-shadow:0 4px 10px -4px rgba(0,0,0,.4);pointer-events:none;z-index:6;}
+  .pm-hot-tag:after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:4px solid transparent;border-top-color:var(--rasp);}
+  .pm-hot-tag.tp-below{top:calc(100% + 8px);} .pm-hot-tag.tp-below:after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:var(--rasp);}
+
+  .pm-authblock{background:#fff;border-radius:10px;padding:11px 14px;margin-top:8px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+  .pm-authblock h4{font-size:19px;font-weight:800;margin:0 0 12px;line-height:1.3;}
+  .pm-authrow{display:flex;gap:18px;font-size:11px;flex-wrap:wrap;align-items:flex-end;}
+  .pm-authrow div{display:flex;flex-direction:column;gap:2px;}
+  .pm-authrow b{font-size:15px;color:#1a1a1a;font-weight:700;}
+  .pm-authrow span{color:#888;font-size:13px;font-weight:500;}
+  .pm-btn-dark{background:var(--green);color:var(--lime);border:none;border-radius:24px;padding:11px 22px;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit;margin-left:auto;}
+  .pm-btn-dark:hover{background:var(--green-soft);}
+
+  /* ---------- referral detail mock ---------- */
+  .rd-detail{background:#fff;border-radius:10px;padding:16px 18px;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+  .rd-detail h4{font-size:16px;font-weight:800;margin:0 0 10px;}
+  .rd-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;font-size:13px;}
+  .rd-grid .rd-label{color:#888;font-size:11.5px;font-weight:500;}
+  .rd-grid .rd-val{color:#1a1a1a;font-weight:700;}
+  .rd-status{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800;color:#fff;}
+  .rd-status.accepted{background:#D4A017;}
+  .rd-status.completed{background:#3C8B3C;}
+  .rd-status.new{background:#666;}
+  .rd-encounter{background:#F7F3EA;border:1px solid var(--sand);border-radius:8px;padding:10px 14px;margin-top:8px;font-size:12.5px;}
+  .rd-encounter-grid{display:grid;grid-template-columns:0.5fr 0.7fr 0.7fr 1fr 1fr 1fr;gap:6px;font-size:11.5px;}
+  .rd-encounter-grid b{color:#888;font-weight:500;font-size:10.5px;}
+  .rd-tasks{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;}
+  .rd-task{display:inline-flex;align-items:center;gap:5px;background:#EAF6E9;border:1px solid #8FCB86;border-radius:6px;padding:4px 10px;font-size:10.5px;font-weight:700;color:#256b1c;}
+  .rd-task svg{width:12px;height:12px;flex:none;}
+  .rd-task.req{border-color:#D2691E;background:#FDF3E9;color:#8B4513;}
+  .rd-enc-summary{display:flex;gap:20px;margin-top:8px;padding:8px 0;border-top:2px solid #eee;}
+  .rd-enc-summary div{text-align:center;}
+  .rd-enc-summary b{display:block;font-size:18px;}
+  .rd-enc-summary span{font-size:11px;color:#888;}
+  .rd-enc-summary .g b{color:#3C8B3C;}
+  .rd-enc-summary .o b{color:#D2691E;}
+  .rd-enc-summary .r b{color:#CC4983;}
+
+  /* ---------- add note dialog mock ---------- */
+  .note-dialog{background:#fff;border:1.5px solid var(--sand);border-radius:12px;padding:18px 20px;margin-top:12px;box-shadow:0 4px 16px -6px rgba(0,0,0,.15);}
+  .note-dialog h5{font-size:15px;font-weight:800;margin:0 0 12px;}
+  .note-field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;}
+  .note-field label{font-size:12px;color:#888;font-weight:500;}
+  .note-field select,.note-field textarea{border:1.5px solid #ddd;border-radius:8px;padding:9px 11px;font-size:13px;font-family:inherit;color:#333;}
+  .note-field textarea{min-height:80px;resize:vertical;}
+  .note-btn-row{display:flex;gap:8px;justify-content:flex-end;}
+
+  /* ---------- view menus ---------- */
+  .view-menu{display:inline-flex;gap:0;border:1.5px solid var(--sand);border-radius:8px;overflow:hidden;margin-top:8px;}
+  .view-menu button{border:none;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;background:#fff;color:var(--ink);border-right:1px solid var(--sand);}
+  .view-menu button:last-child{border-right:none;}
+  .view-menu button.active{background:var(--green);color:var(--lime);}
+  .view-menu button:hover:not(.active){background:var(--cream-dim);}
+
+  .cta-btn{display:inline-flex;align-items:center;gap:9px;background:var(--yellow);color:var(--green);font-weight:800;font-size:15px;text-decoration:none;border-radius:12px;padding:14px 22px;margin-top:10px;letter-spacing:.2px;}
+  .cta-btn svg{width:16px;height:16px;flex:none;}
+  .cta-btn:hover{filter:brightness(0.96);}
+  .reslink{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:13px 18px;background:#fff;border:1.5px solid var(--sand);border-radius:12px;text-decoration:none;font-size:14px;font-weight:700;color:var(--green);transition:.15s;box-shadow:0 6px 16px -10px rgba(0,50,34,.2);}
+  .reslink:hover{border-color:var(--teal);}
+  .reslink .reslink-ic{flex:none;width:18px;height:18px;color:var(--rasp);}
+  .reslink .reslink-arrow{margin-left:auto;width:14px;height:14px;flex:none;color:var(--rasp);}
+
+  /* ---------- bottom nav ---------- */
+  .bot{display:flex;align-items:center;gap:12px;padding:18px 4px 2px;flex:none;}
+  button.nav{font-family:inherit;font-weight:800;font-size:15px;border:none;border-radius:12px;padding:13px 24px;cursor:pointer;letter-spacing:.2px;}
+  .back{background:transparent;color:var(--cream);border:1.5px solid rgba(252,247,238,.3);}
+  .back[disabled]{opacity:.25;cursor:default;}
+  .next{background:var(--yellow);color:var(--green);}
+  .next[disabled]{opacity:.35;cursor:default;}
+  .ready-hint{font-size:12px;color:#5c7568;font-style:italic;opacity:0;transform:translateY(3px);transition:opacity .3s ease, transform .3s ease;margin-left:auto;}
+  .ready-hint.show{opacity:1;transform:translateY(0);}
+  @keyframes nextpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,214,70,.55);}50%{box-shadow:0 0 0 7px rgba(255,214,70,0);}}
+  .next.ready{animation:nextpulse 1.6s ease-out 2;}
+
+  /* ---------- start overlay ---------- */
+  #startOverlay{position:fixed;inset:0;background:var(--green);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:100;text-align:center;padding:24px;}
+  .so-brand{color:var(--cream);font-weight:800;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;opacity:.75;}
+  #startOverlay h1{color:var(--cream);font-size:32px;font-weight:800;margin:2px 0 0;letter-spacing:-.5px;}
+  #startOverlay p{color:#B9CFC3;font-size:15.5px;margin:0 0 10px;max-width:40ch;}
+  #startBtn{display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:var(--green);font-family:inherit;font-weight:800;font-size:16px;border:none;border-radius:14px;padding:16px 28px;cursor:pointer;letter-spacing:.2px;}
+  #startBtn svg{width:18px;height:18px;}
+  #startBtn:hover{filter:brightness(0.97);}
+  #startOverlay.hide{display:none;}
+  .audiobtn{background:transparent;border:1.5px solid rgba(252,247,238,.3);color:var(--cream);border-radius:12px;padding:12px 18px;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:700;min-width:168px;display:inline-flex;align-items:center;gap:8px;justify-content:center;}
+  .audiobtn svg{width:14px;height:14px;flex:none;}
+  .audiobtn[hidden]{display:none;}
+
+  @media(max-width:640px){
+    .ix{padding:32px 22px;} h1.hl{font-size:22px;}
+    .cover-meta{flex-direction:column;gap:10px;}
+    #app{padding:16px 14px 20px;}
+    .pm-cards{grid-template-columns:1fr;}
+    .pm-fieldrow{grid-template-columns:1fr;}
+    .pm-servicegrid{grid-template-columns:1fr 1fr;}
+    .rd-grid{grid-template-columns:1fr;}
+    .rd-encounter-grid{grid-template-columns:1fr 1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+<div id="startOverlay">
+  <img src="../../scan/assets/img/bee-icon.png" alt="" style="width:20px;height:20px;flex:none;">
+  <div class="so-brand">The Helper Bees</div>
+  <h1>Adding and Managing Referrals</h1>
+  <p>Walk through wallet referrals for Embrace and Home Modifications, then learn to manage any SCAN referral.</p>
+  <button id="startBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Start module</button>
+</div>
+<div id="app">
+  <div class="top">
+    <div class="brand">
+      <img src="../../scan/assets/img/bee-icon.png" alt="" style="width:20px;height:20px;flex:none;">
+      <span>The Helper Bees</span>
+    </div>
+    <div class="track">
+      <span class="prog"><i id="bar"></i></span>
+      <span class="stepnum" id="stepnum"></span>
+    </div>
+    <a class="home-link" href="../../Begin-Training.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5"/><path d="M5 10v10a1 1 0 0 0 1 1h3v-6h6v6h3a1 1 0 0 0 1-1V10"/></svg>Training Home</a>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="bot">
+    <button class="nav back" id="back">Back</button>
+    <button class="audiobtn" id="audioToggle" hidden></button>
+    <span class="ready-hint" id="readyHint">Ready when you are — select Next to continue.</span>
+    <button class="nav next" id="next">Next</button>
+  </div>
+  <audio id="au"></audio>
+</div>
+
+<script>
+/* ================= ICONS ================= */
+var ICON_CART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>';
+var ICON_ACCOUNT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>';
+var ICON_BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>';
+var ICON_CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>';
+var ICON_INFO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>';
+var LOGO_SVG='<img src="../../scan/assets/img/bee-icon.png" alt="" style="width:20px;height:20px;flex:none;">';
+
+function topbar(cartCount){
+  return '<div class="pm-topbar"><div class="pm-logo">'+LOGO_SVG+'<span>THE HELPER BEES</span></div>'+
+    '<div class="pm-icons"><div class="pm-cart-wrap">'+ICON_CART+
+    (cartCount>0 ? '<span class="pm-badge">'+cartCount+'</span>' : '')+
+    '</div><div class="pm-account">'+ICON_ACCOUNT+'</div></div></div>';
+}
+function backrow(title, sub){
+  return '<div class="pm-backrow"><div class="pm-back-circle">'+ICON_BACK+'</div>'+
+    '<div><div class="pm-h1">'+title+'</div><div class="pm-sub">'+sub+'</div></div></div>';
+}
+function hotTag(text){ return '<span class="pm-hot-tag">'+text+'</span>'; }
+function urlBar(url){
+  return '<div class="bar"><div class="dots"><i></i><i></i><i></i></div>'+
+    '<div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>'+url+'</span></div></div>';
+}
+function browserFrame(url, innerHtml){
+  var b=document.createElement('div'); b.className='browser';
+  b.innerHTML = urlBar(url) + '<div class="body"><div class="pm">'+innerHtml+'</div></div>';
+  return b;
+}
+function el(tag,cls){var e=document.createElement(tag); if(cls)e.className=cls; return e;}
+
+/* ================= SCREENS ================= */
+var SCREENS = [
+
+  /* --- COVER --- */
+  { t:'cover', au:'01_cover.mp3' },
+
+  /* --- SECTION A: Wallet Referrals --- */
+  { t:'step', kicker:'Home Modification', n:1, of:4,
+    h:'Browse, Select, and Check Out',
+    say:'Home Modification is a digital wallet benefit. After clicking Add Referral, you\'ll see the authorization information and benefit summary showing the member\'s plan allowance, what\'s been used, and what\'s pending. Use the Service Category dropdown to browse — an SSBCI member sees Pest Control, Home & Bathroom Safety, and Indoor Air Quality. A non-SSBCI member sees only Home & Bathroom Safety.',
+    render:'hmAdd',
+    au:'02_hm_add.mp3' },
+
+  { t:'step', kicker:'Home Modification', n:2, of:4,
+    h:'Service Details and Service Questions',
+    say:'Select a category, then pick a service. You\'ll see the Service ID, name, points, and description. Some services have Service Questions — required fields that help the provider understand the job. For pest control, you answer: type of bug, home size, whether bugs are inside or outside, and dwelling type.',
+    render:'hmService',
+    au:'03_hm_service.mp3' },
+
+  { t:'step', kicker:'Home Modification', n:3, of:4,
+    h:'Review, Confirm, and Submit',
+    say:'Set the quantity to 1, click Add to Cart. The cart icon shows your item count. Click it to review — you\'ll see the service, quantity, points, and service address. Verify the address before checkout. Click Checkout, then Confirm to submit. After submission, go back to the member\'s profile — the new referral appears in the list and the balance updates.',
+    render:'hmCheckout',
+    au:'04_hm_checkout.mp3' },
+
+  { t:'step', kicker:'Embrace', n:4, of:4,
+    h:'One Visit at a Time',
+    say:'Embrace works differently — just one service category (In Home Support) and one service (Personal Care-4 hr, 1 point per visit). The important guidance: enter one visit at a time, not the full allotment. With 20 visits available, create a referral for quantity 1, then come back when the next visit is needed. Adding hours in Benefits Hub triggers another referral.',
+    render:'embraceAdd',
+    au:'05_embrace_add.mp3' },
+
+  /* --- SECTION B: Managing Referrals --- */
+  { t:'section',
+    h:'Managing Any Referral',
+    say:'Every referral — file-fed or wallet — shows the same detail view when you expand it. You\'ll see: Status (New, Accepted By Provider, Completed), Service name, Provider ID and name, Plan code, Effective Period, Service Address, Referral Narrative, and the Encounter Summary showing Allowed, Used, and Remaining.',
+    render:'referralDetail',
+    au:'06_referral_detail.mp3' },
+
+  { t:'section',
+    h:'Encounters and Service Tasks',
+    say:'The Encounters section shows each service visit. Expand an encounter to see its Service Tasks — required items the provider must complete, like Service Completed and Obtained Member Confirmation of Service Completion. The Encounter Summary at the top gives you the quick count: Allowed, Used, Remaining.',
+    render:'encounters',
+    au:'07_encounters.mp3' },
+
+  { t:'section',
+    h:'Adding Notes and Documents',
+    say:'For file-fed referrals, adding notes is your main action in Benefits Hub. Click the Add dropdown and choose Add Note. Select the Note Type (General), write your note, and click Add Note. You can also upload documents. These notes are visible to anyone who views the referral — use them to record member calls, provider updates, and status changes.',
+    render:'addNote',
+    au:'08_notes.mp3' },
+
+  { t:'section',
+    h:'Notes, Documents, and SDQs',
+    say:'The View dropdown gives you three options: View Notes to see all notes on the referral, View Documents for uploaded files, and View SDQ for Service Detail Questions. For file-fed referrals, SDQs typically show as empty — that\'s expected.',
+    render:'viewOptions',
+    au:'09_view_options.mp3' },
+
+  /* --- PRACTICE --- */
+  { t:'practice',
+    h:'Create an Embrace Referral',
+    say:'A SCAN Embrace member needs their next personal care visit. Walk through the steps: select the service, set quantity to 1, and submit.',
+    au:'10_practice.mp3' },
+
+  /* --- OUTRO --- */
+  { t:'outro', au:'11_outro.mp3' }
+];
+
+/* ================= SCAN DATA ================= */
+var HM_CATEGORIES = ['Pest Control','Home & Bathroom Safety','Indoor Air Quality'];
+var HM_SERVICES = {
+  'Pest Control': [
+    {name:'General Insect Treatment', id:'32725', points:240, desc:'One-time service to treat home for insect infestation by local qualified professional'},
+    {name:'Pest Control Deep Cleaning', id:'32724', points:300, desc:'Professional pest remediation and intensive home sanitation to reduce health risks'},
+    {name:'Rodent Infestation Treatment', id:'32726', points:240, desc:'One-time service to treat home for rodent infestation by local qualified professional'}
+  ],
+  'Home & Bathroom Safety': [
+    {name:'Bathroom grab bar with install service', id:'32714', points:450, desc:'In-home evaluation and installation of 2 bathroom grab bars by a qualified professional'},
+    {name:'In-Home Safety Assessment', id:'32716', points:150, desc:'Let our network of professionals evaluate the home for risks and offer recommendations for home safety'},
+    {name:'Lever Handle Faucet/Install', id:'32717', points:450, desc:'In-home evaluation and installation of one lever handle faucet by a qualified professional'},
+    {name:'Handheld Shower/Install', id:'32715', points:450, desc:'In-home evaluation and installation of one handheld shower by a qualified professional'},
+    {name:'Raised Toilet Seat/Install', id:'32719', points:450, desc:'In-home evaluation and installation of one raised toilet seat by a qualified professional'},
+    {name:'Non-Slip Stair Tread/Install', id:'32718', points:450, desc:'In-home evaluation and installation of up to 14 non-slip stair treads by a qualified professional'},
+    {name:'Folding Shower Seat & Installation', id:'32722', points:450, desc:'Installation of a folding wall mounted shower seat in a standard walk-in shower'}
+  ],
+  'Indoor Air Quality': [
+    {name:'Air Purifier (small)', id:'32723', points:49, desc:'Small air purifier with HEPA filter, improves air quality in rooms up to 225 sq ft'},
+    {name:'Portable Air Conditioner & installation', id:'32721', points:525, desc:'In-home evaluation and installation of portable air conditioner by a qualified professional'},
+    {name:'Window-unit AC & installation', id:'32720', points:450, desc:'In-home evaluation and installation of window-unit air conditioner by a qualified professional'}
+  ]
+};
+
+/* ================= ENGINE ================= */
+var i=0, answered={};
+window.addEventListener('pageshow', function(e){ if(e.persisted) window.location.reload(); });
+
+var stage=document.getElementById('stage'), bar=document.getElementById('bar'),
+    back=document.getElementById('back'), next=document.getElementById('next'),
+    stepnum=document.getElementById('stepnum'), au=document.getElementById('au'),
+    audioToggle=document.getElementById('audioToggle');
+var AUDIO_DIR='assets/audio/';
+
+function markReady(){
+  var hint=document.getElementById('readyHint');
+  if(hint) hint.classList.add('show');
+  if(next) next.classList.add('ready');
+}
+(function(){
+  if(!next) return;
+  new MutationObserver(function(){ if(!next.disabled) markReady(); }).observe(next, {attributes:true, attributeFilter:['disabled']});
+})();
+var __au=document.getElementById('au');
+if(__au) __au.addEventListener('ended', function(){ if(next && !next.disabled) markReady(); });
+
+function play(src){
+  if(!src){ audioToggle.hidden=true; return; }
+  au.src=AUDIO_DIR+src; audioToggle.hidden=false;
+  au.play().catch(function(){ updateAudioBtn(); });
+  updateAudioBtn();
+}
+function setupAudio(src){
+  if(!src){ audioToggle.hidden=true; return; }
+  au.src=AUDIO_DIR+src; audioToggle.hidden=false;
+  updateAudioBtn();
+}
+function stopAu(){ try{au.pause();}catch(e){} au.removeAttribute('src'); audioToggle.hidden=true; }
+var ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+var ICON_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+function updateAudioBtn(){
+  audioToggle.innerHTML = au.paused ? ICON_PLAY+'<span>Play narration</span>' : ICON_PAUSE+'<span>Pause narration</span>';
+}
+au.addEventListener('play', updateAudioBtn);
+au.addEventListener('pause', updateAudioBtn);
+au.addEventListener('ended', updateAudioBtn);
+au.addEventListener('error', function(){ audioToggle.hidden=true; });
+audioToggle.onclick=function(){
+  if(au.paused){ if(au.ended) au.currentTime=0; au.play().catch(function(){}); } else { au.pause(); }
+};
+
+/* ---- Render: HM Add Referral ---- */
+function renderHmAdd(wrap){
+  var inner = backrow('Add Referral','Maria Santos | Member #: SCN2027-4851') +
+    '<div class="pm-cards">'+
+    '<div class="pm-card"><h4>Authorization Information</h4>'+
+    '<table class="pm-table"><tr><th>Auth ID</th><th>Client Program</th><th>Plan Code</th><th>Plan Option</th><th>Status</th><th>Expires</th></tr>'+
+    '<tr><td>45</td><td>In home Assessment &amp; Bathroom Safety</td><td>2027H0976002LAF</td><td>–</td><td>Active</td><td>12/31/2027</td></tr></table></div>'+
+    '<div class="pm-card"><h4>Benefit Summary</h4><div class="pm-stats">'+
+    '<div class="pm-stat orange"><b>2000</b><span>Plan Allow.</span></div>'+
+    '<div class="pm-stat green"><b>765</b><span>Used</span></div>'+
+    '<div class="pm-stat orange"><b>49</b><span>Pending</span></div>'+
+    '</div></div></div>'+
+    '<div class="pm-section-title">Available Services in 90012 <span style="color:var(--rasp);font-size:13px;font-weight:600;cursor:pointer;">(change service address)</span></div>'+
+    '<div class="pm-fieldrow">'+
+    '<div class="pm-field"><label>Service Category</label><div class="box">All Categories ▾</div>'+
+    '<div class="pm-dropdown" style="position:relative;top:0;margin-top:4px;">'+
+    HM_CATEGORIES.map(function(c){ return '<div>'+c+'</div>'; }).join('')+
+    '</div></div>'+
+    '<div class="pm-field"><label>Search For Services</label><div class="box placeholder">Search For Services ▾</div></div>'+
+    '</div>';
+  var frame = browserFrame('scanbenefits.thehelperbees.com/referral/add', inner);
+  wrap.innerHTML=''; wrap.appendChild(frame);
+
+  var note=el('div','infonote');
+  note.innerHTML=ICON_INFO+'<span><b>SSBCI members</b> see all three categories: Pest Control, Home &amp; Bathroom Safety, and Indoor Air Quality. <b>Non-SSBCI members</b> see only Home &amp; Bathroom Safety. The combined annual maximum is <b>$1,300</b> for 001 plans or <b>$2,000</b> for 002 plans.</span>';
+  wrap.appendChild(note);
+  next.disabled=false;
+}
+
+/* ---- Render: HM Service Detail ---- */
+function renderHmService(wrap){
+  var svc = HM_SERVICES['Pest Control'][0];
+  var inner = backrow('Add Referral','Maria Santos | Member #: SCN2027-4851') +
+    '<div class="pm-cards">'+
+    '<div class="pm-card"><h4>Authorization Information</h4>'+
+    '<table class="pm-table"><tr><th>Auth ID</th><th>Client Program</th><th>Plan Code</th><th>Status</th><th>Expires</th></tr>'+
+    '<tr><td>45</td><td>In home Assessment &amp; Bathroom Safety</td><td>2027H0976002LAF</td><td>Active</td><td>12/31/2027</td></tr></table></div>'+
+    '<div class="pm-card"><h4>Benefit Summary</h4><div class="pm-stats">'+
+    '<div class="pm-stat orange"><b>2000</b><span>Plan Allow.</span></div>'+
+    '<div class="pm-stat green"><b>765</b><span>Used</span></div>'+
+    '<div class="pm-stat orange"><b>49</b><span>Pending</span></div>'+
+    '</div></div></div>'+
+    '<div class="pm-fieldrow">'+
+    '<div class="pm-field"><label>Service Category</label><div class="box">Pest Control ▾</div></div>'+
+    '<div class="pm-field"><label>Search For Services</label><div class="box">General Insect Treatment ✕ ▾</div></div>'+
+    '</div>'+
+    '<div class="pm-servicecard"><h5>Selected Service Details</h5>'+
+    '<div class="pm-servicegrid">'+
+    '<div><b>Service ID</b><span>'+svc.id+'</span></div>'+
+    '<div><b>Service Name</b><span>'+svc.name+'</span></div>'+
+    '<div><b>Points</b><span>'+svc.points.toFixed(2)+'</span></div>'+
+    '<div><b>Status</b><span>Active</span></div>'+
+    '<div><b>Description</b><span>'+svc.desc+'</span></div>'+
+    '</div></div>'+
+    '<div class="pm-section-title" style="margin-top:14px;">Service Questions</div>'+
+    '<div class="note-field"><label>What type of bug? *</label><input type="text" value="Training" disabled style="border:1.5px solid #ddd;border-radius:8px;padding:9px 11px;font-size:13px;background:#fff;"></div>'+
+    '<div class="note-field"><label>How large is the home (square feet or # of bedrooms)? *</label><input type="text" value="Training" disabled style="border:1.5px solid #ddd;border-radius:8px;padding:9px 11px;font-size:13px;background:#fff;"></div>'+
+    '<div class="note-field"><label>Are the bugs inside or outside? *</label><div class="box">Both</div></div>'+
+    '<div class="note-field"><label>What type of dwelling is being treated? *</label><div class="box">House</div></div>'+
+    '<div class="pm-orderrow">'+
+    '<div class="pm-qty"><button disabled>–</button><input value="1" readonly><button disabled>+</button></div>'+
+    '<div class="pm-total">Total Points<b>240.00</b></div>'+
+    '</div>'+
+    '<button class="pm-cart-btn" style="background:var(--green);color:var(--lime);">Add to Cart</button>';
+  var frame = browserFrame('scanbenefits.thehelperbees.com/referral/add', inner);
+  wrap.innerHTML=''; wrap.appendChild(frame);
+
+  var note=el('div','infonote');
+  note.innerHTML=ICON_INFO+'<span><b>Service Questions (SDQs)</b> vary by service. Answer all required fields before adding to cart. These details help the provider prepare for the visit.</span>';
+  wrap.appendChild(note);
+  next.disabled=false;
+}
+
+/* ---- Render: HM Checkout ---- */
+function renderHmCheckout(wrap){
+  var inner = backrow('Referrals Summary','Maria Santos | Items: 1') +
+    '<table class="pm-summarytable"><tr><th>Service</th><th>Qty</th><th>Pts Each</th><th>Total</th><th></th></tr>'+
+    '<tr><td>General Insect Treatment<br><span style="color:#999;font-size:9.5px;">Added: 12/7/2026</span></td><td>1</td><td>240.00</td><td><b>240.00 pts</b></td><td class="trash">🗑</td></tr></table>'+
+    '<div class="pm-addr-card"><h5>Service Address</h5><p>742 Olive Street<br>Los Angeles, CA 90012</p></div>'+
+    '<div class="pm-bottomrow"><div class="pm-total-label">Total Points: 240.00</div>'+
+    '<div class="pm-btnrow"><button class="pm-btn-outline danger">Clear Cart</button><button class="pm-btn-outline">Continue Shopping</button><button class="pm-btn-checkout">Checkout</button></div></div>';
+  var frame = browserFrame('scanbenefits.thehelperbees.com/referral/cart', inner);
+  wrap.innerHTML=''; wrap.appendChild(frame);
+
+  var note=el('div','infonote');
+  note.innerHTML=ICON_INFO+'<span><b>Verify the Service Address</b> before checkout — this determines which provider is assigned. If the member receives care at a different address, go back and use <b>(change service address)</b> before submitting. After checkout, the address can only be changed by submitting a Zendesk ticket.</span>';
+  wrap.appendChild(note);
+  next.disabled=false;
+}
+
+/* ---- Render: Embrace Add ---- */
+function renderEmbraceAdd(wrap){
+  var inner = backrow('Add Referral','Rosa Delgado | Member #: SCN2027-7203') +
+    '<div class="pm-cards">'+
+    '<div class="pm-card"><h4>Authorization Information</h4>'+
+    '<table class="pm-table"><tr><th>Auth ID</th><th>Client Program</th><th>Plan Code</th><th>Status</th><th>Expires</th></tr>'+
+    '<tr><td>47</td><td>At Home Support</td><td>2027H5425087</td><td>Active</td><td>12/31/2027</td></tr></table></div>'+
+    '<div class="pm-card"><h4>Benefit Summary</h4><div class="pm-stats">'+
+    '<div class="pm-stat orange"><b>20</b><span>Plan Allow.</span></div>'+
+    '<div class="pm-stat green"><b>1</b><span>Used</span></div>'+
+    '<div class="pm-stat orange"><b>19</b><span>Pending</span></div>'+
+    '</div></div></div>'+
+    '<div class="pm-fieldrow">'+
+    '<div class="pm-field"><label>Service Category</label><div class="box">In Home Support ▾</div></div>'+
+    '<div class="pm-field"><label>Search For Services</label><div class="box">Personal Care-4 hr ✕ ▾</div></div>'+
+    '</div>'+
+    '<div class="pm-servicecard"><h5>Selected Service Details</h5>'+
+    '<div class="pm-servicegrid">'+
+    '<div><b>Service ID</b><span>32768</span></div>'+
+    '<div><b>Service Name</b><span>Personal Care-4 hr</span></div>'+
+    '<div><b>Points</b><span>1.00</span></div>'+
+    '<div><b>Status</b><span>Active</span></div>'+
+    '<div><b>Description</b><span>ADL services provide hands-on assistance to members with essential self-care tasks necessary for daily functioning and personal well-being.</span></div>'+
+    '</div></div>'+
+    '<div class="pm-orderrow">'+
+    '<div class="pm-qty"><button disabled>–</button><input value="1" readonly><button disabled>+</button></div>'+
+    '<div class="pm-total">Total Points<b>1</b></div>'+
+    '</div>'+
+    '<button class="pm-cart-btn" style="background:var(--green);color:var(--lime);">Add to Cart</button>';
+  var frame = browserFrame('scanbenefits.thehelperbees.com/referral/add', inner);
+  wrap.innerHTML=''; wrap.appendChild(frame);
+
+  var note=el('div','infonote');
+  note.innerHTML=ICON_INFO+'<span><b>One visit at a time.</b> Embrace members have up to 80 hours (20 visits × 4 hours each). Enter quantity 1 per visit — do not enter the full allotment at once. The SCAN Embrace Team can authorize additional hours beyond 80 when needed.</span>';
+  wrap.appendChild(note);
+  next.disabled=false;
+}
+
+/* ---- Render: Referral Detail ---- */
+function renderReferralDetail(wrap){
+  var inner = '<div class="rd-detail"><h4>Service Details (Ref ID 8438)</h4>'+
+    '<div class="rd-grid">'+
+    '<div><div class="rd-label">Status</div><div class="rd-val"><span class="rd-status accepted">Accepted By Provider</span></div></div>'+
+    '<div><div class="rd-label">Source</div><div class="rd-val">Web</div></div>'+
+    '<div><div class="rd-label">Service</div><div class="rd-val">LTSS - At Home Support-4 hr</div></div>'+
+    '<div><div class="rd-label">Service Provider</div><div class="rd-val" style="color:var(--rasp);text-decoration:underline;">Test Provider II</div></div>'+
+    '<div><div class="rd-label">Provider ID</div><div class="rd-val">4180</div></div>'+
+    '<div><div class="rd-label">Plan code/option</div><div class="rd-val">2027H0976001LALF</div></div>'+
+    '<div><div class="rd-label">Effective Period</div><div class="rd-val">12/6/2026 – 12/31/2026</div></div>'+
+    '<div><div class="rd-label">Service Address</div><div class="rd-val">1 THBTEST Test Street, Sacramento, CA, 95814</div></div>'+
+    '</div>'+
+    '<div style="margin-top:12px;"><div class="rd-label">Referral Narrative</div><div class="rd-val" style="margin-top:4px;font-weight:500;color:#555;font-style:italic;">No narrative provided</div></div>'+
+    '</div>';
+
+  var encSummary = '<div class="rd-detail" style="margin-top:8px;"><h4>Encounter Summary</h4>'+
+    '<div class="rd-enc-summary">'+
+    '<div class="g"><b>1</b><span>Allowed</span></div>'+
+    '<div class="o"><b>0</b><span>Used</span></div>'+
+    '<div class="r"><b>1</b><span>Remaining</span></div>'+
+    '</div>'+
+    '<div style="margin-top:8px;"><div class="rd-label">Key Dates</div>'+
+    '<div class="rd-grid" style="margin-top:6px;">'+
+    '<div><div class="rd-label">Date Received</div><div class="rd-val">12/7/2026</div></div>'+
+    '<div><div class="rd-label">Date Accepted</div><div class="rd-val">12/6/2026</div></div>'+
+    '<div><div class="rd-label">Date Assigned</div><div class="rd-val">12/7/2026</div></div>'+
+    '<div><div class="rd-label">Date Declined</div><div class="rd-val">N/A</div></div>'+
+    '</div></div></div>';
+
+  wrap.innerHTML = inner + encSummary;
+
+  var note=el('div','infonote');
+  note.innerHTML=ICON_INFO+'<span>This is a <b>file-fed LTSS referral</b> — the CM did not create it. It arrived through SCAN\'s M-file. The authorization shows dashes for balance fields because admin-allotment programs don\'t use a point system. The CM\'s role is to review status, check encounters, and add notes.</span>';
+  wrap.appendChild(note);
+  next.disabled=false;
+}
+
+/* ---- Render: Encounters ---- */
+function renderEncounters(wrap){
+  var html = '<div class="rd-detail"><h4>Encounters</h4>'+
+    '<div class="rd-encounter">'+
+    '<div class="rd-encounter-grid">'+
+    '<div><b>ID</b><span>1298</span></div>'+
+    '<div><b>Status</b><span>Completed</span></div>'+
+    '<div><b>Date</b><span>11/25/2026</span></div>'+
+    '<div><b>Rendering Provider</b><span>Test Provider #333</span></div>'+
+    '<div><b>Created By</b><span>Angela Care Provider</span></div>'+
+    '<div><b>Modified By</b><span>Angela Care Provider</span></div>'+
+    '</div>'+
+    '<div class="rd-tasks">'+
+    '<div class="rd-task req">'+ICON_CHECK+' Prepped Area of Home, as Necessary <span style="font-size:9px;background:#D2691E;color:#fff;padding:1px 5px;border-radius:3px;margin-left:3px;">Required</span></div>'+
+    '<div class="rd-task req">'+ICON_CHECK+' Service Completed <span style="font-size:9px;background:#D2691E;color:#fff;padding:1px 5px;border-radius:3px;margin-left:3px;">Required</span></div>'+
+    '<div class="rd-task req">'+ICON_CHECK+' Cleaned up Service Area and Restored to Original Condition <span style="font-size:9px;background:#D2691E;color:#fff;padding:1px 5px;border-radius:3px;margin-left:3px;">Required</span></div>'+
+    '<div class="rd-task req">'+ICON_CHECK+' Obtained Member Confirmation of Service Completion <span style="font-size:9px;background:#D2691E;color:#fff;padding:1px 5px;border-radius:3px;margin-left:3px;">Required</span></div>'+
+    '</div></div></div>';
+  wrap.innerHTML = html;
+
+  var note=el('div','infonote');
+  note.innerHTML=ICON_INFO+'<span><b>Service Tasks</b> are the required steps a provider completes during a visit. Each task is marked as Required. When all tasks are checked, the encounter is Completed.</span>';
+  wrap.appendChild(note);
+  next.disabled=false;
+}
+
+/* ---- Render: Add Note ---- */
+function renderAddNote(wrap){
+  var html = '<div class="note-dialog"><h5>Add Note to Referral</h5>'+
+    '<div class="note-field"><label>Note Type *</label><select disabled><option>General</option></select></div>'+
+    '<div class="note-field"><label>Note *</label><textarea disabled>Called member to confirm provider visit scheduled for 12/10. Member confirmed availability.</textarea></div>'+
+    '<div class="note-btn-row"><button class="pm-btn-outline">Cancel</button><button class="pm-btn-checkout">Add Note</button></div>'+
+    '</div>'+
+    '<div class="rd-detail" style="margin-top:12px;"><h4>Referral Notes (1)</h4>'+
+    '<table class="pm-table"><tr><th>Type</th><th>Note</th><th>Created By</th><th>Created</th></tr>'+
+    '<tr><td>General</td><td>Called member to confirm provider visit scheduled for 12/10. Member confirmed availability.</td><td>Chellsie M</td><td>12/7/2026</td></tr></table></div>';
+  wrap.innerHTML = html;
+
+  var note=el('div','infonote');
+  note.innerHTML=ICON_INFO+'<span><b>Notes are your primary interaction</b> with file-fed referrals. Use them to document member calls, provider updates, scheduling changes, and status checks. Everyone with access to the referral can see your notes.</span>';
+  wrap.appendChild(note);
+  next.disabled=false;
+}
+
+/* ---- Render: View Options ---- */
+function renderViewOptions(wrap){
+  var html = '<div style="margin-bottom:12px;"><b style="font-size:14px;color:var(--green);">The View dropdown has three options:</b></div>'+
+    '<div class="view-menu"><button class="active">View Notes</button><button>View Documents</button><button>View SDQ</button></div>'+
+    '<div class="rd-detail" style="margin-top:12px;"><h4>Referral Notes (1)</h4>'+
+    '<table class="pm-table"><tr><th>Type</th><th>Note</th><th>Created By</th><th>Created</th></tr>'+
+    '<tr><td>General</td><td>Called member to confirm provider visit.</td><td>Chellsie M</td><td>12/7/2026</td></tr></table></div>'+
+    '<div class="rd-detail" style="margin-top:8px;"><h4>Referral Documents</h4>'+
+    '<p style="color:#999;font-size:13px;">No documents attached to this referral.</p>'+
+    '<button class="pm-btn-checkout" style="margin-top:6px;">↑ Upload Document</button></div>';
+  wrap.innerHTML = html;
+
+  var note=el('div','infonote');
+  note.innerHTML=ICON_INFO+'<span><b>View SDQ</b> shows Service Detail Questions if the referral has them. For most file-fed referrals, this section is empty — that\'s normal.</span>';
+  wrap.appendChild(note);
+  next.disabled=false;
+}
+
+/* ---- Render: Practice ---- */
+function renderPractice(wrap){
+  var step = answered['practice_step'] || 0;
+  var html = '<div class="eyebrow"><span class="dot"></span>Practice</div>'+
+    '<h1 class="hl">Create an Embrace Referral</h1>'+
+    '<p class="sub">A SCAN Embrace member needs their next personal care visit. Walk through the steps below.</p>';
+
+  if(step === 0){
+    html += '<div style="margin-top:16px;">'+
+      '<b style="color:var(--green);">Step 1:</b> Select the service category and service.<br><br>'+
+      '<div class="pm-fieldrow">'+
+      '<div class="pm-field"><label>Service Category</label><div class="box pm-hot" style="position:relative;cursor:pointer;" id="pCat">In Home Support ▾'+hotTag('Click to select')+'</div></div>'+
+      '<div class="pm-field"><label>Search For Services</label><div class="box placeholder">Search For Services ▾</div></div>'+
+      '</div></div>';
+  } else if(step === 1){
+    html += '<div style="margin-top:16px;">'+
+      '<b style="color:var(--green);">Step 1:</b> ✓ Category selected<br>'+
+      '<b style="color:var(--green);">Step 2:</b> Select the service.<br><br>'+
+      '<div class="pm-fieldrow">'+
+      '<div class="pm-field"><label>Service Category</label><div class="box">In Home Support</div></div>'+
+      '<div class="pm-field"><label>Search For Services</label><div class="box pm-hot" style="position:relative;cursor:pointer;" id="pSvc">Personal Care-4 hr'+hotTag('Click to select')+'</div></div>'+
+      '</div></div>';
+  } else if(step === 2){
+    html += '<div style="margin-top:16px;">'+
+      '<b style="color:var(--green);">Step 1:</b> ✓ Category selected<br>'+
+      '<b style="color:var(--green);">Step 2:</b> ✓ Service selected<br>'+
+      '<b style="color:var(--green);">Step 3:</b> Set quantity to 1 and add to cart.<br><br>'+
+      '<div class="pm-servicecard"><h5>Selected: Personal Care-4 hr</h5>'+
+      '<div class="pm-servicegrid"><div><b>ID</b><span>32768</span></div><div><b>Points</b><span>1.00</span></div><div><b>Status</b><span>Active</span></div></div></div>'+
+      '<div class="pm-orderrow"><div class="pm-qty"><button disabled>–</button><input value="1" readonly><button disabled>+</button></div>'+
+      '<div class="pm-total">Total Points<b>1</b></div></div>'+
+      '<button class="pm-cart-btn pm-hot" style="position:relative;" id="pCart">Add to Cart'+hotTag('Click to add')+'</button></div>';
+  } else if(step === 3){
+    html += '<div style="margin-top:16px;">'+
+      '<b style="color:var(--green);">Step 1:</b> ✓ Category selected<br>'+
+      '<b style="color:var(--green);">Step 2:</b> ✓ Service selected<br>'+
+      '<b style="color:var(--green);">Step 3:</b> ✓ Added to cart<br>'+
+      '<b style="color:var(--green);">Step 4:</b> Checkout.<br><br>'+
+      '<button class="pm-btn-checkout pm-hot" style="position:relative;" id="pCheckout">Checkout'+hotTag('Click to checkout')+'</button></div>';
+  } else {
+    html += '<div style="margin-top:16px;background:#EAF6E9;border:1.5px solid #8FCB86;border-radius:14px;padding:18px 20px;color:#256b1c;">'+
+      '<b>Nice work!</b> You\'ve submitted a single Embrace personal care visit. Remember: one visit at a time, and the SCAN Embrace Team can authorize additional hours when needed. Select Next to continue.</div>';
+    next.disabled=false;
+  }
+
+  wrap.innerHTML = html;
+
+  if(step < 4) next.disabled=true;
+
+  var catBtn=wrap.querySelector('#pCat');
+  if(catBtn) catBtn.onclick=function(){ answered['practice_step']=1; renderPractice(wrap); };
+  var svcBtn=wrap.querySelector('#pSvc');
+  if(svcBtn) svcBtn.onclick=function(){ answered['practice_step']=2; renderPractice(wrap); };
+  var cartBtn=wrap.querySelector('#pCart');
+  if(cartBtn) cartBtn.onclick=function(){ answered['practice_step']=3; renderPractice(wrap); };
+  var coBtn=wrap.querySelector('#pCheckout');
+  if(coBtn) coBtn.onclick=function(){ answered['practice_step']=4; renderPractice(wrap); };
+}
+
+/* ---- Render dispatcher ---- */
+var RENDERERS = {
+  hmAdd: renderHmAdd, hmService: renderHmService, hmCheckout: renderHmCheckout,
+  embraceAdd: renderEmbraceAdd, referralDetail: renderReferralDetail,
+  encounters: renderEncounters, addNote: renderAddNote, viewOptions: renderViewOptions
+};
+
+function render(){
+  var s=SCREENS[i];
+  stage.innerHTML=''; stopAu();
+  bar.style.width = Math.round(i/(SCREENS.length-1)*100)+'%';
+  stepnum.textContent = (s.kicker) ? (s.kicker+' · Step '+s.n+' of '+s.of) : '';
+  back.disabled = (i===0);
+  next.textContent = (i===SCREENS.length-1) ? 'Finish' : 'Next';
+  next.disabled = false;
+
+  if(s.t==='cover'){
+    var d=el('div','ix center');
+    d.innerHTML =
+      '<div class="wrap">'+
+      '<div class="cover-badge">'+LOGO_SVG.replace('currentColor','#FCF7EE')+'Benefits Hub</div>'+
+      '<h1 class="hl">Adding and Managing Referrals</h1>'+
+      '<p class="sub">Walk through creating wallet referrals for Embrace and Home Modifications, then learn to manage any SCAN referral — check status, review encounters, and add notes.</p>'+
+      '<div class="cover-meta"><div><b>Module 5 of 8</b><span>~10 minutes</span></div></div>'+
+      '</div>';
+    stage.appendChild(d);
+    play(s.au);
+  }
+
+  else if(s.t==='step'){
+    var d2=el('div','ix');
+    d2.innerHTML =
+      '<div class="wrap wide">'+
+      '<div class="eyebrow"><span class="dot"></span>'+s.kicker+'</div>'+
+      '<h1 class="hl">'+s.h+'</h1>'+
+      '<p class="sub">'+s.say+'</p>'+
+      '</div>';
+    var vwrap=el('div','wrap wide'); vwrap.style.marginTop='12px';
+    d2.appendChild(vwrap);
+    stage.appendChild(d2);
+    RENDERERS[s.render](vwrap);
+    play(s.au);
+  }
+
+  else if(s.t==='section'){
+    var d3=el('div','ix');
+    d3.innerHTML =
+      '<div class="wrap wide">'+
+      '<div class="eyebrow"><span class="dot"></span>Managing Referrals</div>'+
+      '<h1 class="hl">'+s.h+'</h1>'+
+      '<p class="sub">'+s.say+'</p>'+
+      '</div>';
+    var vwrap3=el('div','wrap wide'); vwrap3.style.marginTop='12px';
+    d3.appendChild(vwrap3);
+    stage.appendChild(d3);
+    RENDERERS[s.render](vwrap3);
+    play(s.au);
+  }
+
+  else if(s.t==='practice'){
+    var d4=el('div','ix');
+    var vwrap4=el('div','wrap wide');
+    d4.appendChild(vwrap4);
+    stage.appendChild(d4);
+    renderPractice(vwrap4);
+    play(s.au);
+  }
+
+  else if(s.t==='outro'){
+    var d5=el('div','ix center');
+    d5.innerHTML =
+      '<div class="wrap">'+
+      '<div class="eyebrow"><span class="dot"></span>All set</div>'+
+      '<h1 class="hl">You Can Add and Manage SCAN Referrals</h1>'+
+      '<p class="sub">You\'ve walked through creating wallet referrals for both Embrace and Home Modifications, and you know how to manage any referral — file-fed or wallet. Next up: SCAN Meals benefits.</p>'+
+      '<a class="reslink" href="../../scan/resources/Adding a Referral - Job Aid.pdf" target="_blank" rel="noopener"><svg class="reslink-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>Job Aid: Adding a Referral</span><svg class="reslink-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
+      '</div>';
+    stage.appendChild(d5);
+    next.disabled=false;
+    play(s.au);
+  }
+}
+
+function finish(){ window.location.href='../../Begin-Training.html'; }
+next.onclick=function(){ if(i<SCREENS.length-1){ i++; render(); } else { finish(); } };
+back.onclick=function(){ if(i>0){ i--; render(); } };
+document.getElementById('startBtn').onclick=function(){
+  document.getElementById('startOverlay').classList.add('hide');
+  render();
+};
+</script>
+</body>
+</html>

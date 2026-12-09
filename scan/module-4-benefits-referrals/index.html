@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="../../gate.js" data-home="../../index.html"></script>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../../scan/assets/img/favicon.png">
+<title>Benefits Hub — SCAN Benefits and Referral Types | SCAN &amp; The Helper Bees</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#003322; --green-soft:#0B4A36;
+    --cream:#FCF7EE; --cream-dim:#F5EEE0;
+    --yellow:#FFD646; --lime:#E6EC82; --teal:#82D2CA;
+    --peach:#FDA761; --pink:#FEB3D3; --rasp:#CC4983;
+    --sand:#E3D7BB; --ink:#0F2E23;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;overflow-x:hidden;background:var(--green);font-family:'Manrope',system-ui,-apple-system,Arial,sans-serif;color:var(--ink);}
+  #app{max-width:1080px;margin:0 auto;height:100vh;display:flex;flex-direction:column;padding:22px 22px 26px;width:100%;box-sizing:border-box;}
+
+  /* ---------- top chrome ---------- */
+  .top{display:flex;align-items:center;gap:16px;padding:2px 4px 18px;flex:none;}
+  .brand{display:flex;align-items:center;gap:9px;white-space:nowrap;}
+  .brand svg{width:20px;height:20px;flex:none;}
+  .brand span{color:var(--cream);font-weight:800;font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;}
+  .track{flex:1;display:flex;align-items:center;gap:10px;}
+  .prog{flex:1;height:6px;background:rgba(252,247,238,.16);border-radius:6px;overflow:hidden;}
+  .prog>i{display:block;height:100%;width:0;background:var(--yellow);border-radius:6px;transition:width .35s ease;}
+  .stepnum{font-size:12px;font-weight:700;color:var(--cream);opacity:.55;white-space:nowrap;letter-spacing:.2px;}
+  .home-link{display:inline-flex;align-items:center;gap:6px;color:var(--cream);opacity:.72;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px;flex:none;transition:opacity .15s ease,background .15s ease;}
+  .home-link:hover{opacity:1;background:rgba(252,247,238,.08);}
+  .home-link svg{width:13px;height:13px;flex:none;}
+
+  /* ---------- stage ---------- */
+  .stage{flex:1;min-height:0;background:var(--cream);border-radius:22px;overflow:hidden;position:relative;box-shadow:0 20px 50px -20px rgba(0,0,0,.45);}
+  .ix{position:absolute;inset:0;overflow-y:auto;padding:24px 60px;box-sizing:border-box;}
+  .center{display:flex;flex-direction:column;}
+  .ix.center>*:first-child{margin-top:auto;}
+  .ix.center>*:last-child{margin-bottom:auto;}
+  .wrap{max-width:620px;width:100%;}
+  .wrap.wide{max-width:760px;width:100%;}
+
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--rasp);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:12.5px;margin-bottom:16px;}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--rasp);}
+  h1.hl{font-size:26px;font-weight:800;line-height:1.16;letter-spacing:-.3px;margin:0 0 6px;color:var(--green);}
+  .sub{font-size:15px;line-height:1.48;color:#3C5A4D;margin:0 0 4px;max-width:60ch;}
+  .kicker{font-size:15px;font-weight:700;color:var(--green);margin:0 0 4px;}
+
+  /* ---------- cover ---------- */
+  .cover-badge{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:var(--cream);border-radius:999px;padding:8px 16px 8px 10px;font-size:13px;font-weight:800;letter-spacing:.3px;margin-bottom:26px;}
+  .cover-badge svg{width:16px;height:16px;}
+  .cover-meta{display:flex;gap:22px;margin-top:16px;}
+  .cover-meta div{display:flex;flex-direction:column;gap:2px;}
+  .cover-meta b{font-size:13px;color:var(--green);font-weight:800;}
+  .cover-meta span{font-size:12.5px;color:#5c7568;}
+
+  /* ---------- info cards ---------- */
+  .infonote{display:flex;align-items:flex-start;gap:10px;margin-top:16px;font-size:14px;line-height:1.5;color:#3C5A4D;background:var(--cream-dim);border:1.5px solid var(--sand);border-radius:12px;padding:14px 16px;}
+  .infonote svg{width:16px;height:16px;flex:none;color:var(--rasp);margin-top:1px;}
+  .infonote b{color:var(--green);}
+
+  /* ---------- two-column comparison ---------- */
+  .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 6px;}
+  .compare-card{border-radius:14px;padding:18px 16px;border:1.5px solid;}
+  .compare-card.file-fed{background:#EAF6E9;border-color:#8FCB86;}
+  .compare-card.wallet{background:#FEF6FA;border-color:var(--rasp);}
+  .compare-card h3{font-size:15px;font-weight:800;margin:0 0 6px;display:flex;align-items:center;gap:8px;}
+  .compare-card h3 .tag{font-size:10px;padding:3px 8px;border-radius:6px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;}
+  .compare-card.file-fed h3 .tag{background:#256b1c;color:#fff;}
+  .compare-card.wallet h3 .tag{background:var(--rasp);color:#fff;}
+  .compare-card ul{margin:6px 0 0;padding:0 0 0 18px;font-size:13.5px;line-height:1.6;color:#333;}
+  .compare-card ul li{margin-bottom:2px;}
+  .compare-card .note{font-size:12px;color:#666;font-style:italic;margin-top:8px;}
+
+  /* ---------- data table ---------- */
+  .data-table{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0 6px;border-radius:10px;overflow:hidden;border:1.5px solid var(--sand);}
+  .data-table th{background:var(--green);color:var(--cream);text-align:left;padding:8px 10px;font-weight:800;font-size:12px;letter-spacing:.3px;}
+  .data-table td{padding:8px 10px;border-top:1px solid #eee;color:#333;}
+  .data-table tr:nth-child(even) td{background:#FDFAF4;}
+  .data-table .varies{color:var(--rasp);font-weight:700;font-style:italic;}
+
+  /* ---------- benefit badge ---------- */
+  .benefit-badge{display:inline-flex;align-items:center;gap:7px;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:800;margin:4px 4px 4px 0;}
+  .benefit-badge.admin{background:#EAF6E9;color:#256b1c;border:1.5px solid #8FCB86;}
+  .benefit-badge.wallet-b{background:#FEF6FA;color:var(--rasp);border:1.5px solid var(--rasp);}
+  .benefit-badge svg{width:14px;height:14px;flex:none;}
+
+  /* ---------- mock BH components ---------- */
+  .browser{border:1.5px solid var(--sand);border-radius:14px;overflow:visible;background:#fff;box-shadow:0 10px 26px -14px rgba(0,50,34,.25);max-width:520px;width:100%;}
+  .browser.wide{max-width:760px;}
+  .browser .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--cream-dim);border-bottom:1px solid var(--sand);border-top-left-radius:12.5px;border-top-right-radius:12.5px;}
+  .browser .dots{display:flex;gap:5px;flex:none;}
+  .browser .dots i{width:8px;height:8px;border-radius:50%;background:#D8CDB0;display:block;}
+  .browser .url{flex:1;min-width:0;background:#fff;border:1px solid var(--sand);border-radius:8px;padding:6px 12px;font-size:12.5px;color:#5c7568;font-weight:700;display:flex;align-items:center;gap:7px;overflow:hidden;}
+  .browser .url span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .browser .url svg{width:11px;height:11px;flex:none;opacity:.6;}
+  .browser .body{background:#F7F3EA;position:relative;border-bottom-left-radius:12.5px;border-bottom-right-radius:12.5px;}
+
+  .pm{padding:26px 30px;font-size:15px;color:#1a1a1a;}
+  .pm-topbar{display:flex;align-items:center;justify-content:space-between;background:var(--green);margin:-15px -18px 13px;padding:11px 18px;}
+  .pm-topbar .pm-logo{display:flex;align-items:center;gap:8px;color:var(--lime);font-weight:800;font-size:14px;letter-spacing:.3px;}
+  .pm-topbar .pm-logo svg{width:20px;height:20px;}
+  .pm-h1{font-size:22px;font-weight:800;color:#1a1a1a;margin:0 0 4px;}
+  .pm-sub{font-size:13px;color:#8a8a8a;margin:0 0 10px;}
+  .pm-section-title{font-size:18px;font-weight:800;margin:14px 0 8px;color:#1a1a1a;}
+
+  .pm-tilegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 3px;}
+  .pm-tile{background:#fff;border:1.5px solid #eee;border-radius:12px;padding:14px 10px;text-align:center;font-size:12px;font-weight:700;color:#333;}
+  .pm-tile svg{width:26px;height:26px;margin:0 auto 8px;display:block;color:#333;}
+  .pm-tile.active{background:var(--lime);border-color:#1a1a1a;}
+
+  .pm-authblock{background:#fff;border-radius:10px;padding:11px 14px;margin-top:8px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+  .pm-authblock h4{font-size:16px;font-weight:800;margin:0 0 10px;line-height:1.3;}
+  .pm-authrow{display:flex;gap:14px;font-size:11px;flex-wrap:wrap;align-items:flex-end;}
+  .pm-authrow div{display:flex;flex-direction:column;gap:2px;}
+  .pm-authrow b{font-size:14px;color:#1a1a1a;font-weight:700;}
+  .pm-authrow span{color:#888;font-size:12px;font-weight:500;}
+  .pm-authrow .dash{color:#bbb;font-size:16px;}
+  .pm-btn-dark{background:var(--green);color:var(--lime);border:none;border-radius:24px;padding:10px 18px;font-weight:800;font-size:12px;cursor:default;font-family:inherit;margin-left:auto;}
+
+  .pm-stats{display:flex;gap:14px;border-top:2px solid #eee;padding-top:8px;margin-top:4px;}
+  .pm-stat b{display:block;font-size:16px;}
+  .pm-stat.orange b{color:#D2691E;}
+  .pm-stat.green b{color:#3C8B3C;}
+  .pm-stat span{font-size:12.5px;color:#888;font-weight:500;}
+
+  .pm-card{background:#fff;border-radius:10px;padding:10px 13px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin-bottom:8px;}
+  .pm-card h4{font-size:16px;font-weight:800;margin:0 0 8px;color:#1a1a1a;}
+
+  .pm-fieldrow{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;}
+  .pm-field{display:flex;flex-direction:column;gap:4px;}
+  .pm-field label{font-size:12px;color:#888;font-weight:500;}
+  .pm-field .box{border:1.5px solid #ddd;border-radius:8px;padding:8px 10px;font-size:11px;color:#333;background:#fff;}
+
+  /* ---------- confirm buttons (tip) ---------- */
+  .confirm-prompt{font-size:17px;font-weight:700;color:var(--green);margin:22px 0 14px;}
+  .confirm-row{display:flex;gap:12px;flex-wrap:wrap;}
+  .confirm-btn{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--sand);border-radius:12px;padding:13px 20px;font-family:inherit;font-weight:800;font-size:14.5px;color:var(--ink);cursor:pointer;transition:.15s;}
+  .confirm-btn:hover{border-color:var(--teal);}
+  .confirm-btn svg{width:16px;height:16px;flex:none;}
+  .confirm-btn.picked-yes{border-color:#8FCB86;background:#EAF6E9;color:#256b1c;}
+  .confirm-btn.picked-no{border-color:#F0B6A4;background:#FDEDEA;color:#9c3a1f;}
+  .confirm-reveal{border-radius:14px;padding:18px 20px;margin-top:16px;font-size:15px;line-height:1.55;}
+  .confirm-reveal.good{background:#EAF6E9;color:#256b1c;border:1.5px solid #8FCB86;}
+  .confirm-reveal.warn{background:#FDEDEA;color:#9c3a1f;border:1.5px solid #F0B6A4;}
+  .confirm-reveal b{display:block;margin-bottom:4px;}
+
+  /* ---------- resource link ---------- */
+  .reslink{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:13px 18px;background:#fff;border:1.5px solid var(--sand);border-radius:12px;text-decoration:none;font-size:14px;font-weight:700;color:var(--green);transition:.15s;box-shadow:0 6px 16px -10px rgba(0,50,34,.2);}
+  .reslink:hover{border-color:var(--teal);}
+  .reslink .reslink-ic{flex:none;width:18px;height:18px;color:var(--rasp);}
+  .reslink .reslink-arrow{margin-left:auto;width:14px;height:14px;flex:none;color:var(--rasp);}
+
+  /* ---------- bottom nav ---------- */
+  .bot{display:flex;align-items:center;gap:12px;padding:18px 4px 2px;flex:none;}
+  button.nav{font-family:inherit;font-weight:800;font-size:15px;border:none;border-radius:12px;padding:13px 24px;cursor:pointer;letter-spacing:.2px;}
+  .back{background:transparent;color:var(--cream);border:1.5px solid rgba(252,247,238,.3);}
+  .back[disabled]{opacity:.25;cursor:default;}
+  .next{background:var(--yellow);color:var(--green);}
+  .next[disabled]{opacity:.35;cursor:default;}
+  .ready-hint{font-size:12px;color:#5c7568;font-style:italic;opacity:0;transform:translateY(3px);transition:opacity .3s ease, transform .3s ease;margin-left:auto;}
+  .ready-hint.show{opacity:1;transform:translateY(0);}
+  @keyframes nextpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,214,70,.55);}50%{box-shadow:0 0 0 7px rgba(255,214,70,0);}}
+  .next.ready{animation:nextpulse 1.6s ease-out 2;}
+
+  /* ---------- start overlay ---------- */
+  #startOverlay{position:fixed;inset:0;background:var(--green);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:100;text-align:center;padding:24px;}
+  #startOverlay svg{width:40px;height:40px;}
+  .so-brand{color:var(--cream);font-weight:800;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;opacity:.75;}
+  #startOverlay h1{color:var(--cream);font-size:32px;font-weight:800;margin:2px 0 0;letter-spacing:-.5px;}
+  #startOverlay p{color:#B9CFC3;font-size:15.5px;margin:0 0 10px;max-width:40ch;}
+  #startBtn{display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:var(--green);font-family:inherit;font-weight:800;font-size:16px;border:none;border-radius:14px;padding:16px 28px;cursor:pointer;letter-spacing:.2px;}
+  #startBtn svg{width:18px;height:18px;}
+  #startBtn:hover{filter:brightness(0.97);}
+  #startOverlay.hide{display:none;}
+  .audiobtn{background:transparent;border:1.5px solid rgba(252,247,238,.3);color:var(--cream);border-radius:12px;padding:12px 18px;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:700;min-width:168px;display:inline-flex;align-items:center;gap:8px;justify-content:center;}
+  .audiobtn svg{width:14px;height:14px;flex:none;}
+  .audiobtn[hidden]{display:none;}
+
+  @media(max-width:640px){
+    .ix{padding:32px 22px;} h1.hl{font-size:22px;}
+    .cover-meta{flex-direction:column;gap:10px;}
+    #app{padding:16px 14px 20px;}
+    .compare-grid{grid-template-columns:1fr;}
+    .pm-tilegrid{grid-template-columns:repeat(2,1fr);}
+    .pm-fieldrow{grid-template-columns:1fr;}
+    .data-table{font-size:11.5px;}
+  }
+</style>
+</head>
+<body>
+<div id="startOverlay">
+  <img src="../../scan/assets/img/bee-icon.png" alt="" style="width:20px;height:20px;flex:none;">
+  <div class="so-brand">The Helper Bees</div>
+  <h1>SCAN Benefits and Referral Types</h1>
+  <p>A short, narrated walkthrough — click below to begin with sound.</p>
+  <button id="startBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Start module</button>
+</div>
+<div id="app">
+  <div class="top">
+    <div class="brand">
+      <img src="../../scan/assets/img/bee-icon.png" alt="" style="width:20px;height:20px;flex:none;">
+      <span>The Helper Bees</span>
+    </div>
+    <div class="track">
+      <span class="prog"><i id="bar"></i></span>
+      <span class="stepnum" id="stepnum"></span>
+    </div>
+    <a class="home-link" href="../../Begin-Training.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5"/><path d="M5 10v10a1 1 0 0 0 1 1h3v-6h6v6h3a1 1 0 0 0 1-1V10"/></svg>Training Home</a>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="bot">
+    <button class="nav back" id="back">Back</button>
+    <button class="audiobtn" id="audioToggle" hidden></button>
+    <span class="ready-hint" id="readyHint">Ready when you are — select Next to continue.</span>
+    <button class="nav next" id="next">Next</button>
+  </div>
+  <audio id="au"></audio>
+</div>
+
+<script>
+/* ================= SHARED ICONS ================= */
+var ICON_STORE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1.5-5h15L21 9M3 9v10a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9M3 9h18M8 13a2 2 0 0 1-4 0M12 13a2 2 0 0 1-4 0M16 13a2 2 0 0 1-4 0M20 13a2 2 0 0 1-4 0"/></svg>';
+var ICON_EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+var ICON_CART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>';
+var ICON_FILE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>';
+var ICON_CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>';
+var ICON_INFO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>';
+var LOGO_SVG='<img src="../../scan/assets/img/bee-icon.png" alt="" style="width:20px;height:20px;flex:none;">';
+
+/* ================= CONTENT ================= */
+
+var SCREENS = [
+
+  /* [0] COVER */
+  { t:'cover', au:'01_cover.mp3' },
+
+  /* [1] File-Fed vs. Wallet */
+  { t:'step', n:1, of:8,
+    kicker:'Referral Types',
+    h:'File-Fed vs. Wallet Referrals',
+    say:'Most SCAN referrals arrive automatically through SCAN\'s eligibility and referral files — you\'ll see them in Benefits Hub ready to view. These are file-fed referrals. For two specific benefits — Embrace and Home Modifications — case managers create the referrals directly in Benefits Hub using a digital wallet. Understanding which is which determines what you can do.',
+    visual:'compare',
+    au:'02_referral_types.mp3' },
+
+  /* [2] In-Home Support Benefits */
+  { t:'step', n:2, of:8,
+    kicker:'File-Fed Benefits',
+    h:'In-Home Support: View and Manage',
+    say:'In-Home Support covers In-Home Care, Respite, Personal Care, Transportation Escort, and LTSS At Home Support. These referrals come from SCAN\'s M-file. You can view the referral details, check encounters, and add notes — but you don\'t create these referrals yourself. The benefit tile in Benefits Hub shows “AT Home Support LTSS” for LTSS members.',
+    visual:'ihs_table',
+    au:'03_ihs_benefits.mp3' },
+
+  /* [3] LTSS 001 vs 002 */
+  { t:'step', n:3, of:8,
+    kicker:'Plan Code Rules',
+    h:'Plan Code Matters: Connections ABD vs. At Home',
+    say:'The plan code suffix tells you the LTSS rules. H0976-001 plans ending in “LF” are LTC — the member must exhaust 100 hours of in-home support before LTSS activates. H0976-002 (Connections at Home) does NOT require exhaustion for its own LTSS. The “AF” suffix means ABD — standard, no LTSS.',
+    visual:'ltss_rules',
+    au:'04_ltss_rules.mp3' },
+
+  /* [4] Home Modification */
+  { t:'step', n:4, of:8,
+    kicker:'Wallet Benefit',
+    h:'Home Modification: Browse, Select, and Check Out',
+    say:'Home Modification is a digital wallet benefit. The member\'s plan determines the annual maximum — $1,300 for Connections (001) plans, $2,000 for Connections at Home (002). SSBCI-eligible members see additional categories: Pest Control and Indoor Air Quality alongside Home & Bathroom Safety.',
+    visual:'home_mod',
+    au:'05_home_mod.mp3' },
+
+  /* [5] Home Mod Services */
+  { t:'step', n:5, of:8,
+    kicker:'Service Catalog',
+    h:'13 Services Across Three Categories',
+    say:'The Home Modification catalog has 13 services. Home & Bathroom Safety covers safety installs and the annual assessment. Indoor Air Quality includes air purifiers and air conditioners. Pest Control covers insect treatment, deep cleaning, and rodent treatment. Non-SSBCI members see only Home & Bathroom Safety — Pest Control and Indoor Air Quality require SSBCI eligibility.',
+    visual:'service_catalog',
+    au:'06_home_mod_services.mp3' },
+
+  /* [6] Embrace */
+  { t:'step', n:6, of:8,
+    kicker:'Wallet Benefit',
+    h:'Embrace: One Visit at a Time',
+    say:'Embrace members (I-SNP plans, including Springs plans) get 80 hours of personal care across 20 visits. This is a digital wallet — the case manager creates each referral in Benefits Hub. The key: enter one visit at a time, not the full allotment. Each visit is 4 hours at 1 point. The SCAN Embrace Team can authorize additional hours beyond the initial 80.',
+    visual:'embrace',
+    au:'07_embrace.mp3' },
+
+  /* [7] In-Home Safety Assessment */
+  { t:'step', n:7, of:8,
+    kicker:'Annual Benefit',
+    h:'One Assessment Per Year',
+    say:'Every SCAN member with a Home Modification benefit is eligible for one In-Home Safety Assessment per year at no cost. It appears in the Home & Bathroom Safety category as a 150-point service. A qualified professional evaluates the home for risks and recommends safety improvements.',
+    visual:'ihsa',
+    au:'08_ihsa.mp3' },
+
+  /* [8] Employer Group */
+  { t:'step', n:8, of:8,
+    kicker:'EGWP Plans',
+    h:'EGWP Plans: Same Benefits, Different Copays',
+    say:'Employer Group plans (H5425-803/804) carry the same At Home Support benefits but with copays: $15 for homemaker, personal care, respite, and transportation escort services, and $0 for LTSS meals, up to a $1,200 monthly maximum.',
+    visual:'egwp',
+    au:'09_egwp.mp3' },
+
+  /* [9] Tip */
+  { t:'tip',
+    h:'Quick Check',
+    prompt:'A member\'s referral for In-Home Care shows dashes where you\'d expect a points balance. What does that mean?',
+    yes:'It\'s an admin-allotment benefit — the authorization tracks hours, not points.',
+    no:'Something is misconfigured — escalate.',
+    reveal_good:'<b>That\'s right.</b> Admin-allotment benefits like In-Home Care, Respite, Transportation Escort, and LTSS show dashes in the balance fields. The authorization tracks hours and encounters, not a point balance you spend down. This is normal for all file-fed IHS referrals.',
+    reveal_warn:'<b>Not quite.</b> Dashes in the balance fields are normal for admin-allotment benefits like In-Home Care, Respite, Transportation Escort, and LTSS. These track hours and encounters, not a point balance. No need to escalate — this is how file-fed IHS referrals always look.',
+    au:'10_tip_prompt.mp3', auYes:'10_tip_yes.mp3', auNo:'10_tip_no.mp3' },
+
+  /* [10] Outro */
+  { t:'outro', au:'11_outro.mp3' }
+];
+
+/* ================= ENGINE ================= */
+var i=0, answered={};
+
+window.addEventListener('pageshow', function(e){
+  if(e.persisted){ window.location.reload(); }
+});
+
+var stage=document.getElementById('stage'), bar=document.getElementById('bar'),
+    back=document.getElementById('back'), next=document.getElementById('next'),
+    stepnum=document.getElementById('stepnum'), au=document.getElementById('au'),
+    audioToggle=document.getElementById('audioToggle');
+var AUDIO_DIR='assets/audio/';
+
+function markReady(){
+  var hint = document.getElementById('readyHint');
+  if(hint) hint.classList.add('show');
+  if(next) next.classList.add('ready');
+}
+(function(){
+  if(!next) return;
+  new MutationObserver(function(){
+    if(!next.disabled) markReady();
+  }).observe(next, {attributes:true, attributeFilter:['disabled']});
+})();
+var __au = document.getElementById('au');
+if(__au) __au.addEventListener('ended', function(){ if(next && !next.disabled) markReady(); });
+
+function play(src){
+  if(!src){ audioToggle.hidden=true; return; }
+  au.src=AUDIO_DIR+src; audioToggle.hidden=false;
+  au.play().catch(function(){ updateAudioBtn(); });
+  updateAudioBtn();
+}
+function stopAu(){ try{au.pause();}catch(e){} au.removeAttribute('src'); audioToggle.hidden=true; }
+
+au.addEventListener('error', function(){ audioToggle.hidden=true; });
+
+var ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+var ICON_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+
+function updateAudioBtn(){
+  audioToggle.innerHTML = au.paused
+    ? ICON_PLAY+'<span>Play narration</span>'
+    : ICON_PAUSE+'<span>Pause narration</span>';
+}
+au.addEventListener('play', updateAudioBtn);
+au.addEventListener('pause', updateAudioBtn);
+au.addEventListener('ended', updateAudioBtn);
+
+audioToggle.onclick=function(){
+  if(au.paused){
+    if(au.ended){ au.currentTime=0; }
+    au.play().catch(function(){});
+  } else {
+    au.pause();
+  }
+};
+
+function el(tag,cls){var e=document.createElement(tag); if(cls)e.className=cls; return e;}
+
+function urlBar(url){
+  return '<div class="bar"><div class="dots"><i></i><i></i><i></i></div>'+
+    '<div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>'+url+'</span></div></div>';
+}
+
+/* ---------- Visual renderers for each step ---------- */
+
+function renderCompare(wrap){
+  wrap.innerHTML =
+    '<div class="compare-grid">'+
+      '<div class="compare-card file-fed">'+
+        '<h3>'+ICON_FILE+' File-Fed <span class="tag">View Only</span></h3>'+
+        '<ul>'+
+          '<li>In-Home Care (40/80/100/120 hrs)</li>'+
+          '<li>Respite (20/40 hrs)</li>'+
+          '<li>LTSS At Home Support</li>'+
+          '<li>Transportation Escort</li>'+
+          '<li>Employer Group At Home Support</li>'+
+          '<li>LTSS Monthly Meals</li>'+
+        '</ul>'+
+        '<div class="note">Referrals arrive from SCAN\'s M-file. You view, add notes, and track encounters.</div>'+
+      '</div>'+
+      '<div class="compare-card wallet">'+
+        '<h3>'+ICON_CART+' Wallet <span class="tag">CM Creates</span></h3>'+
+        '<ul>'+
+          '<li>Home Modification / Bathroom Safety / Air Quality / Pest Control</li>'+
+          '<li>Embrace (ISNP Personal Care)</li>'+
+        '</ul>'+
+        '<div class="note">Case managers browse a catalog, select a service, set quantity, and check out in Benefits Hub.</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="infonote">'+ICON_INFO+'<span><b>Transportation Escort</b> appears in the cart UI but checkout is blocked — it\'s an admin-allotment program. If you see it, don\'t try to check out with it; view the referral details instead.</span></div>';
+}
+
+function renderIhsTable(wrap){
+  wrap.innerHTML =
+    '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">'+
+      '<span class="benefit-badge admin">'+ICON_EYE+' File-Fed: View &amp; Manage</span>'+
+    '</div>'+
+    '<table class="data-table">'+
+      '<tr><th>Benefit</th><th>Hours / Visits</th><th>Frequency</th><th>Notes</th></tr>'+
+      '<tr><td><b>In-Home Care</b></td><td class="varies">40 / 80 / 100 / 120 hrs</td><td>Annual</td><td>Varies by plan</td></tr>'+
+      '<tr><td><b>Respite</b></td><td class="varies">20 / 40 hrs</td><td>Annual</td><td>Varies by plan</td></tr>'+
+      '<tr><td><b>LTSS At Home Support</b></td><td>As authorized</td><td>Annual</td><td>Combined benefit (homemaker, PC, respite, transport)</td></tr>'+
+      '<tr><td><b>Transportation Escort</b></td><td>As authorized</td><td>Monthly</td><td>Admin allotment; view only in BH</td></tr>'+
+      '<tr><td><b>Employer Group</b></td><td>As authorized</td><td>Annual</td><td>H5425-803/804 only; $15 copay</td></tr>'+
+    '</table>'+
+    '<div class="infonote" style="margin-top:14px;">'+ICON_INFO+'<span>All of these show <b>dashes</b> in the balance fields (Plan Allowance, Used, Pending, Remaining) because they\'re admin allotments, not point-based wallets. The authorization tracks hours and encounters instead.</span></div>';
+}
+
+function renderLtssRules(wrap){
+  wrap.innerHTML =
+    '<table class="data-table">'+
+      '<tr><th>Plan</th><th>Code Suffix</th><th>LTSS Rule</th></tr>'+
+      '<tr><td><b>H0976-001</b><br>Connections ABD</td><td><b>AF</b> = ABD (standard)</td><td>No LTSS benefit</td></tr>'+
+      '<tr><td><b>H0976-001</b><br>Connections LTC</td><td><b>LF</b> = LTC</td><td>Must exhaust 100 hours of in-home support before LTSS activates</td></tr>'+
+      '<tr><td><b>H0976-002</b><br>Connections at Home</td><td>—</td><td>LTSS available without exhaustion requirement (unless switching from an 001 LTC plan)</td></tr>'+
+    '</table>'+
+    '<div class="infonote" style="margin-top:14px;">'+ICON_INFO+'<span>Look at the plan code in the authorization row. The suffix after the plan number tells you the type: <b>2027H0976001LA<u>LF</u></b> = LTC (LTSS eligible after exhaustion), <b>2027H0976001LA<u>AF</u></b> = ABD (no LTSS). The plan code <b>2027H0976002</b> is Connections at Home — LTSS is available directly.</span></div>';
+}
+
+function renderHomeMod(wrap){
+  var browser = '<div class="browser wide">'+urlBar('scanbenefits.thehelperbees.com/referral/add')+
+    '<div class="body"><div class="pm">'+
+      '<div class="pm-h1">Add Referral</div>'+
+      '<div class="pm-sub">Maria Santos | Member #: SCN2027-4851</div>'+
+      '<div style="display:grid;grid-template-columns:1.6fr 1fr;gap:10px;margin-bottom:10px;">'+
+        '<div class="pm-card"><h4>Authorization Information</h4>'+
+          '<table style="width:100%;border-collapse:collapse;font-size:11px;">'+
+            '<tr style="background:#f1f1f1;"><th style="padding:5px 6px;text-align:left;font-size:10px;">Auth ID</th><th style="padding:5px 6px;text-align:left;font-size:10px;">Client Program</th><th style="padding:5px 6px;text-align:left;font-size:10px;">Plan Code</th><th style="padding:5px 6px;text-align:left;font-size:10px;">Status</th><th style="padding:5px 6px;text-align:left;font-size:10px;">Expires</th></tr>'+
+            '<tr><td style="padding:5px 6px;">45</td><td style="padding:5px 6px;">In home Assessment &amp; Bathroom Safety</td><td style="padding:5px 6px;">2027H0976002LAF</td><td style="padding:5px 6px;">Active</td><td style="padding:5px 6px;">12/31/2027</td></tr>'+
+          '</table>'+
+        '</div>'+
+        '<div class="pm-card"><h4>Benefit Summary</h4>'+
+          '<div class="pm-stats">'+
+            '<div class="pm-stat orange"><b>2000</b><span>Plan Allow.</span></div>'+
+            '<div class="pm-stat green"><b>765</b><span>Used</span></div>'+
+            '<div class="pm-stat orange"><b>49</b><span>Pending</span></div>'+
+          '</div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="pm-section-title">Service Categories</div>'+
+      '<div class="pm-fieldrow">'+
+        '<div class="pm-field"><label>Service Category</label><div class="box">All Categories ▾</div></div>'+
+        '<div class="pm-field"><label>Search For Services</label><div class="box" style="color:#aaa;">Search For Services ▾</div></div>'+
+      '</div>'+
+      '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">'+
+        '<div style="background:#EAF6E9;border:1.5px solid #8FCB86;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;color:#256b1c;">Home &amp; Bathroom Safety</div>'+
+        '<div style="background:#FEF6FA;border:1.5px solid var(--rasp);border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;color:var(--rasp);">Pest Control <span style="font-size:10px;opacity:.7;">(SSBCI)</span></div>'+
+        '<div style="background:#FEF6FA;border:1.5px solid var(--rasp);border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;color:var(--rasp);">Indoor Air Quality <span style="font-size:10px;opacity:.7;">(SSBCI)</span></div>'+
+      '</div>'+
+    '</div></div></div>';
+  wrap.innerHTML = browser +
+    '<div class="infonote" style="margin-top:14px;">'+ICON_INFO+'<span><b>$1,300</b> for Connections (001) plans, <b>$2,000</b> for Connections at Home (002). SSBCI-eligible members see all three categories; non-SSBCI members see only Home &amp; Bathroom Safety. SSBCI members who switch to a new design get their allotment reset.</span></div>';
+}
+
+function renderServiceCatalog(wrap){
+  wrap.innerHTML =
+    '<table class="data-table">'+
+      '<tr><th>Category</th><th>Service</th><th>ID</th><th>Points</th></tr>'+
+      '<tr><td rowspan="7" style="vertical-align:top;"><b>Home &amp; Bathroom Safety</b></td><td>Bathroom grab bar with install</td><td>32714</td><td>450</td></tr>'+
+      '<tr><td>In-Home Safety Assessment</td><td>32716</td><td>150</td></tr>'+
+      '<tr><td>Lever Handle Faucet/Install</td><td>32717</td><td>450</td></tr>'+
+      '<tr><td>Handheld Shower/Install</td><td>32715</td><td>450</td></tr>'+
+      '<tr><td>Raised Toilet Seat/Install</td><td>32719</td><td>450</td></tr>'+
+      '<tr><td>Non-Slip Stair Tread/Install</td><td>32718</td><td>450</td></tr>'+
+      '<tr><td>Folding Shower Seat &amp; Installation</td><td>32722</td><td>450</td></tr>'+
+      '<tr><td rowspan="3" style="vertical-align:top;"><b>Indoor Air Quality</b><br><span style="font-size:10px;color:var(--rasp);">SSBCI only</span></td><td>Air Purifier (small)</td><td>32723</td><td>49</td></tr>'+
+      '<tr><td>Portable Air Conditioner &amp; installation</td><td>32721</td><td>525</td></tr>'+
+      '<tr><td>Window-unit AC &amp; installation</td><td>32720</td><td>450</td></tr>'+
+      '<tr><td rowspan="3" style="vertical-align:top;"><b>Pest Control</b><br><span style="font-size:10px;color:var(--rasp);">SSBCI only</span></td><td>General Insect Treatment</td><td>32725</td><td>240</td></tr>'+
+      '<tr><td>Pest Control Deep Cleaning</td><td>32724</td><td>300</td></tr>'+
+      '<tr><td>Rodent Infestation Treatment</td><td>32726</td><td>240</td></tr>'+
+    '</table>'+
+    '<div class="infonote" style="margin-top:14px;">'+ICON_INFO+'<span>Some services include <b>Service Detail Questions (SDQs)</b> — for example, Pest Control services ask about the type of bug, home size, and whether the issue is inside or outside. Answer these before adding to cart.</span></div>';
+}
+
+function renderEmbrace(wrap){
+  var browser = '<div class="browser wide">'+urlBar('scanbenefits.thehelperbees.com/referral/add')+
+    '<div class="body"><div class="pm">'+
+      '<div class="pm-h1">Add Referral</div>'+
+      '<div class="pm-sub">Embrace Member | Member #: Test222</div>'+
+      '<div style="display:grid;grid-template-columns:1.6fr 1fr;gap:10px;margin-bottom:10px;">'+
+        '<div class="pm-card"><h4>Authorization Information</h4>'+
+          '<table style="width:100%;border-collapse:collapse;font-size:11px;">'+
+            '<tr style="background:#f1f1f1;"><th style="padding:5px 6px;text-align:left;font-size:10px;">Auth ID</th><th style="padding:5px 6px;text-align:left;font-size:10px;">Client Program</th><th style="padding:5px 6px;text-align:left;font-size:10px;">Plan Code</th><th style="padding:5px 6px;text-align:left;font-size:10px;">Status</th><th style="padding:5px 6px;text-align:left;font-size:10px;">Expires</th></tr>'+
+            '<tr><td style="padding:5px 6px;">47</td><td style="padding:5px 6px;">At Home Support</td><td style="padding:5px 6px;">2027H5425087</td><td style="padding:5px 6px;">Active</td><td style="padding:5px 6px;">12/31/2027</td></tr>'+
+          '</table>'+
+        '</div>'+
+        '<div class="pm-card"><h4>Benefit Summary</h4>'+
+          '<div class="pm-stats">'+
+            '<div class="pm-stat orange"><b>20</b><span>Plan Allow.</span></div>'+
+            '<div class="pm-stat green"><b>1</b><span>Used</span></div>'+
+            '<div class="pm-stat orange"><b>19</b><span>Pending</span></div>'+
+          '</div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="pm-section-title">Available Services</div>'+
+      '<div class="pm-card">'+
+        '<div style="display:grid;grid-template-columns:0.7fr 1.3fr 0.6fr 0.6fr 1.6fr;gap:8px;font-size:10.5px;">'+
+          '<div><b style="font-size:11px;color:#888;">Service ID</b><br><span style="font-weight:700;">32768</span></div>'+
+          '<div><b style="font-size:11px;color:#888;">Service Name</b><br><span style="font-weight:700;">Personal Care-4 hr</span></div>'+
+          '<div><b style="font-size:11px;color:#888;">Points</b><br><span style="font-weight:700;">1.00</span></div>'+
+          '<div><b style="font-size:11px;color:#888;">Status</b><br><span style="font-weight:700;">Active</span></div>'+
+          '<div><b style="font-size:11px;color:#888;">Description</b><br><span style="font-weight:700;font-size:10px;">ADL services: bathing, dressing, grooming, toileting, mobility…</span></div>'+
+        '</div>'+
+      '</div>'+
+    '</div></div></div>';
+  wrap.innerHTML = browser +
+    '<div class="infonote" style="margin-top:14px;">'+ICON_INFO+'<span><b>One visit at a time.</b> Each visit is 4 hours and costs 1 point. Enter quantity 1 per checkout — not the full 20 visits. The SCAN Embrace Team can authorize additional hours beyond the initial 80 through the portal.</span></div>';
+}
+
+function renderIhsa(wrap){
+  wrap.innerHTML =
+    '<div class="pm-card" style="max-width:500px;">'+
+      '<h4>In-Home Safety Assessment</h4>'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:13px;margin-top:8px;">'+
+        '<div><span style="color:#888;font-size:11px;display:block;">Frequency</span><b>1 per year</b></div>'+
+        '<div><span style="color:#888;font-size:11px;display:block;">Points</span><b>150</b></div>'+
+        '<div><span style="color:#888;font-size:11px;display:block;">Cost to member</span><b>$0</b></div>'+
+      '</div>'+
+      '<div style="margin-top:12px;font-size:13px;line-height:1.5;color:#3C5A4D;">A qualified professional evaluates the home for fall risks, trip hazards, and safety concerns, then recommends improvements. The assessment is a separate service from the modifications themselves — it\'s ordered independently through the Home &amp; Bathroom Safety category.</div>'+
+    '</div>'+
+    '<div class="infonote" style="margin-top:14px;">'+ICON_INFO+'<span>The In-Home Safety Assessment (Service ID 32716) appears in the same category as the installation services but is a distinct, one-per-year benefit. It does not count against the member\'s Home Modification dollar maximum.</span></div>';
+}
+
+function renderEgwp(wrap){
+  wrap.innerHTML =
+    '<table class="data-table">'+
+      '<tr><th>Detail</th><th>Standard Plans</th><th>EGWP Plans (H5425-803/804)</th></tr>'+
+      '<tr><td><b>Benefits included</b></td><td>At Home Support (homemaker, PC, respite, transport)</td><td>Same — At Home Support Employer Group</td></tr>'+
+      '<tr><td><b>Member copay</b></td><td>$0</td><td>$15 per service</td></tr>'+
+      '<tr><td><b>LTSS Meals copay</b></td><td>$0</td><td>$0</td></tr>'+
+      '<tr><td><b>Monthly maximum</b></td><td>N/A</td><td>$1,200/month</td></tr>'+
+      '<tr><td><b>LTSS coverage</b></td><td>CA only (varies by plan)</td><td>CA only (limited plan codes)</td></tr>'+
+    '</table>'+
+    '<div class="infonote" style="margin-top:14px;">'+ICON_INFO+'<span>EGWP benefits look the same in Benefits Hub — the difference is on the invoicing and member-cost side. As a case manager, you manage these referrals the same way; the $15 copay is handled between the member and the provider.</span></div>';
+}
+
+var VISUAL_RENDERERS = {
+  compare: renderCompare,
+  ihs_table: renderIhsTable,
+  ltss_rules: renderLtssRules,
+  home_mod: renderHomeMod,
+  service_catalog: renderServiceCatalog,
+  embrace: renderEmbrace,
+  ihsa: renderIhsa,
+  egwp: renderEgwp
+};
+
+/* ================= RENDER ================= */
+
+function render(){
+  var s=SCREENS[i];
+  stage.innerHTML=''; stopAu();
+  bar.style.width = Math.round(i/(SCREENS.length-1)*100)+'%';
+  stepnum.textContent = (s.t==='step') ? (s.kicker+' · '+s.n+' of '+s.of) : '';
+  back.disabled = (i===0);
+  next.textContent = (i===SCREENS.length-1) ? 'Finish' : 'Next';
+  next.disabled = false;
+
+  var hint = document.getElementById('readyHint');
+  if(hint){ hint.classList.remove('show'); }
+  if(next){ next.classList.remove('ready'); }
+
+  if(s.t==='cover'){
+    var d=el('div','ix center');
+    d.innerHTML =
+      '<div class="wrap">'+
+      '<div class="cover-badge">'+LOGO_SVG.replace('currentColor','#FCF7EE')+'Benefits Hub</div>'+
+      '<h1 class="hl">SCAN Benefits and Referral Types</h1>'+
+      '<p class="sub">Understand what benefits SCAN members receive through The Helper Bees, how referrals get into Benefits Hub, and what you can do with each one.</p>'+
+      '<div class="cover-meta"><div><b>Module 4 of 8</b><span>~8 minutes</span></div><div><b>self-paced</b><span>with narration</span></div></div>'+
+      '</div>';
+    stage.appendChild(d);
+    play(s.au);
+  }
+
+  else if(s.t==='step'){
+    var d2=el('div','ix');
+    d2.innerHTML =
+      '<div class="wrap wide">'+
+      '<div class="eyebrow"><span class="dot"></span>'+s.kicker+'</div>'+
+      '<h1 class="hl">'+s.h+'</h1>'+
+      '<p class="sub">'+s.say+'</p>'+
+      '</div>';
+    var vwrap=el('div','wrap wide'); vwrap.style.marginTop='16px';
+    d2.appendChild(vwrap);
+    stage.appendChild(d2);
+    if(s.visual && VISUAL_RENDERERS[s.visual]){
+      VISUAL_RENDERERS[s.visual](vwrap);
+    }
+    play(s.au);
+  }
+
+  else if(s.t==='tip'){
+    var d3=el('div','ix center');
+    var picked = answered['tip_pick'];
+    var revealHtml = '';
+    if(picked==='yes'){
+      revealHtml = '<div class="confirm-reveal good">'+s.reveal_good+'</div>';
+    } else if(picked==='no'){
+      revealHtml = '<div class="confirm-reveal warn">'+s.reveal_warn+'</div>';
+    }
+    d3.innerHTML =
+      '<div class="wrap">'+
+      '<div class="eyebrow"><span class="dot"></span>Quick Check</div>'+
+      '<h1 class="hl">'+s.h+'</h1>'+
+      '<p class="confirm-prompt">'+s.prompt+'</p>'+
+      '<div class="confirm-row">'+
+        '<button class="confirm-btn'+(picked==='yes'?' picked-yes':'')+'" id="tipYes">'+ICON_CHECK+' '+s.yes+'</button>'+
+        '<button class="confirm-btn'+(picked==='no'?' picked-no':'')+'" id="tipNo">'+ICON_INFO+' '+s.no+'</button>'+
+      '</div>'+
+      revealHtml+
+      '</div>';
+    stage.appendChild(d3);
+
+    if(!picked){
+      next.disabled = true;
+      document.getElementById('tipYes').onclick=function(){
+        answered['tip_pick']='yes'; render(); play(s.auYes);
+      };
+      document.getElementById('tipNo').onclick=function(){
+        answered['tip_pick']='no'; render(); play(s.auNo);
+      };
+    } else {
+      next.disabled = false;
+    }
+    if(!picked) play(s.au);
+  }
+
+  else if(s.t==='outro'){
+    var d4=el('div','ix center');
+    d4.innerHTML =
+      '<div class="wrap">'+
+      '<div class="eyebrow"><span class="dot"></span>All set</div>'+
+      '<h1 class="hl">You Know the Benefit Landscape</h1>'+
+      '<p class="sub">You now know which benefits are file-fed (view and manage) and which are wallet programs (create referrals). Next, you\'ll walk through the actual screens for creating wallet referrals and managing any referral in Benefits Hub.</p>'+
+      '</div>';
+    stage.appendChild(d4);
+    next.disabled = false;
+    play(s.au);
+  }
+}
+
+function finish(){ window.location.href='../../Begin-Training.html'; }
+
+next.onclick=function(){
+  if(i<SCREENS.length-1){ i++; render(); } else { finish(); }
+};
+back.onclick=function(){
+  if(i>0){ i--; render(); }
+};
+
+document.getElementById('startBtn').onclick=function(){
+  document.getElementById('startOverlay').classList.add('hide');
+  render();
+};
+</script>
+</body>
+</html>
