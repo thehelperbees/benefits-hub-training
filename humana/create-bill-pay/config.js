@@ -63,10 +63,10 @@
 
       { id: 'address', au: 'cb_06_address.mp3', info: true,
         h: 'Confirm the service address',
-        sub: 'Check the address in <b>Available Services for Member Test9 in 33157</b>. To use a different address, select <b>(change service address)</b>. <b>Once the referral is created, the address can\'t be edited.</b> If it\'s wrong, submit a Zendesk ticket to close the referral, then submit a new one.',
-        say: 'Before you choose the service, confirm where the service will go. The services shown are for the zip code in this heading. If the service address is different, click change service address and enter it now. This matters, because once the referral is created, the address can\'t be edited. If it\'s wrong, you\'ll submit a Zendesk ticket to have the referral closed, and then submit a new one.',
+        sub: 'Check the address in <b>Available Services for Member Test9 in 33157</b>. <b>For bill pay, the service address must match the member\'s residential address on file with Humana.</b> If it doesn\'t, the member needs to contact Humana to update it; the change reaches Benefits Hub through the daily eligibility file, so allow about a day. <b>Once the referral is created, the address can\'t be edited.</b> If it\'s wrong, submit a Zendesk ticket to close the referral, then submit a new one.',
+        say: 'Before you choose the service, confirm the service address. For bill pay, this address must match the member\'s residential address on file with Humana. If it doesn\'t match, the member needs to contact Humana to update their address. The change reaches Benefits Hub through the daily eligibility file, so allow about a day. This matters, because once the referral is created, the address can\'t be edited. If it\'s wrong, you\'ll submit a Zendesk ticket to have the referral closed, and then submit a new one.',
         enter: function (H) { K.ensureAdd(H, false); },
-        target: '[data-addr]', tag: 'Change service address' },
+        target: '[data-addr]', tag: 'Match the address on file' },
 
       { id: 'category', au: 'cb_07_category.mp3',
         h: 'Pick the service category',
