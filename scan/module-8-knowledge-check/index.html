@@ -620,15 +620,14 @@ var SCREENS = [
 
   { t:'quiz', qtype:'mc', graded:true, stepLabel:'Question 6 of 8',
     eyebrow:'Meals',
-    q:'A member on an Oregon plan (H3879) asks about meal benefits. What do you tell them?',
+    q:'A member on plan H0976-002 asks about Post-Acute meals after a hospital stay. What do you tell them?',
     opts:[
+      {label:'Their plan does not cover Post-Acute meals', correct:true},
       {label:'They receive 21 meals per week for 4 weeks', correct:false},
-      {label:'Oregon plans have no meal coverage', correct:true},
       {label:'They receive 14 meals per month', correct:false},
       {label:'Direct them to the SCAN Meals Zendesk form', correct:false}
     ],
-    explain:'Oregon (H3879) and Washington (H4026) plans have no meal coverage at all. The member\'s plan determines what benefits are available.'},
-
+    explain:'Meal coverage depends on the plan code. H0976-002 does not cover Post-Acute meals, so check the member\'s plan before promising a benefit.'},
   { t:'quiz', qtype:'mc', graded:true, stepLabel:'Question 7 of 8',
     eyebrow:'Meals Routing',
     q:'A member asks about changing their meal menu selections. Where do you direct them?',

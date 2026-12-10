@@ -333,13 +333,13 @@ var SCREENS = [
 
   { t:'step', kicker:'Home Modification', n:2, of:4,
     h:'Service Details and Service Questions',
-    say:'Select a category, then pick a service. You\'ll see the Service ID, name, points, and description. Some services have Service Questions — required fields that help the provider understand the job. For pest control, you answer: type of bug, home size, whether bugs are inside or outside, and dwelling type.',
+    say:'Select a category, then pick a service. You\'ll see the Service ID, name, points, and description. Some services have Service Questions — required fields that help the provider understand the job. For pest control, you answer: type of bug, home size, whether bugs are inside or outside, and dwelling type. Then set the quantity to 1 and click Add to Cart.',
     render:'hmService',
     au:'03_hm_service.mp3' },
 
   { t:'step', kicker:'Home Modification', n:3, of:4,
     h:'Review, Confirm, and Submit',
-    say:'Set the quantity to 1, click Add to Cart. The cart icon shows your item count. Click it to review — you\'ll see the service, quantity, points, and service address. Verify the address before checkout. Click Checkout, then Confirm to submit. After submission, go back to the member\'s profile — the new referral appears in the list and the balance updates.',
+    say:'The cart icon shows your item count. Click it to review — you\'ll see the service, quantity, points, and service address. Verify the address before checkout. Click Checkout, then Confirm to submit. After submission, go back to the member\'s profile — the new referral appears in the list and the balance updates.',
     render:'hmCheckout',
     au:'04_hm_checkout.mp3' },
 
@@ -350,25 +350,25 @@ var SCREENS = [
     au:'05_embrace_add.mp3' },
 
   /* --- SECTION B: Managing Referrals --- */
-  { t:'section',
+  { t:'section', n:1, of:4,
     h:'Managing Any Referral',
     say:'Every referral — file-fed or wallet — shows the same detail view when you expand it. You\'ll see: Status (New, Accepted By Provider, Completed), Service name, Provider ID and name, Plan code, Effective Period, Service Address, Referral Narrative, and the Encounter Summary showing Allowed, Used, and Remaining.',
     render:'referralDetail',
     au:'06_referral_detail.mp3' },
 
-  { t:'section',
+  { t:'section', n:2, of:4,
     h:'Encounters and Service Tasks',
     say:'The Encounters section shows each service visit. Expand an encounter to see its Service Tasks — required items the provider must complete, like Service Completed and Obtained Member Confirmation of Service Completion. The Encounter Summary at the top gives you the quick count: Allowed, Used, Remaining.',
     render:'encounters',
     au:'07_encounters.mp3' },
 
-  { t:'section',
+  { t:'section', n:3, of:4,
     h:'Adding Notes and Documents',
     say:'For file-fed referrals, adding notes is your main action in Benefits Hub. Click the Add dropdown and choose Add Note. Select the Note Type (General), write your note, and click Add Note. You can also upload documents. These notes are visible to anyone who views the referral — use them to record member calls, provider updates, and status changes.',
     render:'addNote',
     au:'08_notes.mp3' },
 
-  { t:'section',
+  { t:'section', n:4, of:4,
     h:'Notes, Documents, and SDQs',
     say:'The View dropdown gives you three options: View Notes to see all notes on the referral, View Documents for uploaded files, and View SDQ for Service Detail Questions. For file-fed referrals, SDQs typically show as empty — that\'s expected.',
     render:'viewOptions',
@@ -455,6 +455,36 @@ audioToggle.onclick=function(){
   if(au.paused){ if(au.ended) au.currentTime=0; au.play().catch(function(){}); } else { au.pause(); }
 };
 
+
+/* ---- Clickable dropdown helper (training mock) ---- */
+function makeDropdown(field, getOptions, onPick, opts){
+  opts=opts||{};
+  var box=field.querySelector('.box'); if(!box) return;
+  field.style.position='relative';
+  var menu=el('div','pm-dropdown'); menu.style.display='none'; field.appendChild(menu);
+  function setText(v, clearable){ box.textContent = v + (clearable ? ' ✕' : '') + ' ▾'; box.classList.remove('placeholder'); }
+  function build(){
+    menu.innerHTML='';
+    getOptions().forEach(function(o){
+      var d=el('div'); d.textContent=o;
+      d.onclick=function(e){ e.stopPropagation(); setText(o, opts.clearable); menu.style.display='none'; if(onPick) onPick(o, setText); };
+      menu.appendChild(d);
+    });
+  }
+  box.onclick=function(e){
+    e.stopPropagation();
+    var open = menu.style.display!=='none';
+    document.querySelectorAll('.pm-dropdown').forEach(function(m){ m.style.display='none'; });
+    if(!open){ build(); menu.style.display='block'; }
+  };
+  document.addEventListener('click', function(){ menu.style.display='none'; });
+}
+function fieldByLabel(root, text){
+  var fs=root.querySelectorAll('.pm-field'), r=null;
+  fs.forEach(function(f){ var l=f.querySelector('label'); if(l && l.textContent.replace(/\s*\*\s*$/,'').trim()===text) r=f; });
+  return r;
+}
+
 /* ---- Render: HM Add Referral ---- */
 function renderHmAdd(wrap){
   var inner = backrow('Add Referral','Maria Santos | Member #: SCN2027-4851') +
@@ -469,14 +499,23 @@ function renderHmAdd(wrap){
     '</div></div></div>'+
     '<div class="pm-section-title">Available Services in 90012 <span style="color:var(--rasp);font-size:13px;font-weight:600;cursor:pointer;">(change service address)</span></div>'+
     '<div class="pm-fieldrow">'+
-    '<div class="pm-field"><label>Service Category</label><div class="box">All Categories ▾</div>'+
-    '<div class="pm-dropdown" style="position:relative;top:0;margin-top:4px;">'+
-    HM_CATEGORIES.map(function(c){ return '<div>'+c+'</div>'; }).join('')+
-    '</div></div>'+
+    '<div class="pm-field"><label>Service Category</label><div class="box">All Categories ▾</div></div>'+
     '<div class="pm-field"><label>Search For Services</label><div class="box placeholder">Search For Services ▾</div></div>'+
     '</div>';
   var frame = browserFrame('scanbenefits.thehelperbees.com/referral/add', inner);
   wrap.innerHTML=''; wrap.appendChild(frame);
+  var hmCat='All Categories';
+  function hmAllNames(){ var r=[]; HM_CATEGORIES.forEach(function(c){ HM_SERVICES[c].forEach(function(s){ r.push(s.name); }); }); return r; }
+  makeDropdown(fieldByLabel(frame,'Service Category'), function(){ return ['All Categories'].concat(HM_CATEGORIES); }, function(v,setText){
+    hmCat=v;
+    var sf=fieldByLabel(frame,'Search For Services'); sf.querySelector('.box').textContent='Search For Services ▾'; sf.querySelector('.box').classList.add('placeholder');
+  });
+  makeDropdown(fieldByLabel(frame,'Search For Services'), function(){
+    return hmCat==='All Categories' ? hmAllNames() : HM_SERVICES[hmCat].map(function(s){ return s.name; });
+  }, null, {clearable:true});
+  var tryIt=el('div','capnote'); tryIt.style.cssText='margin:8px 0 12px;font-size:13px;font-weight:700;color:var(--rasp);';
+  tryIt.textContent='Try it: click Service Category, then Search For Services.';
+  wrap.appendChild(tryIt);
 
   var note=el('div','infonote');
   note.innerHTML=ICON_INFO+'<span><b>SSBCI members</b> see all three categories: Pest Control, Home &amp; Bathroom Safety, and Indoor Air Quality. <b>Non-SSBCI members</b> see only Home &amp; Bathroom Safety. The combined annual maximum is <b>$1,300</b> for 001 plans or <b>$2,000</b> for 002 plans.</span>';
@@ -501,26 +540,37 @@ function renderHmService(wrap){
     '<div class="pm-field"><label>Service Category</label><div class="box">Pest Control ▾</div></div>'+
     '<div class="pm-field"><label>Search For Services</label><div class="box">General Insect Treatment ✕ ▾</div></div>'+
     '</div>'+
-    '<div class="pm-servicecard"><h5>Selected Service Details</h5>'+
+    '<div class="pm-servicecard" id="svcCard"><h5>Selected Service Details</h5>'+
     '<div class="pm-servicegrid">'+
-    '<div><b>Service ID</b><span>'+svc.id+'</span></div>'+
-    '<div><b>Service Name</b><span>'+svc.name+'</span></div>'+
-    '<div><b>Points</b><span>'+svc.points.toFixed(2)+'</span></div>'+
+    '<div><b>Service ID</b><span id="sdId">'+svc.id+'</span></div>'+
+    '<div><b>Service Name</b><span id="sdName">'+svc.name+'</span></div>'+
+    '<div><b>Points</b><span id="sdPts">'+svc.points.toFixed(2)+'</span></div>'+
     '<div><b>Status</b><span>Active</span></div>'+
-    '<div><b>Description</b><span>'+svc.desc+'</span></div>'+
+    '<div><b>Description</b><span id="sdDesc">'+svc.desc+'</span></div>'+
     '</div></div>'+
     '<div class="pm-section-title" style="margin-top:14px;">Service Questions</div>'+
-    '<div class="note-field"><label>What type of bug? *</label><input type="text" value="Training" disabled style="border:1.5px solid #ddd;border-radius:8px;padding:9px 11px;font-size:13px;background:#fff;"></div>'+
-    '<div class="note-field"><label>How large is the home (square feet or # of bedrooms)? *</label><input type="text" value="Training" disabled style="border:1.5px solid #ddd;border-radius:8px;padding:9px 11px;font-size:13px;background:#fff;"></div>'+
-    '<div class="note-field"><label>Are the bugs inside or outside? *</label><div class="box">Both</div></div>'+
-    '<div class="note-field"><label>What type of dwelling is being treated? *</label><div class="box">House</div></div>'+
+    '<div class="note-field"><label>What type of bug? *</label><input type="text" value="Training" style="border:1.5px solid #ddd;border-radius:8px;padding:9px 11px;font-size:13px;background:#fff;"></div>'+
+    '<div class="note-field"><label>How large is the home (square feet or # of bedrooms)? *</label><input type="text" value="Training" style="border:1.5px solid #ddd;border-radius:8px;padding:9px 11px;font-size:13px;background:#fff;"></div>'+
+    '<div class="pm-field" style="margin-bottom:10px;"><label>Are the bugs inside or outside? *</label><div class="box">Both ▾</div></div>'+
+    '<div class="pm-field" style="margin-bottom:10px;"><label>What type of dwelling is being treated? *</label><div class="box">House ▾</div></div>'+
     '<div class="pm-orderrow">'+
     '<div class="pm-qty"><button disabled>–</button><input value="1" readonly><button disabled>+</button></div>'+
-    '<div class="pm-total">Total Points<b>240.00</b></div>'+
+    '<div class="pm-total">Total Points<b id="sdTotal">240.00</b></div>'+
     '</div>'+
     '<button class="pm-cart-btn" style="background:var(--green);color:var(--lime);">Add to Cart</button>';
   var frame = browserFrame('scanbenefits.thehelperbees.com/referral/add', inner);
   wrap.innerHTML=''; wrap.appendChild(frame);
+  makeDropdown(fieldByLabel(frame,'Search For Services'), function(){ return HM_SERVICES['Pest Control'].map(function(s){ return s.name; }); }, function(v){
+    var s2=HM_SERVICES['Pest Control'].filter(function(s){ return s.name===v; })[0];
+    frame.querySelector('#sdId').textContent=s2.id; frame.querySelector('#sdName').textContent=s2.name;
+    frame.querySelector('#sdPts').textContent=s2.points.toFixed(2); frame.querySelector('#sdDesc').textContent=s2.desc;
+    frame.querySelector('#sdTotal').textContent=s2.points.toFixed(2);
+  }, {clearable:true});
+  makeDropdown(fieldByLabel(frame,'Are the bugs inside or outside?'), function(){ return ['Inside','Outside','Both']; });
+  makeDropdown(fieldByLabel(frame,'What type of dwelling is being treated?'), function(){ return ['Apartment','Townhome','House','other']; });
+  var tryIt2=el('div','capnote'); tryIt2.style.cssText='margin:8px 0 12px;font-size:13px;font-weight:700;color:var(--rasp);';
+  tryIt2.textContent='Try it: open the service and the Service Questions dropdowns.';
+  wrap.appendChild(tryIt2);
 
   var note=el('div','infonote');
   note.innerHTML=ICON_INFO+'<span><b>Service Questions (SDQs)</b> vary by service. Answer all required fields before adding to cart. These details help the provider prepare for the visit.</span>';
@@ -576,6 +626,8 @@ function renderEmbraceAdd(wrap){
     '<button class="pm-cart-btn" style="background:var(--green);color:var(--lime);">Add to Cart</button>';
   var frame = browserFrame('scanbenefits.thehelperbees.com/referral/add', inner);
   wrap.innerHTML=''; wrap.appendChild(frame);
+  makeDropdown(fieldByLabel(frame,'Service Category'), function(){ return ['In Home Support']; });
+  makeDropdown(fieldByLabel(frame,'Search For Services'), function(){ return ['Personal Care-4 hr']; }, null, {clearable:true});
 
   var note=el('div','infonote');
   note.innerHTML=ICON_INFO+'<span><b>One visit at a time.</b> Embrace members have up to 80 hours (20 visits × 4 hours each). Enter quantity 1 per visit — do not enter the full allotment at once. The SCAN Embrace Team can authorize additional hours beyond 80 when needed.</span>';
@@ -650,14 +702,29 @@ function renderEncounters(wrap){
 /* ---- Render: Add Note ---- */
 function renderAddNote(wrap){
   var html = '<div class="note-dialog"><h5>Add Note to Referral</h5>'+
-    '<div class="note-field"><label>Note Type *</label><select disabled><option>General</option></select></div>'+
-    '<div class="note-field"><label>Note *</label><textarea disabled>Called member to confirm provider visit scheduled for 12/10. Member confirmed availability.</textarea></div>'+
-    '<div class="note-btn-row"><button class="pm-btn-outline">Cancel</button><button class="pm-btn-checkout">Add Note</button></div>'+
+    '<div class="note-field"><label>Note Type *</label><select id="noteType"><option>General</option></select></div>'+
+    '<div class="note-field"><label>Note *</label><textarea id="noteText" placeholder="Type a note about your call or update">Called member to confirm provider visit scheduled for 12/10. Member confirmed availability.</textarea></div>'+
+    '<div id="noteMsg" style="font-size:12.5px;font-weight:700;min-height:18px;margin-bottom:6px;"></div>'+
+    '<div class="note-btn-row"><button class="pm-btn-outline" id="noteCancel">Cancel</button><button class="pm-btn-checkout" id="noteAdd">Add Note</button></div>'+
     '</div>'+
-    '<div class="rd-detail" style="margin-top:12px;"><h4>Referral Notes (1)</h4>'+
-    '<table class="pm-table"><tr><th>Type</th><th>Note</th><th>Created By</th><th>Created</th></tr>'+
+    '<div class="rd-detail" style="margin-top:12px;"><h4 id="noteCount">Referral Notes (1)</h4>'+
+    '<table class="pm-table" id="noteTable"><tr><th>Type</th><th>Note</th><th>Created By</th><th>Created</th></tr>'+
     '<tr><td>General</td><td>Called member to confirm provider visit scheduled for 12/10. Member confirmed availability.</td><td>Chellsie M</td><td>12/7/2026</td></tr></table></div>';
   wrap.innerHTML = html;
+  var nAdded=false;
+  wrap.querySelector('#noteCancel').onclick=function(){ wrap.querySelector('#noteText').value=''; wrap.querySelector('#noteMsg').textContent=''; };
+  wrap.querySelector('#noteAdd').onclick=function(){
+    var msg=wrap.querySelector('#noteMsg'), txt=wrap.querySelector('#noteText').value.trim();
+    if(!txt){ msg.style.color='#B3261E'; msg.textContent='Note is required — type what happened on the call or update.'; return; }
+    if(nAdded){ msg.style.color='var(--green)'; msg.textContent='Note already added in this example.'; return; }
+    nAdded=true;
+    var tr=document.createElement('tr');
+    var safe=txt.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    tr.innerHTML='<td>'+wrap.querySelector('#noteType').value+'</td><td>'+safe+'</td><td>Chellsie M</td><td>12/7/2026</td>';
+    wrap.querySelector('#noteTable').appendChild(tr);
+    wrap.querySelector('#noteCount').textContent='Referral Notes (2)';
+    msg.style.color='var(--green)'; msg.textContent='Note added. Everyone who views this referral can now see it.';
+  };
 
   var note=el('div','infonote');
   note.innerHTML=ICON_INFO+'<span><b>Notes are your primary interaction</b> with file-fed referrals. Use them to document member calls, provider updates, scheduling changes, and status checks. Everyone with access to the referral can see your notes.</span>';
@@ -668,14 +735,25 @@ function renderAddNote(wrap){
 /* ---- Render: View Options ---- */
 function renderViewOptions(wrap){
   var html = '<div style="margin-bottom:12px;"><b style="font-size:14px;color:var(--green);">The View dropdown has three options:</b></div>'+
-    '<div class="view-menu"><button class="active">View Notes</button><button>View Documents</button><button>View SDQ</button></div>'+
-    '<div class="rd-detail" style="margin-top:12px;"><h4>Referral Notes (1)</h4>'+
+    '<div class="view-menu"><button class="active" data-v="notes">View Notes</button><button data-v="docs">View Documents</button><button data-v="sdq">View SDQ</button></div>'+
+    '<div class="rd-detail" id="vpNotes" style="margin-top:12px;"><h4>Referral Notes (1)</h4>'+
     '<table class="pm-table"><tr><th>Type</th><th>Note</th><th>Created By</th><th>Created</th></tr>'+
     '<tr><td>General</td><td>Called member to confirm provider visit.</td><td>Chellsie M</td><td>12/7/2026</td></tr></table></div>'+
-    '<div class="rd-detail" style="margin-top:8px;"><h4>Referral Documents</h4>'+
+    '<div class="rd-detail" id="vpDocs" style="margin-top:8px;display:none;"><h4>Referral Documents</h4>'+
     '<p style="color:#999;font-size:13px;">No documents attached to this referral.</p>'+
-    '<button class="pm-btn-checkout" style="margin-top:6px;">↑ Upload Document</button></div>';
+    '<button class="pm-btn-checkout" style="margin-top:6px;">↑ Upload Document</button></div>'+
+    '<div class="rd-detail" id="vpSdq" style="margin-top:8px;display:none;"><h4>Service Detail Questions (SDQ)</h4><p style="color:#999;font-size:13px;">No service detail questions on this referral.</p></div>';
   wrap.innerHTML = html;
+  wrap.querySelectorAll('.view-menu button').forEach(function(btn){
+    btn.onclick=function(){
+      wrap.querySelectorAll('.view-menu button').forEach(function(x){ x.classList.remove('active'); });
+      btn.classList.add('active');
+      var v=btn.getAttribute('data-v');
+      wrap.querySelector('#vpNotes').style.display = v==='notes' ? '' : 'none';
+      wrap.querySelector('#vpDocs').style.display = v==='docs' ? '' : 'none';
+      wrap.querySelector('#vpSdq').style.display = v==='sdq' ? '' : 'none';
+    };
+  });
 
   var note=el('div','infonote');
   note.innerHTML=ICON_INFO+'<span><b>View SDQ</b> shows Service Detail Questions if the referral has them. For most file-fed referrals, this section is empty — that\'s normal.</span>';
@@ -753,7 +831,7 @@ function render(){
   var s=SCREENS[i];
   stage.innerHTML=''; stopAu();
   bar.style.width = Math.round(i/(SCREENS.length-1)*100)+'%';
-  stepnum.textContent = (s.kicker) ? (s.kicker+' · Step '+s.n+' of '+s.of) : '';
+  stepnum.textContent = (s.kicker) ? (s.kicker+' · Step '+s.n+' of '+s.of) : (s.t==='section' && s.n ? ('Managing Referrals · Step '+s.n+' of '+s.of) : (s.t==='practice' ? 'Practice' : ''));
   back.disabled = (i===0);
   next.textContent = (i===SCREENS.length-1) ? 'Finish' : 'Next';
   next.disabled = false;

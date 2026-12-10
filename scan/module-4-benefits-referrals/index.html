@@ -281,21 +281,21 @@ var SCREENS = [
     visual:'service_catalog',
     au:'06_home_mod_services.mp3' },
 
-  /* [6] Embrace */
+  /* [6] In-Home Safety Assessment */
   { t:'step', n:6, of:8,
-    kicker:'Wallet Benefit',
-    h:'Embrace: One Visit at a Time',
-    say:'Embrace members (I-SNP plans, including Springs plans) get 80 hours of personal care across 20 visits. This is a digital wallet — the case manager creates each referral in Benefits Hub. The key: enter one visit at a time, not the full allotment. Each visit is 4 hours at 1 point. The SCAN Embrace Team can authorize additional hours beyond the initial 80.',
-    visual:'embrace',
-    au:'07_embrace.mp3' },
-
-  /* [7] In-Home Safety Assessment */
-  { t:'step', n:7, of:8,
     kicker:'Annual Benefit',
     h:'One Assessment Per Year',
     say:'Every SCAN member with a Home Modification benefit is eligible for one In-Home Safety Assessment per year at no cost. It appears in the Home & Bathroom Safety category as a 150-point service. A qualified professional evaluates the home for risks and recommends safety improvements.',
     visual:'ihsa',
     au:'08_ihsa.mp3' },
+
+  /* [7] Embrace */
+  { t:'step', n:7, of:8,
+    kicker:'Wallet Benefit',
+    h:'Embrace: One Visit at a Time',
+    say:'Embrace members (I-SNP plans, including Springs plans) get 80 hours of personal care across 20 visits. This is a digital wallet — the case manager creates each referral in Benefits Hub. The key: enter one visit at a time, not the full allotment. Each visit is 4 hours at 1 point. The SCAN Embrace Team can authorize additional hours beyond the initial 80.',
+    visual:'embrace',
+    au:'07_embrace.mp3' },
 
   /* [8] Employer Group */
   { t:'step', n:8, of:8,
@@ -472,6 +472,7 @@ function renderHomeMod(wrap){
       '</div>'+
     '</div></div></div>';
   wrap.innerHTML = browser +
+    '<div class="infonote" style="margin-top:14px;">'+ICON_INFO+'<span><b>Heads up on the name:</b> in Benefits Hub, the Client Program for this benefit reads “In home Assessment &amp; Bathroom Safety.” It is the Home Modification benefit. Home &amp; Bathroom Safety, Pest Control and Indoor Air Quality are service categories inside it, and they share one annual maximum.</span></div>'+
     '<div class="infonote" style="margin-top:14px;">'+ICON_INFO+'<span><b>$1,300</b> for Connections (001) plans, <b>$2,000</b> for Connections at Home (002). SSBCI-eligible members see all three categories; non-SSBCI members see only Home &amp; Bathroom Safety. SSBCI members who switch to a new design get their allotment reset.</span></div>';
 }
 
@@ -542,7 +543,7 @@ function renderIhsa(wrap){
       '</div>'+
       '<div style="margin-top:12px;font-size:13px;line-height:1.5;color:#3C5A4D;">A qualified professional evaluates the home for fall risks, trip hazards, and safety concerns, then recommends improvements. The assessment is a separate service from the modifications themselves — it\'s ordered independently through the Home &amp; Bathroom Safety category.</div>'+
     '</div>'+
-    '<div class="infonote" style="margin-top:14px;">'+ICON_INFO+'<span>The In-Home Safety Assessment (Service ID 32716) appears in the same category as the installation services but is a distinct, one-per-year benefit. It does not count against the member\'s Home Modification dollar maximum.</span></div>';
+    '<div class="infonote" style="margin-top:14px;">'+ICON_INFO+'<span>The In-Home Safety Assessment (Service ID 32716) appears in the same category as the installation services and is limited to one per year.</span></div>';
 }
 
 function renderEgwp(wrap){

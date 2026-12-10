@@ -296,8 +296,8 @@ var SCREENS = [
     sub:"Here’s your member’s landing page. The Overview panel holds their key details, and Recent Activity on the right keeps you posted on what’s changed. Click into either one for a closer look.",
     visual:'shot', img:'assets/img/landing_top.png', url:'scanbenefits.thehelperbees.com/member/SCN2027-4851', wide:true, vhCap:31, imgAspect:0.4127,
     zooms:[
-      {key:'overview', img:'assets/img/overview_zoom.png', label:'Overview', left:0.88, top:31.3, width:60, height:35.0, tagLeft:0.88, tagTop:28.0, zoomAu:'screen2_overview.mp3'},
-      {key:'recent', img:'assets/img/recent_zoom.png', label:'Recent Activity', left:63.0, top:31.2, width:35, height:35, tagLeft:63.0, tagTop:28.0, zoomAu:'screen2_recent.mp3'}
+      {key:'overview', img:'assets/img/overview_zoom.png', label:'Overview', left:1.7, top:19.6, width:69.5, height:29.6, tagLeft:1.7, tagTop:13.5},
+      {key:'recent', img:'assets/img/recent_zoom.png', label:'Recent Activity', left:72.9, top:19.6, width:22.4, height:45.0, tagLeft:72.9, tagTop:13.5}
     ],
     caption:"Tap Overview or Recent Activity above to see them enlarged.",
     requireZooms:['overview','recent'],
@@ -308,19 +308,19 @@ var SCREENS = [
     h:"Benefit tiles tell you what this member has",
     sub:"Below Overview, you’ll see the member’s Benefit tiles — showing what benefits this member is eligible for. SCAN members see different tiles depending on their plan. This member is on a Connections LTC plan (H0976-001), so their tiles show AT Home Support LTSS and LTSS Monthly Meals. A member on an I-SNP/Embrace plan would see an At Home Support tile instead.",
     visual:'tiles',
-    url:'scanbenefits.thehelperbees.com/member/SCN2027-4851', vhCap:31, imgAspect:0.5556,
+    url:'scanbenefits.thehelperbees.com/member/SCN2027-4851', vhCap:34, imgAspect:0.608,
     tiles:[
-      {key:'ltss', img:'assets/img/benefit_ltss.png', label:'AT Home Support LTSS', left:0.8, top:63, width:24, height:15},
-      {key:'meals', img:'assets/img/benefit_meals.png', label:'LTSS Monthly Meals', left:26, top:63, width:24, height:15}
+      {key:'ltss', img:'assets/img/benefit_ltss.png', label:'AT Home Support LTSS', left:2.2, top:42.5, width:14, height:13},
+      {key:'meals', img:'assets/img/benefit_meals.png', label:'LTSS Monthly Meals', left:2.2, top:42.5, width:14, height:13}
     ],
-    caption:"Tap either tile above to switch between benefits, or use the enlarge button to compare them up close.",
+    caption:"These are two example members: one with an AT Home Support LTSS tile, one with LTSS Monthly Meals. Tap the tile above to switch between them.",
     au:'screen3.mp3' },
 
   { t:'step', n:4, of:6,
-    kicker:"Plan code",
+    kicker:"Step 4",
     h:"Reading the plan code",
     sub:"The plan code tells you which SCAN plan this member is enrolled in. Look at the authorization row for this member — it shows <b>2027H0976001LALF</b>. Here’s how to read it:<br><br>• <b>H0976-001</b> is a Connections plan<br>• The <b>‘LF’ suffix</b> means LTC — this member has LTSS benefits<br>• An <b>‘AF’ suffix</b> would mean ABD (standard), without the LTSS tier<br><br>The plan code matters because it determines which benefits appear, what the service limits are, and whether LTSS rules apply. You’ll see it in the authorization row on every member’s profile.",
-    visual:'shot', img:'assets/img/auth_row.png', url:'scanbenefits.thehelperbees.com/member/SCN2027-4851', wide:true, vhCap:28, imgAspect:0.5556,
+    visual:'shot', img:'assets/img/auth_row.png', url:'scanbenefits.thehelperbees.com/member/SCN2027-4851', wide:true, vhCap:28, imgAspect:0.1037,
     au:'screen4_plancode.mp3' },
 
   { t:'findmember', n:5, of:6, au:'practice_search.mp3', auYes:'practice_search_yes.mp3', auNo:'practice_search_no.mp3' },
@@ -519,12 +519,15 @@ function tilesVisual(s){
     if(img){ img.style.opacity='0'; setTimeout(function(){ if(img){ img.src=t.img; img.style.opacity='1'; } }, 140); }
   }
   expandBtn.onclick=function(){ openTileZoom(s.tiles, answered['tile3']||s.tiles[0].key, switchTile); };
-  s.tiles.forEach(function(t){
-    var hit = el('div','tile-hit');
-    hit.style.left=t.left+'%'; hit.style.top=t.top+'%'; hit.style.width=t.width+'%'; hit.style.height=t.height+'%';
-    hit.onclick=function(){ switchTile(t); };
-    body.appendChild(hit);
-  });
+  var t0 = s.tiles[0];
+  var hit = el('div','tile-hit');
+  hit.style.left=t0.left+'%'; hit.style.top=t0.top+'%'; hit.style.width=t0.width+'%'; hit.style.height=t0.height+'%';
+  hit.onclick=function(){
+    var cur = answered['tile3'] || s.tiles[0].key;
+    var nxt = s.tiles.filter(function(x){ return x.key!==cur; })[0] || s.tiles[0];
+    switchTile(nxt);
+  };
+  body.appendChild(hit);
   return b;
 }
 
@@ -592,7 +595,7 @@ function render(){
     var fm = answered['fm'] || {fn:'', ln:'', dob:'', searched:false, found:false, selected:false};
     var htmlFm =
       '<div class="wrap">'+
-      '<div class="eyebrow"><span class="dot"></span>Your turn</div>'+
+      '<div class="eyebrow"><span class="dot"></span>Step 5</div>'+
       '<h1 class="hl">Find a member</h1>'+
       '<p class="sub">A member calls in, but they don’t have their member number handy. Use the Advanced Search fields below to look them up — enter the first name, last name, and date of birth for <b>'+MEMBER.first+' '+MEMBER.last+'</b>, born <b>March 15th, 1952</b>.</p>'+
       '<div class="browser wide">'+
@@ -701,7 +704,7 @@ function render(){
     var vmPicked = answered['verifymember'];
     var htmlVm =
       '<div class="wrap">'+
-      '<div class="eyebrow"><span class="dot"></span>One more check</div>'+
+      '<div class="eyebrow"><span class="dot"></span>Step 6</div>'+
       '<h1 class="hl">Verify member benefit details</h1>'+
       '<p class="sub">Take a look at the member’s AT Home Support LTSS authorization.</p>'+
       '<div class="browser wide">'+
