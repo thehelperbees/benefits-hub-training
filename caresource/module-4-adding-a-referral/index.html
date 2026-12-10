@@ -365,7 +365,7 @@ var SCREENS = [
   { t:'step', n:3, of:4,
     kicker:"Step 3",
     h:"Set your quantity and add to cart",
-    sub:"Confirm your quantity, then select Add to Cart. For CareSource, quantity 1 is the member's full monthly allotment of 4 hours, entered as one referral per month.",
+    sub:"Confirm your quantity, then select Add to Cart. For CareSource, quantity 1 is the member's full monthly allotment of 4 hours, which is the member's monthly 4 hours. Create the first referral once; after it's in the system, monthly referrals are generated automatically.",
     render:'step3',
     au:'09_step3.mp3', auAdded:'10_step3_added.mp3' },
 
@@ -597,7 +597,7 @@ function renderStep2(vwrap){
     '<div class="pm-cards">'+
       '<div class="pm-card"><h4>Authorization Information</h4>'+
       '<table class="pm-table"><tr><th>Auth ID</th><th>Client Program</th><th>Plan Code</th><th>Plan Option</th><th>Status</th><th>Expires</th></tr>'+
-      '<tr><td>'+B().auth+'</td><td>'+B().tile+'</td><td>–</td><td>–</td><td>New</td><td>12/31/2027</td></tr></table></div>'+
+      '<tr><td>'+B().auth+'</td><td>'+B().tile+'</td><td>–</td><td>–</td><td>Active</td><td>12/31/2027</td></tr></table></div>'+
       '<div class="pm-card"><h4>Benefit Summary</h4><div class="pm-stats">'+
       '<div class="pm-stat orange"><b>'+B().allow+'</b><span>Plan Allow.</span></div>'+
       '<div class="pm-stat green"><b>0</b><span>Used</span></div>'+
