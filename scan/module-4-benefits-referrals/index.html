@@ -285,7 +285,7 @@ var SCREENS = [
   { t:'step', n:6, of:8,
     kicker:'Annual Benefit',
     h:'One Assessment Per Year',
-    say:'Every SCAN member with a Home Modification benefit is eligible for one In-Home Safety Assessment per year at no cost. It appears in the Home & Bathroom Safety category as a 150-point service. A qualified professional evaluates the home for risks and recommends safety improvements.',
+    say:'SCAN has a separate In-Home Safety Assessment benefit, limited to one per year. Do not confuse it with the assessment you order in the Home Modification catalog. That catalog service appears in the Home & Bathroom Safety category as a 150-point service, and it draws from the member’s Home Modification balance, against the $1,300 or $2,000 annual cap. A qualified professional evaluates the home for risks and recommends safety improvements.',
     visual:'ihsa',
     au:'08_ihsa.mp3' },
 
@@ -537,13 +537,13 @@ function renderIhsa(wrap){
     '<div class="pm-card" style="max-width:500px;">'+
       '<h4>In-Home Safety Assessment</h4>'+
       '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:13px;margin-top:8px;">'+
-        '<div><span style="color:#888;font-size:11px;display:block;">Frequency</span><b>1 per year</b></div>'+
+        '<div><span style="color:#888;font-size:11px;display:block;">Standalone benefit</span><b>1 per year</b></div>'+
         '<div><span style="color:#888;font-size:11px;display:block;">Points</span><b>150</b></div>'+
-        '<div><span style="color:#888;font-size:11px;display:block;">Cost to member</span><b>$0</b></div>'+
+        '<div><span style="color:#888;font-size:11px;display:block;">Draws from</span><b>Home Mod cap</b></div>'+
       '</div>'+
       '<div style="margin-top:12px;font-size:13px;line-height:1.5;color:#3C5A4D;">A qualified professional evaluates the home for fall risks, trip hazards, and safety concerns, then recommends improvements. The assessment is a separate service from the modifications themselves — it\'s ordered independently through the Home &amp; Bathroom Safety category.</div>'+
     '</div>'+
-    '<div class="infonote" style="margin-top:14px;">'+ICON_INFO+'<span>The In-Home Safety Assessment (Service ID 32716) appears in the same category as the installation services and is limited to one per year.</span></div>';
+    '<div class="infonote" style="margin-top:14px;">'+ICON_INFO+'<span>The In-Home Safety Assessment (Service ID 32716) is the catalog service. It appears in the same category as the installation services and uses the Home Modification wallet cap. The separate standalone In-Home Safety Assessment benefit is limited to one per year.</span></div>';
 }
 
 function renderEgwp(wrap){
