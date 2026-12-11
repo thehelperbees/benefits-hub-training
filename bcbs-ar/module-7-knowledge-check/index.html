@@ -671,7 +671,7 @@ var SCREENS = [
       {label:"Can't tell from this tile", correct:false},
       {label:"10", correct:false}
     ],
-    explain:"Remaining shows what's left to use — here the full 20.00 allowance hasn't been touched yet, since Used and Pending are both 0.00. The Initial IHS Assessment tile beside it is a separate one-point benefit and does not draw from these 20 hours. And the 20 hours are the member's one allotment for the benefit year — another discharge in the same year does not add more."},
+    explain:"Remaining shows what's left to use — here the full 20.00 allowance hasn't been touched yet, since Used and Pending are both 0.00. The Initial IHS Assessment tile beside it has no points or balance and does not draw from these 20 hours. And the 20 hours are the member's one allotment for the benefit year — another discharge in the same year does not add more."},
 
   { t:'quiz', qtype:'mc', graded:true, stepLabel:'Question 2 of 8',
     eyebrow:'Creating and Submitting a Referral', visual:'quantity',
@@ -1162,10 +1162,10 @@ function renderChapterCompleted(vwrap){
   var encVisible = !!story.encVisible, encViewed=!!story.encViewed;
   var hotEnc = !encViewed;
   var encPanel = encVisible ? '<div class="pm-revealpanel"><h6>Encounter details</h6><div class="pm-dl">'+
-    '<div><span>Provider Contacted</span><b>9/18/2026</b></div>'+
+    '<div><span>Provider Contacted</span><b>12/17/2026</b></div>'+
     '<div><span>Response</span><b>Confirmed, will schedule</b></div>'+
-    '<div><span>Service Scheduled</span><b>9/20/2026</b></div>'+
-    '<div><span>Service Completed</span><b>9/20/2026</b></div>'+
+    '<div><span>Service Scheduled</span><b>12/19/2026</b></div>'+
+    '<div><span>Service Completed</span><b>12/19/2026</b></div>'+
     '</div>'+
     /* Real Post Discharge service tasks — same fields Understanding Benefits,
        Balances, Referrals, and Notes shows for this exact service's completed
@@ -1558,7 +1558,7 @@ function quizVisual(key){
     var encPanelQ6 = '<div class="pm-fieldblock"><span class="pm-fieldblock-label">Encounter</span><b style="font-size:11.5px;display:block;margin-bottom:4px;">View encounter details</b>'+
       '<div class="pm-revealpanel pm-focus-ring"><h6>Encounter details</h6>'+
       '<div class="pm-dl"><div><span>Allowed</span><b>1</b></div><div><span>Used</span><b>0</b></div><div><span>Remaining</span><b>1</b></div></div>'+
-      '<div class="pm-dl" style="margin-top:6px;"><div><span>Provider Contacted</span><b>8/1/2026</b></div><div><span>Response</span><b>Confirmed, will schedule</b></div></div>'+
+      '<div class="pm-dl" style="margin-top:6px;"><div><span>Provider Contacted</span><b>12/14/2026</b></div><div><span>Response</span><b>Confirmed, will schedule</b></div></div>'+
       '</div></div>';
     var inner = '<div class="pm-fieldblock"><span class="pm-fieldblock-label">Status</span><span class="pm-badge-status"><i></i>Completed</span></div>'+
       storyProviderUnlockedSettled() + quizFixedNoteBlock() + encPanelQ6;

@@ -294,25 +294,25 @@ var SCREENS = [
   { t:'step', n:3, of:5,
     kicker:"Step 3",
     h:"The benefit tile & authorizations",
-    sub:"Below Overview, you'll see the member's Benefits section. BCBS AR members have two tiles: Post Discharge Support, which covers both Post-Discharge and Virtual Companion services, and Initial IHS Assessment, a separate one-point benefit. Select a tile to see its authorization details and referral history.",
+    sub:"Below Overview, you'll see the member's Benefits section. BCBS AR members have a Post Discharge Support tile, which covers both Post-Discharge and Virtual Companion services. Once the Helper Bees team creates an assessment referral, an Initial IHS Assessment tile appears too — this member has both. Select a tile to see its details and referral history.",
     visual:'shot', img:'assets/img/benefit-tile.png',
-    url:'bcbs-arbenefits.thehelperbees.com/member/Test123UAT3', wide:true, vhCap:44, imgAspect:0.3619,
+    url:'bcbs-arbenefits.thehelperbees.com/member/Test123UAT3', wide:true, vhCap:44, imgAspect:0.355,
     zooms:[
-      {key:'assess', img:'assets/img/benefit-tile-assessment.png', label:'Initial IHS Assessment', left:21.3, top:15, width:18.6, height:24.6, tagLeft:21.3, tagTop:7.5}
+      {key:'assess', img:'assets/img/benefit-tile-assessment.png', label:'Initial IHS Assessment', left:21, top:14, width:18.8, height:25.4, tagLeft:21, tagTop:6.5}
     ],
-    caption:"Tap Initial IHS Assessment above to compare its authorization, or use the enlarge button to look closer.",
+    caption:"Tap Initial IHS Assessment above to see its details — its point fields show dashes because it's view-only for you. Or use the enlarge button to look closer.",
     au:'07_step3.mp3' },
 
   { t:'findmember', n:4, of:5, au:'08_practice_search.mp3', auYes:'09_practice_search_yes.mp3', auNo:'10_practice_search_no.mp3' },
 
   { t:'verifymember', n:5, of:5, au:'11_practice_verify.mp3',
     opts:[
-      {label:'9/17/2026', correct:false},
-      {label:'12/31/2026', correct:true},
+      {label:'12/10/2026', correct:false},
+      {label:'12/31/2027', correct:true},
       {label:'8/9/1955', correct:false},
-      {label:'12/31/2025', correct:false}
+      {label:'12/31/2026', correct:false}
     ],
-    explain:"This Post Discharge Support benefit expires 12/31/2026 — that's the Expires field on the tile, separate from the Effective date (9/17/2026)." },
+    explain:"This Post Discharge Support benefit expires 12/31/2027 — that's the Expires field on the tile, separate from the Effective date (12/10/2026)." },
 
   { t:'outro', au:'12_outro.mp3' }
 ];
@@ -692,8 +692,8 @@ function render(){
           '</div>'+
           '<div class="mock-result" style="margin-top:14px;"><div class="mock-result-name">Authorizations for Post Discharge Support</div>'+
             '<div class="mock-result-grid" style="margin-top:10px;">'+
-              '<div><span>Effective</span><b>9/17/2026</b></div>'+
-              '<div><span>Expires</span><b>12/31/2026</b></div>'+
+              '<div><span>Effective</span><b>12/10/2026</b></div>'+
+              '<div><span>Expires</span><b>12/31/2027</b></div>'+
               '<div><span>Plan Code/Option</span><b>-</b></div>'+
               '<div><span>Plan Allowance</span><b>20.00</b></div>'+
               '<div><span>Used</span><b>0.00</b></div>'+

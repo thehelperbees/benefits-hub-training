@@ -509,7 +509,7 @@ var SCREENS = [
 
   { t:'assessment', n:7, of:7, au:'20_assessment.mp3',
     h:'Check the Initial IHS Assessment',
-    sub:'Members also have an Initial IHS Assessment tile. Select it to see how it differs from Post Discharge Support.' },
+    sub:'Once the Helper Bees team creates an assessment referral, an Initial IHS Assessment tile appears on the member page. Select it to see how it differs from Post Discharge Support.' },
 
   { t:'review', render:'review', au:'18_review.mp3',
     h:'Here\'s the full referral again',
@@ -710,7 +710,7 @@ function renderCard(vwrap, mode){
     '<div class="pm-dl" style="margin-top:14px;">'+
     '<div><span>Provider ID</span><b>333'+ICON_COPY+'</b></div>'+
     '<div><span>Plan Code/Option</span><b>-</b></div>'+
-    '<div><span>Effective Period</span><b>9/16/2026 – 12/31/2026</b></div>'+
+    '<div><span>Effective Period</span><b>12/15/2026 – 12/31/2027</b></div>'+
     '<div><span>Service Address</span><b>123 HONEY STREET, OKLAHOMA CITY, OK, 73160</b></div>'+
     '</div>'+
     (readOnly?'':infoToggle('plan', 'What do these fields mean?', '<b>Plan Code/Option</b> identifies which benefit plan and coverage option this referral falls under. <b>Effective Period</b> is the date range this authorization is valid — referrals outside this window won\'t be covered.'));
@@ -802,7 +802,7 @@ function renderCard(vwrap, mode){
   /* View Notes modal */
   var notesModalHtml = '';
   if(notesModalOpen){
-    var notesRows = '<tr><td>Visit Scheduled Within 1 Week</td><td>Spoke with the member to confirm availability for their Post Discharge visit; caregiver will call 24 hours ahead to confirm the schedule.</td><td>Training Admin</td><td>9/15/2026</td></tr>';
+    var notesRows = '<tr><td>Visit Scheduled Within 1 Week</td><td>Spoke with the member to confirm availability for their Post Discharge visit; caregiver will call 24 hours ahead to confirm the schedule.</td><td>Training Admin</td><td>12/14/2026</td></tr>';
     if(noteDone) notesRows += '<tr><td>'+noteType+'</td><td>'+noteText+'</td><td>You</td><td>Just now</td></tr>';
     notesModalHtml = '<div class="pm-modal-overlay"><div class="pm-modal wide"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;"><h5 style="margin:0;">Referral Notes ('+(noteDone?2:1)+')</h5><button class="pm-modal-x" id="pmNotesModalClose">&times;</button></div>'+
       '<table class="pm-notestable"><tr><th>Type</th><th>Note</th><th>Created By</th><th>Created</th></tr>'+notesRows+'</table>'+
@@ -812,7 +812,7 @@ function renderCard(vwrap, mode){
   /* View Documents reveal */
   var docsPanelHtml = docsVisible
     ? '<div class="pm-revealpanel" style="margin-top:10px;"><h6>Documents (1)</h6>'+
-      '<div class="pm-docitem"><span class="pm-docicon">'+ICON_DOC+'</span><div><b>Invoice_58821.pdf</b><span>Uploaded by Test Provider on 9/17/2026</span></div></div>'+
+      '<div class="pm-docitem"><span class="pm-docicon">'+ICON_DOC+'</span><div><b>Invoice_58821.pdf</b><span>Uploaded by Test Provider on 12/16/2026</span></div></div>'+
       '<div class="infonote" style="margin-top:10px;">'+ICON_INFO+'<span>Documents show up here once a provider attaches them — usually a receipt or invoice submitted along with their encounter.</span></div>'+
       '</div>'
     : '';
@@ -849,11 +849,11 @@ function renderCard(vwrap, mode){
   var hotEnc = isFocused && mode==='encounters' && !encViewed;
   var encRowHtml = readOnly
     ? '<table class="pm-enctable"><tr><th>ID</th><th>Status</th><th>Date</th><th>Rendering Provider</th><th>Created By</th><th>Modified By</th><th></th></tr>'+
-      '<tr><td>4</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>9/16/2026</td><td>Test Provider<br>#333'+ICON_COPY+'</td><td>Training Admin</td><td>Training Admin</td>'+
+      '<tr><td>4</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>12/15/2026</td><td>Test Provider<br>#333'+ICON_COPY+'</td><td>Training Admin</td><td>Training Admin</td>'+
       '<td><span class="pm-expand-circle">'+ICON_CHEVRON+'</span></td></tr>'+
       '</table>'
     : '<table class="pm-enctable"><tr><th>ID</th><th>Status</th><th>Date</th><th>Rendering Provider</th><th>Created By</th><th>Modified By</th><th></th></tr>'+
-      '<tr class="'+(hotEnc?'pm-row-hot':'')+'"><td>4</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>9/16/2026</td><td>Test Provider<br>#333'+ICON_COPY+'</td><td>Training Admin</td><td>Training Admin</td>'+
+      '<tr class="'+(hotEnc?'pm-row-hot':'')+'"><td>4</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>12/15/2026</td><td>Test Provider<br>#333'+ICON_COPY+'</td><td>Training Admin</td><td>Training Admin</td>'+
       '<td><button class="pm-enctrigger'+(hotEnc?' pm-hot':'')+'" id="pmEncExpandBtn" style="position:relative;"><span class="pm-expand-circle'+(encVisible?' open':'')+'">'+ICON_CHEVRON+'</span>'+
       '<span class="pm-reveal-pill mini'+(encViewed?' done':'')+'">'+(encViewed?'Viewed':'Select to reveal')+'</span>'+(hotEnc?hotTag('Click to reveal'):'')+'</button></td></tr>'+
       '</table>' + taskHtml;
@@ -864,9 +864,9 @@ function renderCard(vwrap, mode){
     '</div>'+
     (readOnly?'':infoToggle('encsummary', 'What do Allowed / Used / Remaining mean?', '<b>Allowed</b> is the total units authorized for this referral. <b>Used</b> is how many have been billed so far. <b>Remaining</b> is what\'s left before the authorization runs out — once it hits zero, a new referral or authorization is needed.')) +
     '<div class="pm-dl" style="margin-top:14px;">'+
-    '<div><span>Date Received</span><b>9/16/2026</b></div>'+
-    '<div><span>Date Assigned</span><b>9/16/2026</b></div>'+
-    '<div><span>Date Accepted</span><b>9/16/2026</b></div>'+
+    '<div><span>Date Received</span><b>12/15/2026</b></div>'+
+    '<div><span>Date Assigned</span><b>12/15/2026</b></div>'+
+    '<div><span>Date Accepted</span><b>12/15/2026</b></div>'+
     '<div><span>Date Declined</span><b>N/A</b></div>'+
     '</div>'+
     (readOnly?'':infoToggle('keydates', 'What do these Key Dates mean?', '<b>Date Received</b> is when the referral came in. <b>Date Assigned</b> is when a provider was matched to it. <b>Date Accepted</b> is when that provider confirmed. <b>Date Declined</b> only shows a date if a provider turned the referral down.'));
@@ -903,7 +903,7 @@ function renderCard(vwrap, mode){
   var topRowHtml = !showTopRow ? '' : (
     '<div class="pm-section-title" style="margin-top:0;">Referrals for Post Discharge Support</div>'+
     '<table class="pm-reftable" style="margin-bottom:0;"><tr><th>Received</th><th>Status</th><th>Service</th><th>Provider</th><th>Notes</th><th>Encounters</th><th>Points Used</th><th>Action</th></tr>'+
-    '<tr><td>9/16/2026</td><td><span class="pm-badge-status"><i></i>Accepted By Provider</span></td>'+
+    '<tr><td>12/15/2026</td><td><span class="pm-badge-status"><i></i>Accepted By Provider</span></td>'+
     '<td>Post Discharge</td><td>Test Provider<br>#333'+ICON_COPY+'</td><td>'+(noteDone?1:0)+'</td><td>1</td><td>2.00</td>'+
     '<td><div class="pm-expand-circle open">'+ICON_CHEVRON+'</div></td></tr></table>');
 
@@ -1148,7 +1148,7 @@ function allReviewCheckAnswered(){
 }
 
 
-/* ---------- Initial IHS Assessment tile (separate one-point benefit) ---------- */
+/* ---------- Initial IHS Assessment tile (admin-style, no points) ---------- */
 var ASSESS_TASKS = [
   {t:'Assessment completed with member', done:true, req:true},
   {t:'Member needs help with personal care (bathing, dressing, toileting)'},
@@ -1183,22 +1183,24 @@ function renderAssessment(vwrap){
       '</div>' : '';
     detail =
       '<div class="pm-authblock"><h4>Authorizations for Initial IHS Assessment</h4><div class="pm-authrow">'+
-        '<div><span>Effective</span><b>9/16/2026</b></div><div><span>Expires</span><b>12/31/2026</b></div>'+
-        '<div><span>Plan Code / Option</span><b>-</b></div><div><span>Plan Allowance</span><b>1.00</b></div>'+
-        '<div><span>Used</span><b>1.00</b></div><div><span>Pending</span><b>0.00</b></div><div><span>Remaining</span><b>0.00</b></div>'+
+        '<div><span>Effective</span><b>12/10/2026</b></div><div><span>Expires</span><b>12/31/2027</b></div>'+
+        '<div><span>Plan Code / Option</span><b>-</b></div><div><span>Plan Allowance</span><b>-</b></div>'+
+        '<div><span>Used</span><b>-</b></div><div><span>Pending</span><b>-</b></div><div><span>Remaining</span><b>-</b></div>'+
       '</div></div>'+
       '<div class="pm-section-title">Referrals for Initial IHS Assessment</div>'+
       '<table class="pm-reftable" style="margin-bottom:0;"><tr><th>Received</th><th>Status</th><th>Service</th><th>Provider</th><th>Notes</th><th>Encounters</th><th>Points Used</th></tr>'+
-      '<tr><td>9/16/2026</td><td><span class="pm-badge-status"><i></i>Accepted By Provider</span></td><td>Initial In home Support assessment</td><td>Test Provider<br>#333'+ICON_COPY+'</td><td>0</td><td>1</td><td>1.00</td></tr></table>'+
-      '<div class="infonote" style="margin-top:12px;">'+ICON_INFO+'<span>This tile has its own single point, separate from the 20 post-discharge hours. Once the assessment is completed that point is used, so Used 1.00 and Remaining 0.00 is expected — nothing is wrong. The Helper Bees team creates the assessment referral and assigns the provider; you only create the post-discharge referral.</span></div>'+
+      '<tr><td>12/15/2026</td><td><span class="pm-badge-status"><i></i>Accepted By Provider</span></td><td>Initial In home Support assessment</td><td>Test Provider<br>#333'+ICON_COPY+'</td><td>0</td><td>1</td><td>0.00</td></tr></table>'+
+      '<div class="infonote" style="margin-top:12px;">'+ICON_INFO+'<span>Plan Allowance, Used, Pending and Remaining all show a dash — this program has no points for you to add or track. You are only here to view the referral details. The tile only appears after the Helper Bees team creates the assessment referral and assigns the provider. You will see the referral here, and its encounter once the provider has completed the visit. You only create the post-discharge referral.</span></div>'+
       '<div class="pm-section-title">Encounters</div>'+
       '<table class="pm-enctable"><tr><th>ID</th><th>Status</th><th>Date</th><th>Rendering Provider</th><th>Created By</th><th>Modified By</th><th></th></tr>'+
-      '<tr class="'+(encOpen?'':'pm-row-hot')+'"><td>5</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>9/16/2026</td><td>Test Provider<br>#333'+ICON_COPY+'</td><td>Training Admin</td><td>Training Admin</td>'+
+      '<tr class="'+(encOpen?'':'pm-row-hot')+'"><td>5</td><td><span class="pm-badge-complete"><i></i>Completed</span></td><td>12/15/2026</td><td>Test Provider<br>#333'+ICON_COPY+'</td><td>Training Admin</td><td>Training Admin</td>'+
       '<td><button class="pm-enctrigger'+(encOpen?'':' pm-hot')+'" id="pmAssessEncBtn" style="position:relative;"><span class="pm-expand-circle'+(encOpen?' open':'')+'">'+ICON_CHEVRON+'</span>'+(encOpen?'':hotTag('Click to open'))+'</button></td></tr>'+
       '</table>' + tasksHtml;
   }
   var inner = topbar(0) + backrow('Test User 3','Member #: Test123UAT3') + tiles + detail;
-  vwrap.innerHTML=''; vwrap.appendChild(browserFrame('bcbs-arbenefits.thehelperbees.com/member/Test123UAT3', inner));
+  vwrap.innerHTML='';
+  if(!sel){ var fig=el('div','wrap wide'); fig.style.marginBottom='14px'; fig.innerHTML='<div style="font-size:13px;color:#3C5A4D;margin-bottom:6px;"><b>Before an assessment referral exists</b>, a member shows only Post Discharge Support:</div><img src="../assets/img/benefit-tile-no-assessment.png" alt="Member benefits showing only the Post Discharge Support tile" style="width:100%;max-width:640px;border:1px solid #e7ddc7;border-radius:10px;display:block;">'; vwrap.appendChild(fig); }
+  vwrap.appendChild(browserFrame('bcbs-arbenefits.thehelperbees.com/member/Test123UAT3', inner));
   vwrap.querySelector('#pmAssessTile').onclick=function(){
     if(!answered['as_selected']){ answered['as_selected']=true; render(); }
   };
@@ -1208,14 +1210,14 @@ function renderAssessment(vwrap){
   }; }
   if(sel && encOpen){
     var q = el('div','wrap wide'); q.style.marginTop='14px'; vwrap.appendChild(q);
-    renderReviewQ(q, "This member's Initial IHS Assessment tile shows Used 1.00 and Remaining 0.00. What does that tell you?",
+    renderReviewQ(q, "A member's Initial IHS Assessment tile shows a referral and an encounter, but no point balance. What does that tell you?",
       [
         {label:"Something is wrong — open a support ticket.", correct:false},
-        {label:"The assessment was completed and its single point is used, which is expected.", correct:true},
+        {label:"The assessment doesn't use points, so no balance is expected. The Helper Bees team created the referral and you can follow its encounter.", correct:true},
         {label:"The member has used up their 20 post-discharge hours.", correct:false},
         {label:"The authorization has expired.", correct:false}
       ],
-      "The assessment is its own one-point benefit, separate from the 20 post-discharge hours. Once it is completed the point is used, so zero remaining is the normal end state.",
+      "The assessment is an admin-style program with no points or balance, and it is separate from the 20 post-discharge hours. The Helper Bees team creates the assessment referral, and you can view the referral and its encounter here.",
       'as_q', false);
   }
 }
