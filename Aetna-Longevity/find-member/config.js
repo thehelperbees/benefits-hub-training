@@ -1,0 +1,91 @@
+/* Finding and reviewing a member: member TEST-1003 (one Companion Care tile, with an open referral).
+   Advanced Search is taught in text because the mock has no such screen.
+   `say` = narration script, `sub` = on-screen caption. */
+(function () {
+  var MID = 'TEST-1003', CC = 'CC40';
+  function S(H) { return H.TM.S; }
+  function memberPage(H, tile) {
+    H.TM.closeDialog();
+    if (!(S(H).route.name === 'member' && S(H).route.id === MID)) { H.TM.reset(); H.openMember(MID); }
+    if (tile) H.selectTile(MID, tile); else { delete S(H).tile[MID]; S(H).expanded = null; H.TM.render(); }
+  }
+  function byText(sel, rx) { return function (H, doc) { return Array.prototype.slice.call(doc.querySelectorAll(sel)).filter(function (e) { return rx.test(e.textContent.trim()); })[0] || null; }; }
+  function card(sel, rx) { return function (H, doc) { var e = byText(sel, rx)(H, doc); return e ? (e.closest('.card') || e.parentElement) : null; }; }
+
+  window.GUIDE_CONFIG = {
+    engine: '../engine/bh-mock.html',
+    logo: '../assets/img/bee-icon.png',
+    finishHref: '../Begin-Training.html',
+    scenarios: [],
+
+    cover: {
+      badge: 'Benefits Hub',
+      title: 'Finding and Reviewing a Member',
+      sub: 'Everything starts with the member. In this module you will search for a member, read their landing page, and read their Companion Care authorization on the real Benefits Hub screens.',
+      meta: [['~6 minutes', 'self-paced'], ['Companion Care', 'one benefit tile']],
+      au: 'fm_00_cover.mp3',
+      say: 'Everything in Benefits Hub starts with the member. Whether you\'re creating a referral or checking on one, the first thing you\'ll do is find the right person, and make sure you\'re looking at the right benefit. In this short module, you\'ll search for a member, read their landing page, and read their Companion Care authorization. We\'ll use a training member, so nothing here is real.'
+    },
+
+    steps: [
+      { id: 'advanced', au: 'fm_01_advanced.mp3', info: true,
+        h: 'Search by Aetna Member ID',
+        sub: 'The fastest way to find a member is the <b>Aetna Member ID</b>. No ID handy? Use <b>Advanced Search</b> instead: first name, last name, and date of birth. <b>All three are required.</b> Case managers can\'t search by just one or two of them.',
+        say: 'There are two ways to find a member. The fastest is by Aetna Member ID, so if you have it, use it. If you don\'t, there\'s Advanced Search, where you enter the member\'s first name, last name, and date of birth. All three are required, so you can\'t search with just a name or just a birthday. That keeps the results specific, so you land on the right person.',
+        enter: function (H) { H.TM.closeDialog(); H.TM.reset(); H.TM.go({ name: 'home' }); },
+        target: '#searchForm', tag: 'Search by Aetna Member ID' },
+
+      { id: 'search', au: 'fm_02_search.mp3',
+        h: 'Find the member',
+        sub: 'Type the training member\'s Aetna Member ID, <b>TEST-1003</b>, in the search box and press Enter.',
+        say: 'Let\'s try it. Click the search box, type the Aetna Member ID, test dash one zero zero three, and press Enter. This is a training member, so go ahead.',
+        enter: function (H) { H.TM.closeDialog(); H.TM.reset(); H.TM.go({ name: 'home' }); },
+        target: '#memberSearch', tag: 'Type TEST-1003',
+        done: function (H) { var r = H.route(); return r.name === 'member' && r.id === MID; } },
+
+      { id: 'overview', au: 'fm_03_overview.mp3', info: true,
+        h: 'Read the Overview',
+        sub: 'The <b>Overview</b> holds the member\'s key details: full name, date of birth, address, phone, email, and preferred language. Check here first.',
+        say: 'This is the member\'s landing page. The top card, called Overview, holds their key details: name, date of birth, address, phone, email, and preferred language. Make it a habit to glance here first. Confirming you have the right person before you touch a referral saves a lot of trouble later.',
+        enter: function (H) { memberPage(H, null); },
+        target: card('.card h2', /^Overview$/), tag: 'Overview' },
+
+      { id: 'recent', au: 'fm_04_recent.mp3', info: true,
+        h: 'Check Recent Activity',
+        sub: '<b>Recent Activity</b>, on the right, keeps you posted on what has changed on the account, such as the last authorization update and recent referrals.',
+        say: 'On the right is Recent Activity. Think of it as the what\'s-changed section of the account. It shows things like the last time an authorization was updated and the most recent referrals. It\'s a quick way to see whether anything new has happened before you dig into a benefit.',
+        enter: function (H) { memberPage(H, null); },
+        target: card('.t', /Recent Activity/), tag: 'Recent Activity' },
+
+      { id: 'tiles', au: 'fm_05_tiles.mp3', info: true,
+        h: 'See the benefit tile',
+        sub: 'Each <b>tile</b> is one benefit the member is eligible for. This member has one: <b>Companion Care</b>. Select the tile to open that benefit\'s authorization and referrals.',
+        say: 'Now the heart of this page: the benefit tile. Each tile is one benefit this member is eligible for. This member has one, Companion Care. As a case manager, you\'ll refer members for Companion Care, so this is the tile you\'ll open whenever you create or review a referral.',
+        enter: function (H) { memberPage(H, null); },
+        target: function (H, doc) { var t = doc.querySelector('.tile'); return t ? t.parentElement : null; }, tag: 'Benefit tile' },
+
+      { id: 'tile-cc', au: 'fm_06_tilecc.mp3',
+        h: 'Open the Companion Care tile',
+        sub: 'Select the <b>Companion Care</b> tile to see its authorization.',
+        say: 'Let\'s open it. Click the Companion Care tile. When you select a tile, everything below it changes to show that benefit\'s authorization and its referrals.',
+        enter: function (H) { memberPage(H, null); },
+        target: '.tile[title="Companion Care"]', tag: 'Select this benefit',
+        done: function (H) { return S(H).tile[MID] === H.authId(MID, CC); } },
+
+      { id: 'auth', au: 'fm_07_auth.mp3', info: true,
+        h: 'Read the authorization',
+        sub: 'The authorization shows <b>Plan Allowance</b> (40), <b>Used</b> (12), <b>Pending</b> (28), and <b>Remaining</b> (0) hours. <b>Pending</b> counts hours already reserved by open referrals. The authorization\'s dates run through 12/31. That is <b>not</b> when a referral expires: each referral has its own expiration, shown on the referral. For Companion Care, it is the end of the quarter.',
+        say: 'Here\'s the authorization, which works like the member\'s balance for this benefit. Four numbers matter. Plan allowance is the total hours. Used is what\'s been used so far. Pending is hours already set aside for open referrals. And remaining is what\'s left. In this example, forty hours are allowed, twelve are used, twenty-eight are pending, and none are remaining. Pending trips people up. It doesn\'t mean a referral is waiting to be entered. It means hours are already reserved for referrals that exist. One more thing that\'s easy to mix up: the authorization\'s dates run through December thirty-first. That\'s not when a referral expires. Each referral has its own expiration date, which for Companion Care is the end of the quarter, and you\'ll see it on the referral itself, listed below.',
+        enter: function (H) { memberPage(H, CC); },
+        target: '.authrow', tag: 'Hours' }
+    ],
+
+    outro: {
+      eyebrow: 'All set',
+      title: 'You can find and review a member.',
+      sub: 'You searched for a member, read the landing page, and read their Companion Care authorization. Next you will create a Companion Care referral.',
+      au: 'fm_10_outro.mp3',
+      say: 'Now you can find a member, read their landing page, and read their Companion Care authorization. That\'s the foundation for everything else. Next, you\'ll create a Companion Care referral.'
+    }
+  };
+})();
