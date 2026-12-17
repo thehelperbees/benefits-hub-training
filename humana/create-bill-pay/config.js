@@ -16,17 +16,17 @@
     cover: {
       badge: 'Benefits Hub',
       title: 'Create a Bill Pay Referral',
-      sub: 'C3A can pay a bill on a member\'s behalf. In this module you will create a General Supports for Living-Bill Pay referral for a training member, from searching for the member to checkout, on the real Benefits Hub screens.',
+      sub: 'C3A may be able to assist with certain approved expenses for a member. In this module you will create a General Supports for Living-Bill Pay referral for a training member, from searching for the member to checkout, on the real Benefits Hub screens.',
       meta: [["~14 minutes", "self-paced"], ["Points = amount", "Bill Pay"]],
       au: 'cb_00_cover.mp3',
-      say: 'C3A can pay a bill on a member\'s behalf. In this module, you\'ll create a bill pay referral for a training member, from finding the member to checkout, on the real Benefits Hub screens.'
+      say: 'C3A may be able to assist with certain approved expenses for a member. In this module, you\'ll create a bill pay referral for a training member, from finding the member to checkout, on the real Benefits Hub screens.'
     },
 
     steps: [
       { id: 'options', au: 'cb_01_options.mp3', info: true,
         h: 'Two ways to find a member',
-        sub: 'Most of the time you search with the <b>member number</b> in the search box. If you don\'t have it, select <b>Advanced Search</b> and enter the member\'s <b>First Name</b>, <b>Last Name</b> and <b>Date of Birth</b>. <b>All three are required.</b>',
-        say: 'There are two ways to find a member. Most of the time, you\'ll type the member number into the search box. If you don\'t have the member number, open Advanced Search instead. There, you enter the first name, last name, and date of birth. All three are required, so have them ready.',
+        sub: 'Search with the member\'s <b>H number</b> (the member number, which starts with H) in the search box. It is the best way to protect the member\'s personal information. Only if you don\'t have it, select <b>Advanced Search</b> and enter the member\'s <b>First Name</b>, <b>Last Name</b> and <b>Date of Birth</b>. <b>All three are required.</b>',
+        say: 'There are two ways to find a member. Always use the H number when you have it. Type it into the search box. It\'s the best way to protect the member\'s personal information. Only if you don\'t have the H number, open Advanced Search instead. There, you enter the first name, last name, and date of birth. All three are required, so have them ready.',
         enter: function (H) { filled(H); },
         target: '.advlink', tag: 'Search without a member number' },
 
@@ -55,18 +55,18 @@
 
       { id: 'auth', au: 'cb_05_auth.mp3',
         h: 'Check the authorization, then add a referral',
-        sub: 'The <b>Plan Allowance</b> is 500.00 points. <b>Used</b> and <b>Pending</b> show what has already been spent or is on its way, and <b>Remaining</b> is what is left. Select <b>Add Referral</b>.',
-        say: 'Below the tile is the authorization. The plan allowance is five hundred points. Used and pending show what has already been spent or is on its way, and remaining is what\'s left to use. Click Add Referral.',
+        sub: 'The <b>Plan Allowance</b> is 500.00 points. <b>Used</b> is what has already been spent, <b>Pending</b> is what is held for referrals in progress, and <b>Remaining</b> is what is left. Select <b>Add Referral</b>.',
+        say: 'Below the tile is the authorization. The plan allowance is five hundred points. Used is what has already been spent. Pending is what\'s being held for referrals in progress. And remaining is what\'s left to use. Click Add Referral.',
         enter: function (H) { K.ensureMember(H, true); },
         target: '[data-add-ref]', tag: 'Select Add Referral',
         done: function (H) { return H.route().name === 'add'; } },
 
       { id: 'address', au: 'cb_06_address.mp3', info: true,
         h: 'Confirm the service address',
-        sub: 'Check the address in <b>Available Services for Member Test9 in 33157</b>. <b>For bill pay, the service address must match the member\'s residential address on file with Humana.</b> If it doesn\'t, the member needs to contact Humana to update it; the change reaches Benefits Hub through the daily eligibility file, so allow about a day. <b>Once the referral is created, the address can\'t be edited.</b> If it\'s wrong, submit a Zendesk ticket to close the referral, then submit a new one.',
-        say: 'Before you choose the service, confirm the service address. For bill pay, this address must match the member\'s residential address on file with Humana. If it doesn\'t match, the member needs to contact Humana to update their address. The change reaches Benefits Hub through the daily eligibility file, so allow about a day. This matters, because once the referral is created, the address can\'t be edited. If it\'s wrong, you\'ll submit a Zendesk ticket to have the referral closed, and then submit a new one.',
+        sub: 'Check the address in <b>Available Services for Member Test9 in 33157</b>. <b>For bill pay, the service address must match the member\'s residential address on file with Humana.</b> If it doesn\'t, the member needs to contact Humana to update it; the change reaches Benefits Hub through the daily eligibility file, so allow about a day. <b>Once the referral is created, the address can\'t be edited.</b> If it\'s wrong, submit a Case Manager Request Form to close the referral, then submit a new one.',
+        say: 'Before you choose the service, confirm the service address. For bill pay, this address must match the member\'s residential address on file with Humana. If it doesn\'t match, the member needs to contact Humana to update their address. The change reaches Benefits Hub through the daily eligibility file, so allow about a day. This matters, because once the referral is created, the address can\'t be edited. If it\'s wrong, you\'ll submit a Case Manager Request Form to have the referral closed, and then submit a new one.',
         enter: function (H) { K.ensureAdd(H, false); },
-        target: '[data-addr]', tag: 'Match the address on file' },
+        target: '.svc-title', tag: 'Match the address on file' },
 
       { id: 'category', au: 'cb_07_category.mp3',
         h: 'Pick the service category',
@@ -170,8 +170,8 @@
 
       { id: 'balance', au: 'cb_20_balance.mp3', info: true,
         h: 'See how the points changed',
-        sub: '<b>Pending</b> now shows 150.00, and <b>Remaining</b> went down by the same amount. Pending means the points are ready for use after the referral entry.',
-        say: 'Now look at the authorization again. The points from the bill have moved to pending, and remaining went down by the same amount. Pending means those points are ready for use now that the referral has been entered.',
+        sub: '<b>Pending</b> now shows 150.00, and <b>Remaining</b> went down by the same amount. Pending means the points are being held against the benefit while the referral is in progress. They are not available for other referrals.',
+        say: 'Now look at the authorization again. The points from the bill have moved to pending, and remaining went down by the same amount. Pending means those points are being held against the benefit while the referral is in progress, so they can\'t be used for other referrals.',
         enter: function (H) { K.showRow(H); },
         target: '.authrow', tag: 'Points moved to Pending' }
     ],

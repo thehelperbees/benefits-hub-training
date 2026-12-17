@@ -1,4 +1,4 @@
-/* Managing C3A referrals. Member Test999 (Member Test9) has two seeded training referrals: #2385 Urinal (Completed, with one encounter and its service tasks)
+/* Managing C3A referrals. Member Test999 (Member Test9) has two seeded training referrals: #2385 Incontinence underwear for men (Completed, with one encounter and its service tasks)
    and #2384 Incontinence underwear for women (Expired). Nothing is submitted in this module.
    Part 1: read the referral. Part 2: explore the details (view notes, encounter notes, documents). Part 3: spot an expired referral.
    Status meanings reuse the validated Aetna glossary; the Expired meaning is confirmed by the SME.
@@ -26,10 +26,17 @@
 
 
   var STATUS_CARD = '<span class="ct">What each status means</span><div class="gg">' + [
-    ['Approved', 'The system recognizes the referral but it hasn\'t been assigned to a local provider yet.'],
-    ['Accepted By Provider', 'The provider has accepted. Contact info can be shared with the member.'],
-    ['Completed', 'All rate types have been invoiced and billed for the service.'],
-    ['Expired', 'The referral reached the end of its effective period without being completed.']
+    ['Approved', 'The system recognizes the referral. New referrals start here.'],
+    ['Pending THB Fulfillment', 'The referral is in line to be fulfilled by The Helper Bees. It can also mean they are waiting on a landlord\'s W-9.'],
+    ['Accepted By Provider', 'The referral has been processed and has a scheduled or completed encounter.'],
+    ['Pending Check Process', 'A check request is in process, or the check is waiting to be deposited.'],
+    ['Pending Payment', 'Waiting to process payment. C3A funds can\'t be used for prepayment.'],
+    ['On Hold-CM Followup', 'The Helper Bees needs follow-up from you, such as incorrect or missing details in the service details.'],
+    ['Referral On Hold', 'The Helper Bees has contacted you for the information needed to keep working the referral.'],
+    ['Unable to Contact Payee', 'The vendor couldn\'t be reached, or follow-up is pending. If the vendor doesn\'t respond within five business days, the referral is closed.'],
+    ['Closed', 'The referral is closed and the points are refunded to the member.'],
+    ['Completed', 'The referral has a completed encounter and has been approved through provider invoicing.'],
+    ['Expired', 'The referral\'s authorization period has ended, so it can\'t be used to complete the service.']
   ].map(function (r) { return '<div class="gi"><b>' + r[0] + '</b>' + r[1] + '</div>'; }).join('') + '</div>';
 
   window.GUIDE_CONFIG = {
@@ -103,8 +110,8 @@
 
       { id: 'viewnotes', au: 'cm_09_viewnotes.mp3', kicker: 'Part 2 · Find more detail',
         h: 'View the notes',
-        sub: 'The <b>Notes</b> column shows how many notes are on the referral. Select <b>View</b>, then <b>View Notes</b> to read each note\'s type, text, who created it, and when. Case managers don\'t add notes. If you need to reach The Helper Bees, submit a Zendesk ticket.',
-        say: 'The Notes column shows how many notes are on a referral. To read them, click View, then View Notes. Each note shows its type, the text, who created it, and when. Case managers don\'t add notes. If you need to reach The Helper Bees, submit a Zendesk ticket.',
+        sub: 'The <b>Notes</b> column shows how many notes are on the referral. Select <b>View</b>, then <b>View Notes</b> to read each note\'s type, text, who created it, and when. Case managers don\'t add notes. If you need to reach The Helper Bees, submit a Case Manager Request Form.',
+        say: 'The Notes column shows how many notes are on a referral. To read them, click View, then View Notes. Each note shows its type, the text, who created it, and when. Case managers don\'t add notes. If you need to reach The Helper Bees, submit a Case Manager Request Form.',
         enter: function (H) { fresh(H, true, true); var r = ref(H); if (!r.notes.length) r.notes.push({ t: 'Training', ty: 'General', d: H.TM.CONFIG.today, by: 'Training U' }); H.TM.render(); },
         target: function (H, doc) { return doc.querySelector('.menu [data-act="notes"]') || doc.querySelector('.actbtn.view'); }, tag: function (H) { return H.q('.menu') ? 'Select View Notes' : 'Select View'; },
         done: modalOpen(/Referral Notes/) },
@@ -135,8 +142,8 @@
 
       { id: 'ex-details', au: 'cm_13_ex_details.mp3', info: true, kicker: 'Part 3 · Spot an expired referral',
         h: 'Read what expired means',
-        sub: 'An <b>Expired</b> referral reached the end of its <b>Effective Period</b> without being completed. Check the status and dates first. If a member still needs the item, create a new referral.',
-        say: 'An expired referral reached the end of its effective period without being completed. When you see one, check the status and the dates first. If the member still needs the item, create a new referral.',
+        sub: 'An <b>Expired</b> referral\'s authorization period has ended, so it can\'t be used to complete the service. Check the status and dates first. If a member still needs the item, create a new referral.',
+        say: 'An expired referral\'s authorization period has ended, so it can\'t be used to complete the service. When you see one, check the status and the dates first. If the member still needs the item, create a new referral.',
         enter: function (H) { fresh(H, true, false); S(H).expanded = EXP; H.TM.render(); },
         target: function (H, doc) { return doc.querySelector('.exp .xl'); }, tag: 'Expired' }
     ],

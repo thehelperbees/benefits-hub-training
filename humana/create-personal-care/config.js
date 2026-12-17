@@ -28,8 +28,8 @@
     steps: [
       { id: 'options', au: 'pc_01_options.mp3', info: true,
         h: 'Two ways to find a member',
-        sub: 'Most of the time you search with the <b>member number</b> in the search box. If you don\'t have it, select <b>Advanced Search</b> and enter the member\'s <b>First Name</b>, <b>Last Name</b> and <b>Date of Birth</b>. <b>All three are required.</b>',
-        say: 'There are two ways to find a member. Most of the time, you\'ll type the member number into the search box. If you don\'t have the member number, open Advanced Search instead. There, you enter the first name, last name, and date of birth. All three are required, so have them ready.',
+        sub: 'Search with the member\'s <b>H number</b> (the member number, which starts with H) in the search box. It is the best way to protect the member\'s personal information. Only if you don\'t have it, select <b>Advanced Search</b> and enter the member\'s <b>First Name</b>, <b>Last Name</b> and <b>Date of Birth</b>. <b>All three are required.</b>',
+        say: 'There are two ways to find a member. Always use the H number when you have it. Type it into the search box. It\'s the best way to protect the member\'s personal information. Only if you don\'t have the H number, open Advanced Search instead. There, you enter the first name, last name, and date of birth. All three are required, so have them ready.',
         enter: function (H) { filled(H); },
         target: '.advlink', tag: 'Search without a member number' },
 
@@ -66,8 +66,8 @@
 
       { id: 'address', au: 'pc_06_address.mp3', info: true,
         h: 'Confirm the service address',
-        sub: 'Check the address in <b>Available Services for Member Test14 in 33101</b>. To use a different address, select <b>(change service address)</b>. <b>Once the referral is created, the address can\'t be edited.</b> If it\'s wrong, submit a Zendesk ticket to close the referral, then submit a new one.',
-        say: 'Before you choose the service, confirm where the care will take place. The services shown are for the zip code in this heading. If the service address is different, click change service address and enter it now. This matters, because once the referral is created, the address can\'t be edited. If it\'s wrong, you\'ll submit a Zendesk ticket to have the referral closed, and then submit a new one.',
+        sub: 'Check the address in <b>Available Services for Member Test14 in 33101</b>. To use a different address, select <b>(change service address)</b>. <b>Once the referral is created, the address can\'t be edited.</b> If it\'s wrong, submit a Case Manager Request Form to close the referral, then submit a new one.',
+        say: 'Before you choose the service, confirm where the care will take place. The services shown are for the zip code in this heading. If the service address is different, click change service address and enter it now. This matters, because once the referral is created, the address can\'t be edited. If it\'s wrong, you\'ll submit a Case Manager Request Form to have the referral closed, and then submit a new one.',
         enter: function (H) { K.ensureAdd(H, false); },
         target: '[data-addr]', tag: 'Change service address' },
 
@@ -95,8 +95,8 @@
 
       { id: 'adl', au: 'pc_10_adl.mp3',
         h: 'Answer the five help questions',
-        sub: 'Each question is required, and the answer is <b>Yes</b> or <b>No</b>: <b>Bathing</b>, <b>Dressing</b>, <b>Toileting</b>, <b>Transferring</b>, and <b>Walking and or Mobility</b>. To qualify for this benefit, the member must need help with at least one, so <b>at least one answer must be Yes</b>.',
-        say: 'Now the five required questions: bathing, dressing, toileting, transferring, and walking or mobility. Each one asks whether the member needs help with those tasks, and the answer is yes or no. To qualify for this benefit, the member needs help with at least one of them, so at least one answer must be yes. Answer all five.',
+        sub: 'Each question is required, and the answer is <b>Yes</b> or <b>No</b>: <b>Bathing</b>, <b>Dressing</b>, <b>Toileting</b>, <b>Transferring</b>, and <b>Walking and or Mobility</b>. Ask each question as written and record the member\'s actual answers. Never suggest or lead the answers. This benefit is for members who need help with at least one of these areas, so the referral can only move forward when the answers show that need.',
+        say: 'Now the five required questions: bathing, dressing, toileting, transferring, and walking or mobility. Each one asks whether the member needs help with those tasks, and the answer is yes or no. Ask each question as written, and record the member\'s actual answers. Never suggest or lead their answers. This benefit is for members who need help with at least one of these areas, so the referral can only move forward when their answers show that need. Answer all five.',
         enter: function (H) { K.ensureForm(H, 0); K.clear(H, ADL); },
         target: function (H) { return K.missing(H, ADL) || H.q('#q-pcBathing'); }, tag: 'Answer each question',
         done: function (H) { return K.answered(H, ADL); } },
@@ -148,8 +148,8 @@
 
       { id: 'balance', au: 'pc_17_balance.mp3', info: true,
         h: 'See how the hours changed',
-        sub: '<b>Pending</b> now shows 80.00, and <b>Remaining</b> is 0.00. Pending means the hours are ready for use after the referral entry.',
-        say: 'Now look at the authorization again. The eighty hours have moved to pending, and remaining is zero. Pending means those hours are ready for use now that the referral has been entered.',
+        sub: '<b>Pending</b> now shows 80.00, and <b>Remaining</b> is 0.00. Pending means the hours are being held against the benefit while the referral is in progress. They are not available for other referrals.',
+        say: 'Now look at the authorization again. The eighty hours have moved to pending, and remaining is zero. Pending means those hours are being held against the benefit while the referral is in progress, so they can\'t be used for other referrals.',
         enter: function (H) { K.showRow(H); },
         target: '.authrow', tag: '80 Pending' }
     ],

@@ -38,8 +38,8 @@
 
       { id: 'address', au: 'fk_03_address.mp3', info: true,
         h: 'Confirm the service address',
-        sub: 'Check the address in <b>Available Services for Member Test4 in 48066</b>. To use a different address, select <b>(change service address)</b>. <b>Once the referral is created, the address can\'t be edited.</b> If it\'s wrong, submit a Zendesk ticket to close the referral, then submit a new one.',
-        say: 'Before you choose the service, confirm where the kit should be sent. The services shown are for the zip code in this heading. If the address is different, click change service address and enter it now. Once the referral is created, the address can\'t be edited. If it\'s wrong, you\'ll submit a Zendesk ticket to have the referral closed, and then submit a new one.',
+        sub: 'Check the address in <b>Available Services for Member Test4 in 48066</b>. To use a different address, select <b>(change service address)</b>. <b>Once the referral is created, the address can\'t be edited.</b> If it\'s wrong, submit a Case Manager Request Form to close the referral, then submit a new one.',
+        say: 'Before you choose the service, confirm where the kit should be sent. The services shown are for the zip code in this heading. If the address is different, click change service address and enter it now. Once the referral is created, the address can\'t be edited. If it\'s wrong, you\'ll submit a Case Manager Request Form to have the referral closed, and then submit a new one.',
         enter: function (H) { K.ensureAdd(H, false); },
         target: '[data-addr]', tag: 'Change service address' },
 
@@ -98,8 +98,8 @@
 
       { id: 'row', au: 'fk_11_row.mp3', info: true,
         h: 'See the new referral',
-        sub: 'The new referral is in the table with the status <b>Approved</b>, with no provider yet. <b>Pending</b> shows 1.00 and <b>Remaining</b> is 0.00. Pending means the points are ready for use after the referral entry.',
-        say: 'The new referral is in the table, with the status Approved and no provider yet. In the authorization above, the one point is now pending, and remaining is zero. Pending means the point is ready for use now that the referral has been entered.',
+        sub: 'The new referral is in the table with the status <b>Approved</b>, with no provider yet. <b>Pending</b> shows 1.00 and <b>Remaining</b> is 0.00. Pending means that point is being held against the benefit while the referral is in progress. It is not available for other referrals.',
+        say: 'The new referral is in the table, with the status Approved and no provider yet. In the authorization above, the one point is now pending, and remaining is zero. Pending means that point is being held against the benefit while the referral is in progress, so it can\'t be used for another referral.',
         enter: function (H) { K.showRow(H); },
         target: 'tr[data-expand]', tag: 'Your new referral' }
     ],

@@ -21,7 +21,7 @@ window.GuideKit = function (o) {
     if (map[key] !== undefined) return map[key];
     var def = H.TM.CONFIG.sdqs[key];
     if (def && def.byC3a !== false && /^(ride|bp)/.test(key)) {
-      var c3a = { rideCmg: 1, rideGoal: 'Get to a follow-up visit with the care team', rideDx: 'COPD', rideHow: 'Gets the member to a needed visit that supports their health.', rideConfirm: 0, rideResources: 'Reviewed county senior ride program; no openings this week.', ridePickup: '999 Helpful way, Miami, FL 33157', rideDrop: '123 Sample Clinic Road, Miami, FL 33150', rideTime: '10:00', rideTz: 'Eastern', rideMobile: '5550123456', rideSpecial: 'N/A',
+      var c3a = { rideStand: 'Front entrance, by the main doors', ridePickup: '999 Helpful way, Miami, FL 33157', rideDrop: '123 Sample Clinic Road, Miami, FL 33150', rideTime: '10:00', rideMobile: '5550123456', rideSpecial: 'N/A', rideAttest: 'Yes',
         bpDx: 'COPD', bpInvoice: '$150.00', bpPayeeCost: '', bpExpedite: 'No', bpAmount: '150', bpVendor: 'Utility Bill Assistance', bpPayee: 'Sample Power Company', bpPayeeAddr: '100 Sample Billing Street, Faketon, FL 33100', bpPayeePhone: '555-0160', bpAcct: '000123456', bpMemberPhone: '555-0999', bpAttest: 'Yes', bpLandlord: '', bpInfo: 'N/A', bpDates: 'December 2026' };
       if (key === 'rideDate') { var d = new Date(H.TM.CONFIG.today + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 3); return d.toISOString().slice(0, 10); }
       if (c3a[key] !== undefined) return typeof c3a[key] === 'number' ? def.options[c3a[key]] : c3a[key];

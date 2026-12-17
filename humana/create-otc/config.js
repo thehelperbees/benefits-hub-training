@@ -1,7 +1,7 @@
-/* Create an Items Referral (Urinal): member Test999 (Member Test9), C3A allowance 500 points. Screens follow the Humana UAT captures (Dec 2026).
+/* Create an Items Referral (Incontinence underwear): member Test999 (Member Test9), C3A allowance 500 points. Screens follow the Humana UAT captures (Dec 2026).
    `say` = narration script, `sub` = on-screen caption. Audio files are recorded separately (see narration script). */
 (function () {
-  var K = GuideKit({ member: 'Test999', program: 'C3A500', qty: 1, svc: 'URINAL', cat: 'Home Assistance Items', groups: [] });
+  var K = GuideKit({ member: 'Test999', program: 'C3A500', qty: 1, svc: 'UWM', cat: 'OTC Items', groups: [] });
   var S = K.S, MID = K.MID;
   var SEARCH = { first: 'Member', last: 'Test9', dob: '1960-01-09' };
   function home(H, adv) { var s = S(H); if (s.route.name !== 'home') { H.TM.reset(); } s = S(H); s.adv = !!adv; s.advErr = ''; if (adv) s.advForm = { first: '', last: '', dob: '' }; H.TM.go({ name: 'home' }); }
@@ -16,17 +16,17 @@
     cover: {
       badge: 'Benefits Hub',
       title: 'Create an Items Referral',
-      sub: 'C3A can send items to a member\'s home. In this module you will create an Items referral for a training member, using the Urinal, from searching for the member to checkout, on the real Benefits Hub screens.',
-      meta: [["~10 minutes", "self-paced"], ["15 points", "Urinal"]],
+      sub: 'C3A can send items to a member\'s home. In this module you will create an Items referral for a training member, using an incontinence underwear item, from searching for the member to checkout, on the real Benefits Hub screens.',
+      meta: [["~10 minutes", "self-paced"], ["17 points", "Incontinence underwear"]],
       au: 'co_00_cover.mp3',
-      say: 'C3A can send items to a member\'s home. In this module, you\'ll create an items referral for a training member, using the urinal, from finding the member to checkout, on the real Benefits Hub screens.'
+      say: 'C3A can send over-the-counter items to a member\'s home. In this module, you\'ll create an items referral for a training member, using an incontinence underwear item, from finding the member to checkout, on the real Benefits Hub screens.'
     },
 
     steps: [
       { id: 'options', au: 'co_01_options.mp3', info: true,
         h: 'Two ways to find a member',
-        sub: 'Most of the time you search with the <b>member number</b> in the search box. If you don\'t have it, select <b>Advanced Search</b> and enter the member\'s <b>First Name</b>, <b>Last Name</b> and <b>Date of Birth</b>. <b>All three are required.</b>',
-        say: 'There are two ways to find a member. Most of the time, you\'ll type the member number into the search box. If you don\'t have the member number, open Advanced Search instead. There, you enter the first name, last name, and date of birth. All three are required, so have them ready.',
+        sub: 'Search with the member\'s <b>H number</b> (the member number, which starts with H) in the search box. It is the best way to protect the member\'s personal information. Only if you don\'t have it, select <b>Advanced Search</b> and enter the member\'s <b>First Name</b>, <b>Last Name</b> and <b>Date of Birth</b>. <b>All three are required.</b>',
+        say: 'There are two ways to find a member. Always use the H number when you have it. Type it into the search box. It\'s the best way to protect the member\'s personal information. Only if you don\'t have the H number, open Advanced Search instead. There, you enter the first name, last name, and date of birth. All three are required, so have them ready.',
         enter: function (H) { filled(H); },
         target: '.advlink', tag: 'Search without a member number' },
 
@@ -55,48 +55,48 @@
 
       { id: 'auth', au: 'co_05_auth.mp3',
         h: 'Check the authorization, then add a referral',
-        sub: 'The <b>Plan Allowance</b> is 500.00 points. <b>Used</b> and <b>Pending</b> show what has already been spent or is on its way, and <b>Remaining</b> is what is left. Select <b>Add Referral</b>.',
-        say: 'Below the tile is the authorization. The plan allowance is five hundred points. Used and pending show what has already been spent or is on its way, and remaining is what\'s left to use. Click Add Referral.',
+        sub: 'The <b>Plan Allowance</b> is 500.00 points. <b>Used</b> is what has already been spent, <b>Pending</b> is what is held for referrals in progress, and <b>Remaining</b> is what is left. Select <b>Add Referral</b>.',
+        say: 'Below the tile is the authorization. The plan allowance is five hundred points. Used is what has already been spent. Pending is what\'s being held for referrals in progress. And remaining is what\'s left to use. Click Add Referral.',
         enter: function (H) { K.ensureMember(H, true); },
         target: '[data-add-ref]', tag: 'Select Add Referral',
         done: function (H) { return H.route().name === 'add'; } },
 
       { id: 'address', au: 'co_06_address.mp3', info: true,
         h: 'Confirm the service address',
-        sub: 'Check the address in <b>Available Services for Member Test9 in 33157</b>. To use a different address, select <b>(change service address)</b>. <b>Once the referral is created, the address can\'t be edited.</b> If it\'s wrong, submit a Zendesk ticket to close the referral, then submit a new one.',
-        say: 'Before you choose the service, confirm where the service will go. The services shown are for the zip code in this heading. If the service address is different, click change service address and enter it now. This matters, because once the referral is created, the address can\'t be edited. If it\'s wrong, you\'ll submit a Zendesk ticket to have the referral closed, and then submit a new one.',
+        sub: 'Check the address in <b>Available Services for Member Test9 in 33157</b>. To use a different address, select <b>(change service address)</b>. <b>Once the referral is created, the address can\'t be edited.</b> If it\'s wrong, submit a Case Manager Request Form to close the referral, then submit a new one.',
+        say: 'Before you choose the service, confirm where the service will go. The services shown are for the zip code in this heading. If the service address is different, click change service address and enter it now. This matters, because once the referral is created, the address can\'t be edited. If it\'s wrong, you\'ll submit a Case Manager Request Form to have the referral closed, and then submit a new one.',
         enter: function (H) { K.ensureAdd(H, false); },
         target: '[data-addr]', tag: 'Change service address' },
 
       { id: 'category', au: 'co_07_category.mp3',
         h: 'Pick the service category',
-        sub: 'The <b>Service Category</b> list groups the C3A services. Items such as the urinal are in <b>Home Assistance Items</b>. Select the <b>Service Category</b> list and choose <b>Home Assistance Items</b>.',
-        say: 'C3A has a lot of services, so start with the service category. It narrows the list below it. The urinal is in home assistance items. Open the service category list, and choose home assistance items.',
+        sub: 'The <b>Service Category</b> list groups the C3A services. Items such as incontinence underwear are in <b>OTC Items</b>. Select the <b>Service Category</b> list and choose <b>OTC Items</b>.',
+        say: 'C3A has a lot of services, so start with the service category. It narrows the list below it. Incontinence underwear is in O-T-C items. Open the service category list, and choose O-T-C items.',
         enter: function (H) { K.ensureAdd(H, false); },
         target: '#catSel', tag: 'Select the category',
-        done: function (H) { return !!H.form() && H.form().cat === 'Home Assistance Items'; } },
+        done: function (H) { return !!H.form() && H.form().cat === 'OTC Items'; } },
 
       { id: 'service', au: 'co_08_service.mp3',
         h: 'Choose the service',
-        sub: 'The list now shows only that category. Select <b>Urinal (men/women)</b>.',
-        say: 'Now the services list only shows that category. Click Urinal.',
-        enter: function (H) { K.setCat(H, 'Home Assistance Items'); },
-        target: K.pickTarget('URINAL'), tag: 'K.svcTag(\'Urinal (men/women)\')',
+        sub: 'The list now shows only that category. Select <b>Incontinence underwear for men - heavy absorbency Lg/XL</b>.',
+        say: 'Now the services list only shows O-T-C items. Click incontinence underwear for men, heavy absorbency, large and extra large.',
+        enter: function (H) { K.setCat(H, 'OTC Items'); },
+        target: K.pickTarget('UWM'), tag: 'Choose the item',
         done: function (H) { return !!(H.form() && H.form().svc); } },
 
       { id: 'details', au: 'co_09_details.mp3', info: true,
         h: 'Review the selected service',
-        sub: '<b>Selected Service Details</b> shows the <b>Service ID</b>, <b>Service Name</b>, <b>Points</b>: 15.00, and the <b>Status</b>. The <b>Description</b> says it is a delivery of the item to the member\'s home. This service has no service questions, so you can go straight to the order.',
-        say: 'Once you choose the service, Benefits Hub shows its details, including the points. The urinal is fifteen points. The description says it\'s delivered to the member\'s home. This service has no service questions, so you can go straight to the order details.',
+        sub: '<b>Selected Service Details</b> shows the <b>Service ID</b>, <b>Service Name</b>, <b>Points</b>: 17.00, and the <b>Status</b>. This service has no service questions, so you can go straight to the order.',
+        say: 'Once you choose the service, Benefits Hub shows its details, including the points. This item is seventeen points. It has no service questions, so you can go straight to the order details.',
         enter: function (H) { K.ensureForm(H, -1); },
         target: '.ssd', tag: 'Service details' },
 
       { id: 'order', au: 'co_10_order.mp3', info: true,
         h: 'Check the order details',
-        sub: 'Under <b>Order Details</b>, <b>Quantity</b> is <b>1</b> and <b>Total Points</b> is <b>15</b>. One urinal uses 15 of the member\'s points.',
-        say: 'Look at order details. The quantity is one, and total points is fifteen, which is what one urinal costs.',
+        sub: 'Under <b>Order Details</b>, <b>Quantity</b> is <b>1</b> and <b>Total Points</b> is <b>17</b>. One item uses 17 of the member\'s points.',
+        say: 'Look at order details. The quantity is one, and total points is seventeen, which is what one item costs.',
         enter: function (H) { K.ensureForm(H, 0); },
-        target: function (H, doc) { return doc.querySelector('.order'); }, tag: '1 item, 15 points' },
+        target: function (H, doc) { return doc.querySelector('.order'); }, tag: '1 item, 17 points' },
 
       { id: 'cart', au: 'co_11_cart.mp3',
         h: 'Add it to the cart',
@@ -138,19 +138,19 @@
 
       { id: 'balance', au: 'co_16_balance.mp3', info: true,
         h: 'See how the points changed',
-        sub: '<b>Pending</b> now shows 15.00, and <b>Remaining</b> went down by the same amount. Pending means the points are ready for use after the referral entry.',
-        say: 'Now look at the authorization again. The fifteen points have moved to pending, and remaining went down by fifteen. Pending means those points are ready for use now that the referral has been entered.',
+        sub: '<b>Pending</b> now shows 17.00, and <b>Remaining</b> went down by the same amount. Pending means the points are being held against the benefit while the referral is in progress. They are not available for other referrals.',
+        say: 'Now look at the authorization again. The seventeen points have moved to pending, and remaining went down by seventeen. Pending means those points are being held against the benefit while the referral is in progress, so they can\'t be used for other referrals.',
         enter: function (H) { K.showRow(H); },
-        target: '.authrow', tag: '15 Pending' }
+        target: '.authrow', tag: '17 Pending' }
     ],
 
     outro: {
       eyebrow: 'All set',
       title: 'You created an Items referral.',
-      sub: 'You searched for the member, chose the Home Assistance Items category and the Urinal, checked the service address, and checked out.',
+      sub: 'You searched for the member, chose the OTC Items category and the incontinence underwear item, checked the service address, and checked out.',
       links: [{ href: '../library.html', label: 'Resource library' }],
       au: 'co_17_outro.mp3',
-      say: 'You\'ve created an items referral: you searched for the member, chose the category and the urinal, checked the service address, and checked out. The resource library is linked here. Next, create a transportation referral.'
+      say: 'You\'ve created an items referral: you searched for the member, chose the category and the item, checked the service address, and checked out. The resource library is linked here. Next, create a transportation referral.'
     }
   };
 })();

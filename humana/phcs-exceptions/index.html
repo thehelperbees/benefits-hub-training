@@ -140,7 +140,7 @@
   .ts-card-body li{font-size:13.5px;color:#3C5A4D;line-height:1.55;margin-bottom:7px;}
   .ts-card-body li:last-child{margin-bottom:0;}
 
-  /* ---------- after-submit: most tickets vs. true escalations ---------- */
+  /* ---------- after-submit: most requests vs. choosing the right Issue Type ---------- */
   .afterresult-stack{display:flex;flex-direction:column;gap:14px;width:100%;max-width:660px;}
   .afterresult-card{background:#fff;border:1.5px solid var(--sand);border-radius:14px;padding:18px 22px;box-shadow:0 6px 16px -10px rgba(0,50,34,.2);}
   .afterresult-card h5{margin:0 0 8px;font-size:14.5px;color:var(--green);font-weight:800;display:flex;align-items:center;gap:8px;}
@@ -321,7 +321,7 @@ var COVER_STEP = { t:'cover', au:'px_01_cover.mp3' };
 
 var RECOGNIZE_STEP = { t:'step',
   h:"Recognize when to escalate",
-  sub:"If you've checked all that and you're still stuck, here's how to tell what actually needs escalating. An exception like the ones below gets filed as a support ticket, which is what you'll walk through next.",
+  sub:"If you've checked all that and you're still stuck, here's how to tell what actually needs escalating. An exception like the ones below is submitted on a Case Manager Request Form, which is what you'll walk through next.",
   visual:'examplegrid',
   au:'px_02_recognize.mp3' };
 
@@ -348,33 +348,33 @@ var TROUBLESHOOT_CATEGORIES = [
 
 var TROUBLESHOOT_STEP = { t:'step',
   h:"Troubleshoot before you escalate",
-  sub:"A lot of tickets can be avoided by checking a few things first. Select each category below to see what to check — you'll need to open all four before you can continue.",
+  sub:"A lot of requests can be avoided by checking a few things first. Select each category below to see what to check — you'll need to open all four before you can continue.",
   visual:'troubleshoot',
   au:'px_02b_troubleshoot.mp3' };
 
 var ZDACCESS_STEP = { t:'step',
-  h:"Find the ticket form from Benefits Hub",
-  sub:"Wherever you are in Benefits Hub, select the person icon in the top right, then Submit a ticket. That'll take you straight to the ticket form, where you can submit it — no need to remember or bookmark a separate URL.",
+  h:"Find the Case Manager Request Form",
+  sub:"Wherever you are in Benefits Hub, select the person icon in the top right, then Submit a ticket. That'll take you straight to the Case Manager Request Form, where you can submit it — no need to remember or bookmark a separate URL.",
   visual:'zdaccess',
   au:'02c_zdaccess.mp3' };
 
 var SUPPORT_FORM_STEP = { t:'formfill',
   formKey:'support',
-  h:"Fill out the PHCS and Post Discharge Internal Support Form",
+  h:"Fill out the PHCS and Post Discharge Case Manager Request Form",
   sub:"Every field here feeds directly into how fast the right team can act on it. In the real form, these fields are required — enter N/A if a member-specific field doesn't apply. For this practice, type in as much or as little as you'd like, then hit Submit whenever you're ready.",
   url:ZD_URL,
   au:'px_04a_support_formfill.mp3',
   auConfirm:'px_04b_support_confirm.mp3',
   fields:[
     { key:'email', label:'Your email address', type:'text', required:true, placeholder:'',
-      hint:"You'll get the ticket confirmation and any follow-up questions here." },
+      hint:"You'll get the confirmation and any follow-up questions here." },
     { key:'membername', label:'Member Name', type:'text', required:true, placeholder:'Member Name',
-      hint:"Use the exact name on file. A mismatch is one of the most common reasons a ticket bounces back. If the issue isn't about a specific member, like an Account Creation/Deletion request for your own access, enter N/A here and in Member ID." },
+      hint:"Use the exact name on file. A mismatch is one of the most common reasons a request bounces back. If the issue isn't about a specific member, like an Account Creation/Deletion request for your own access, enter N/A here and in Member ID." },
     { key:'memberid', label:'Member ID', type:'text', required:true, placeholder:'Please provider the Member ID',
-      hint:"The fastest way for whoever picks up the ticket to pull up the right member. Double-check it." },
+      hint:"The fastest way for whoever picks up the request to pull up the right member. Double-check it." },
     { key:'issuetype', label:'Issue Type', type:'select', required:true,
       options:['Member: question about service/update referral info','Referral address change','Provider: change request/report a provider issue','PD- New Discharge','Report system issue/outage','Account Creation/Deletion','Other'],
-      hint:"Issue Type decides which team gets your ticket, so match the action you need:",
+      hint:"Choose the Issue Type that matches the issue you need resolved, not the team you want to reach:",
       hintRouting:[
         {label:'A member question, or a change to referral information', dest:'Member: question about service/update referral info'},
         {label:'Change a referral\'s service address', dest:'Referral address change'},
@@ -394,14 +394,14 @@ var SUPPORT_FORM_STEP = { t:'formfill',
 
 var AFTERSUBMIT_STEP = { t:'step',
   h:"What happens after you submit",
-  sub:"Tickets aren't all routed the same way, and most don't need any follow-up from you once submitted.",
+  sub:"Choose the Issue Type that matches your issue, and most requests don't need any follow-up from you once submitted.",
   visual:'afterresult',
   au:'px_06_after_submit.mp3' };
 
 var TIP_STEP = { t:'tip',
   scenario:"You submitted a Personal Care referral, and then the member tells you they have moved and the service address on the referral is wrong.",
   prompt:"What's the right move?",
-  reveal:"The address can't be edited once a referral is created. Submit a ticket with the Issue Type Referral address change so the referral can be closed, then submit a new one with the correct address. Only email your Account Coordinator with the ticket number if the situation is urgent. That's the exception, not the norm.",
+  reveal:"The address can't be edited once a referral is created. Submit a Case Manager Request Form with the Issue Type Referral address change so the referral can be closed, then submit a new one with the correct address.",
   au:'px_07a_tip_prompt.mp3', auReveal:'px_07b_tip_reveal.mp3' };
 
 var TRYIT_STEP = { t:'tryit', au:'px_08_tryit.mp3',
@@ -586,10 +586,10 @@ function visual(s, opts){
   if(s.visual==='afterresult'){
     var b6=el('div','afterresult-stack');
     b6.innerHTML =
-      '<div class="afterresult-card"><h5><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Most tickets <span class="pill">Default</span></h5>'+
-      '<p>Once you hit submit, you\'re done. The ticket routes automatically based on the Issue Type you selected — no email or follow-up needed from you.</p></div>'+
-      '<div class="afterresult-card rare"><h5><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22V3"/></svg>Need to escalate? <span class="pill">Urgent only</span></h5>'+
-      '<p>Selecting the Issue Type routes your ticket to the internal team that will assist you — that\'s normally all it takes. If the ticket is <b>urgent</b>, send a quick email to your Account Coordinator with the ticket number so they can help move it along faster.</p></div>';
+      '<div class="afterresult-card"><h5><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Most requests <span class="pill">Default</span></h5>'+
+      '<p>Once you hit submit, you\'re done. Your request is handled based on the Issue Type you selected, so no email or follow-up is needed from you.</p></div>'+
+      '<div class="afterresult-card rare"><h5><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22V3"/></svg>Choose the right Issue Type <span class="pill">Important</span></h5>'+
+      '<p>Choose the Issue Type by the issue you need resolved, not by the team you want to reach. The Issue Type decides how your request is handled, so a request filed under the wrong one can be delayed.</p></div>';
     return b6;
   }
   if(s.visual==='troubleshoot'){
@@ -672,7 +672,7 @@ function render(){
       '<div class="wrap">'+
       '<div class="cover-badge"><img src="../assets/img/bee-icon.png" alt="" style="width:20px;height:20px;flex:none;">Benefits Hub</div>'+
       '<h1 class="hl">PHCS and Post Discharge Exceptions and Escalations</h1>'+
-      '<p class="sub">Not every issue can be resolved inside Benefits Hub. In the next few minutes, you\'ll learn how to recognize when to escalate, submit a support ticket, and understand how tickets get routed once you submit.</p>'+
+      '<p class="sub">Not every issue can be resolved inside Benefits Hub. In the next few minutes, you\'ll learn how to recognize when to escalate, submit a Case Manager Request Form, and understand how requests are handled once you submit.</p>'+
       '<div class="cover-meta"><div><b>~8 minutes</b><span>self-paced</span></div></div>'+
       '</div>';
     stage.appendChild(d);
@@ -729,8 +729,8 @@ function render(){
       wrapF.innerHTML =
         '<div class="eyebrow"><span class="dot"></span>Step '+s.n+'</div>'+
         '<div class="rf-donebadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg></div>'+
-        '<h1 class="hl">Ticket submitted</h1>'+
-        '<p class="sub">Your Internal Support Form is in. You\'ll get a ticket number like <b>#12345</b> for your own reference — for most tickets, that\'s all you need to do.</p>';
+        '<h1 class="hl">Request submitted</h1>'+
+        '<p class="sub">Your Case Manager Request Form is in. Zendesk sends you an automatic email with your ticket number, so keep it for your records. For most requests, that\'s all you need to do.</p>';
 
       dF.appendChild(wrapF);
       stage.appendChild(dF);
@@ -865,15 +865,15 @@ function render(){
       '<div class="wrap">'+
       '<div class="eyebrow"><span class="dot"></span>Your turn</div>'+
       '<h1 class="hl">Now try it yourself</h1>'+
-      '<p class="sub">Open the support form and walk through it. You don\'t need to submit a real ticket for this practice — just get comfortable with where everything lives.</p>'+
-      '<a class="cta-btn" href="'+s.zdUrl+'" target="_blank" rel="noopener">Open the PHCS and Post Discharge support form<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
-      '<p class="cta-note">This links to the actual PHCS and Post Discharge support form.</p>'+
+      '<p class="sub">Open the Case Manager Request Form and walk through it. You don\'t need to submit a real request for this practice — just get comfortable with where everything lives.</p>'+
+      '<a class="cta-btn" href="'+s.zdUrl+'" target="_blank" rel="noopener">Open the PHCS and Post Discharge Case Manager Request Form<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
+      '<p class="cta-note">This links to the actual PHCS and Post Discharge Case Manager Request Form.</p>'+
       '<div class="confirm-prompt">Were you able to find your way through the form?</div>'+
       '<div class="confirm-row">'+
         '<button type="button" class="confirm-btn'+(picked==='yes'?' picked-yes':'')+'" id="pickYes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Yes, I found my way through it</button>'+
         '<button type="button" class="confirm-btn'+(picked==='no'?' picked-no':'')+'" id="pickNo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>No, I got stuck</button>'+
       '</div>'+
-      (picked==='yes' ? '<div class="confirm-reveal good"><b>Nice work!</b>You\'re ready to open the right ticket the next time an exception comes up — and you know that submitting it is usually the whole job.</div>' : '')+
+      (picked==='yes' ? '<div class="confirm-reveal good"><b>Nice work!</b>You\'re ready to submit the right request the next time an exception comes up — and you know that submitting it is usually the whole job.</div>' : '')+
       (picked==='no' ? '<div class="confirm-reveal warn"><b>No problem — this happens.</b>Revisit the steps above, or reach out to your manager for help. Once you feel good about it, come back and select &ldquo;Yes&rdquo; above to continue.</div>' : '')+
       '</div>';
     d3a.innerHTML = html3a;
@@ -893,7 +893,7 @@ function render(){
       '<div class="wrap">'+
       '<div class="eyebrow"><span class="dot"></span>All set</div>'+
       '<h1 class="hl">You\'re ready to manage exceptions and escalations.</h1>'+
-      '<p class="sub">You now know how to recognize when to escalate, submit a support ticket, and understand how tickets get routed once you submit. Head to the Knowledge Check next.</p>'+
+      '<p class="sub">You now know how to recognize when to escalate, submit a Case Manager Request Form, and understand how requests are handled once you submit. Head to the Knowledge Check next.</p>'+
       '</div>';
     stage.appendChild(d3);
     next.disabled = false;

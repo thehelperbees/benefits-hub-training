@@ -26,8 +26,8 @@
     steps: [
       { id: 'options', au: 'ml_01_options.mp3', info: true,
         h: 'Two ways to find a member',
-        sub: 'Most of the time you search with the <b>member number</b> in the search box. If you don\'t have it, select <b>Advanced Search</b> and enter the member\'s <b>First Name</b>, <b>Last Name</b> and <b>Date of Birth</b>. <b>All three are required.</b>',
-        say: 'There are two ways to find a member. Most of the time, you\'ll type the member number into the search box. If you don\'t have the member number, open Advanced Search instead. There, you enter the first name, last name, and date of birth. All three are required, so have them ready.',
+        sub: 'Search with the member\'s <b>H number</b> (the member number, which starts with H) in the search box. It is the best way to protect the member\'s personal information. Only if you don\'t have it, select <b>Advanced Search</b> and enter the member\'s <b>First Name</b>, <b>Last Name</b> and <b>Date of Birth</b>. <b>All three are required.</b>',
+        say: 'There are two ways to find a member. Always use the H number when you have it. Type it into the search box. It\'s the best way to protect the member\'s personal information. Only if you don\'t have the H number, open Advanced Search instead. There, you enter the first name, last name, and date of birth. All three are required, so have them ready.',
         enter: function (H) { filled(H); },
         target: '.advlink', tag: 'Search without a member number' },
 
@@ -64,8 +64,8 @@
 
       { id: 'address', au: 'ml_06_address.mp3', info: true,
         h: 'Confirm the service address',
-        sub: 'Check the address in <b>Available Services for Member Test4 in 48066</b>. To use a different address, select <b>(change service address)</b>. <b>Once the referral is created, the address can\'t be edited.</b> If it\'s wrong, submit a Zendesk ticket to close the referral, then submit a new one.',
-        say: 'Before you choose the service, confirm where the meals will be delivered. The services shown are for the zip code in this heading. If the delivery address is different, click change service address and enter it now. This matters, because once the referral is created, the address can\'t be edited. If it\'s wrong, you\'ll submit a Zendesk ticket to have the referral closed, and then submit a new one.',
+        sub: 'Check the address in <b>Available Services for Member Test4 in 48066</b>. To use a different address, select <b>(change service address)</b>. <b>Once the referral is created, the address can\'t be edited.</b> If it\'s wrong, submit a Case Manager Request Form to close the referral, then submit a new one.',
+        say: 'Before you choose the service, confirm where the meals will be delivered. The services shown are for the zip code in this heading. If the delivery address is different, click change service address and enter it now. This matters, because once the referral is created, the address can\'t be edited. If it\'s wrong, you\'ll submit a Case Manager Request Form to have the referral closed, and then submit a new one.',
         enter: function (H) { K.ensureAdd(H, false); },
         target: '[data-addr]', tag: 'Change service address' },
 
@@ -154,8 +154,8 @@
 
       { id: 'balance', au: 'ml_18_balance.mp3', info: true,
         h: 'See how the points changed',
-        sub: '<b>Pending</b> now shows 252.00, and <b>Remaining</b> is 0.00. Pending means the points are ready for use after the referral entry.',
-        say: 'Now look at the authorization again. The two fifty-two points have moved to pending, and remaining is zero. Pending means those points are ready for use now that the referral has been entered.',
+        sub: '<b>Pending</b> now shows 252.00, and <b>Remaining</b> is 0.00. Pending means the points are being held against the benefit while the referral is in progress. They are not available for other referrals.',
+        say: 'Now look at the authorization again. The two fifty-two points have moved to pending, and remaining is zero. Pending means those points are being held against the benefit while the referral is in progress, so they can\'t be used for other referrals.',
         enter: function (H) { K.showRow(H); },
         target: '.authrow', tag: '252 Pending' }
     ],

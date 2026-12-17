@@ -111,8 +111,8 @@
       /* ---------------- Part 2: explore the details ---------------- */
       { id: 'viewnotes', au: 'mm_10_viewnotes.mp3', kicker: 'Part 2 · Find more detail',
         h: 'View the notes',
-        sub: 'The <b>Notes</b> column shows how many notes are on the referral. Select <b>View</b>, then <b>View Notes</b> to read each note\'s type, text, who created it, and when. Case managers don\'t add notes. If you need to reach The Helper Bees, submit a Zendesk ticket.',
-        say: 'The Notes column shows how many notes are on a referral. To read them, click View, then View Notes. Each note shows its type, the text, who created it, and when. Case managers don\'t add notes. If you need to reach The Helper Bees, submit a Zendesk ticket.',
+        sub: 'The <b>Notes</b> column shows how many notes are on the referral. Select <b>View</b>, then <b>View Notes</b> to read each note\'s type, text, who created it, and when. Case managers don\'t add notes. If you need to reach The Helper Bees, submit a Case Manager Request Form.',
+        say: 'The Notes column shows how many notes are on a referral. To read them, click View, then View Notes. Each note shows its type, the text, who created it, and when. Case managers don\'t add notes. If you need to reach The Helper Bees, submit a Case Manager Request Form.',
         enter: function (H) { fresh(H, MEALS, true, false); var r = ref(H, MEALS); if (!r.notes.length) r.notes.push({ t: 'Training', ty: 'General', d: H.TM.CONFIG.today, by: 'Training U' }); H.TM.render(); },
         target: function (H, doc) { return doc.querySelector('.menu [data-act="notes"]') || doc.querySelector('.actbtn.view'); },
         tag: function (H) { return H.q('.menu') ? 'Select View Notes' : 'Select View'; },
