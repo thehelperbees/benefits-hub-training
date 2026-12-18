@@ -78,7 +78,7 @@
 
       { id: 'service', au: 'ct_08_service.mp3',
         h: 'Choose the service',
-        sub: 'Select <b>One-way Health-related Rideshare</b>.',
+        sub: 'Select <b>One-way Health-related Rideshare</b>. Choose the Health-related ride for health-related trips, such as doctor visits.',
         say: 'Now click One-way Health-related Rideshare.',
         enter: function (H) { K.setCat(H, 'Transportation'); },
         target: K.pickTarget('RIDE'), tag: 'Choose the ride service',

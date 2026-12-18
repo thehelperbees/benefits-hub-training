@@ -335,10 +335,10 @@ var TROUBLESHOOT_CATEGORIES = [
       "Compare the requested service, points, effective date, and provider against the current authorization."
   ]},
   { title:"Give it time", au:'cx_02b_troubleshoot_time.mp3', items:[
-      "If a referral was just submitted or updated, allow at least 24 hours before treating it as a system issue."
+      "The service-level expectation is five business days. If a referral was just submitted or updated, allow that time before you escalate it."
   ]},
   { title:"If you still need to escalate", au:'cx_02b_troubleshoot_escalate.mp3', items:[
-      "Choose the issue type based on the action needed, not just the topic mentioned — that's what routes it to the right team.",
+      "Choose the Issue Type based on the issue you need resolved, not the team you want to reach.",
       "Include: member name and ID, benefit and service type, current info vs. requested change, and the relevant dates.",
       "Add the referral number when relevant, plus what troubleshooting you've already done and the outcome.",
       "Attach a screenshot or supporting documentation when relevant, and describe the requested resolution clearly."
@@ -374,12 +374,11 @@ var SUPPORT_FORM_STEP = { t:'formfill',
     { key:'referralid', label:'Referral ID', type:'text', required:false, placeholder:'Please include Referral ID if applicable.',
       hint:"Include the referral number when the request is about a specific referral. It's the only field besides attachments that you can leave blank." },
     { key:'issuetype', label:'Issue Type', type:'select', required:true,
-      options:['Update member referral information','Initiate item exchange workflow','Report an issue with referral','Request for referral closure','Report lost or missing check','Report system issue/outage','Program Leadership Only','Account Creation/Deletion'],
-      hint:"Choose the Issue Type that matches the issue you need resolved, not the team you want to reach:",
+      options:['Update member referral information','Initiate item exchange workflow','Request for referral closure','Report lost or missing check','Report system issue/outage','Program Leadership Only','Account Creation/Deletion'],
+      hint:"Choose the Issue Type for the main reason for the request, and add any other concerns in Additional comments. Program Leadership options are not for case managers:",
       hintRouting:[
         {label:'Change information on a referral', dest:'Update member referral information'},
         {label:'An item arrived wrong or needs to be exchanged', dest:'Initiate item exchange workflow'},
-        {label:'Something is wrong with a referral', dest:'Report an issue with referral'},
         {label:'A referral needs to be closed, such as a wrong service address', dest:'Request for referral closure'},
         {label:'A check payment is lost or missing', dest:'Report lost or missing check'},
         {label:'Benefits Hub is down or behaving incorrectly', dest:'Report system issue/outage'},

@@ -310,8 +310,7 @@ var ICON_SYS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 
 var EXCEPTION_EXAMPLES = [
   {icon:ICON_VISIT, label:'Meal or item not delivered'},
-  {icon:ICON_REFERRAL, label:"Referral or points issue"},
-  {icon:ICON_BLOCK, label:"Referral needs to be changed or closed"},
+  {icon:ICON_REFERRAL, label:"Referral update or issue"},
   {icon:ICON_SYS, label:'System issues'}
 ];
 
@@ -336,10 +335,10 @@ var TROUBLESHOOT_CATEGORIES = [
       "Compare the requested service, points, effective date, and provider against the current authorization."
   ]},
   { title:"Give it time", au:'mx_02b_troubleshoot_time.mp3', items:[
-      "If a referral was just submitted or updated, allow at least 24 hours before treating it as a system issue."
+      "The service-level expectation is five business days. If a referral was just submitted or updated, allow that time before you escalate it."
   ]},
   { title:"If you still need to escalate", au:'mx_02b_troubleshoot_escalate.mp3', items:[
-      "Choose the issue type based on the action needed, not just the topic mentioned — that's what routes it to the right team.",
+      "Choose the Issue Type based on the issue you need resolved, not the team you want to reach.",
       "Include: member name and ID, benefit and service type, current info vs. requested change, and the relevant dates.",
       "Add the referral number when relevant, plus what troubleshooting you've already done and the outcome.",
       "Attach a screenshot or supporting documentation when relevant, and describe the requested resolution clearly."
@@ -376,14 +375,13 @@ var SUPPORT_FORM_STEP = { t:'formfill',
       options:['Illinois (IL)','Michigan (MI)'],
       hint:"Medicaid has this field and it is required. Choose the state the member's plan is in." },
     { key:'issuetype', label:'Issue Type', type:'select', required:true,
-      options:['Meals Issue','Initiate item exchange workflow','Update member referral information','Referral address change','Report an issue with referral','Program Leadership ONLY','Report system issue/outage','Account Creation/Deletion'],
-      hint:"Choose the Issue Type that matches the issue you need resolved, not the team you want to reach:",
+      options:['Meals Issue','Initiate item exchange workflow','Update member referral information','Report an issue with referral','Program Leadership ONLY','Report system issue/outage','Account Creation/Deletion'],
+      hint:"Choose the Issue Type for the main reason for the request, and add any other concerns in Additional comments. Program Leadership options are not for case managers:",
       hintRouting:[
         {label:'A problem with meals', dest:'Meals Issue'},
         {label:'Exchange an item', dest:'Initiate item exchange workflow'},
         {label:'Change information on a referral', dest:'Update member referral information'},
-        {label:'Change a referral\'s address', dest:'Referral address change'},
-        {label:'Something is wrong with a referral', dest:'Report an issue with referral'},
+        {label:'Something is wrong with a referral, such as a wrong service address', dest:'Report an issue with referral'},
         {label:'Benefits Hub is down or behaving incorrectly', dest:'Report system issue/outage'},
         {label:'New Benefits Hub user access, or removing a user', dest:'Account Creation/Deletion'}
       ] },

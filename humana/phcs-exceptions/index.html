@@ -309,9 +309,8 @@ var ICON_BLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 var ICON_SYS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>';
 
 var EXCEPTION_EXAMPLES = [
-  {icon:ICON_VISIT, label:'Service or hours question'},
-  {icon:ICON_REFERRAL, label:"Provider change or issue"},
-  {icon:ICON_BLOCK, label:"Address change or new discharge"},
+  {icon:ICON_VISIT, label:'Member question or referral update'},
+  {icon:ICON_REFERRAL, label:"Provider change or concern"},
   {icon:ICON_SYS, label:'System issues'}
 ];
 
@@ -336,10 +335,10 @@ var TROUBLESHOOT_CATEGORIES = [
       "Compare the requested service, hours, effective date, and provider against the current authorization."
   ]},
   { title:"Give it time", au:'px_02b_troubleshoot_time.mp3', items:[
-      "If a referral was just submitted or updated, allow at least 24 hours before treating it as a system issue."
+      "The service-level expectation is five business days. If a referral was just submitted or updated, allow that time before you escalate it."
   ]},
   { title:"If you still need to escalate", au:'px_02b_troubleshoot_escalate.mp3', items:[
-      "Choose the issue type based on the action needed, not just the topic mentioned — that's what routes it to the right team.",
+      "Choose the Issue Type based on the issue you need resolved, not the team you want to reach.",
       "Include: member name and ID, benefit and service type, current info vs. requested change, and the relevant dates.",
       "Add the referral number when relevant, plus what troubleshooting you've already done and the outcome.",
       "Attach a screenshot or supporting documentation when relevant, and describe the requested resolution clearly."
@@ -373,13 +372,13 @@ var SUPPORT_FORM_STEP = { t:'formfill',
     { key:'memberid', label:'Member ID', type:'text', required:true, placeholder:'Please provider the Member ID',
       hint:"The fastest way for whoever picks up the request to pull up the right member. Double-check it." },
     { key:'issuetype', label:'Issue Type', type:'select', required:true,
-      options:['Member: question about service/update referral info','Referral address change','Provider: change request/report a provider issue','PD- New Discharge','Report system issue/outage','Account Creation/Deletion','Other'],
-      hint:"Choose the Issue Type that matches the issue you need resolved, not the team you want to reach:",
+      options:['Member: question about service/update referral info','Referral address change','Provider: change request/report a provider issue','PD - New Discharge','Report system issue/outage','Account Creation/Deletion','Other'],
+      hint:"Choose the Issue Type for the main reason for the request, and add any other concerns in Additional comments. Choose Other only when none of the listed types fits:",
       hintRouting:[
         {label:'A member question, or a change to referral information', dest:'Member: question about service/update referral info'},
         {label:'Change a referral\'s service address', dest:'Referral address change'},
         {label:'Change or report a problem with a provider', dest:'Provider: change request/report a provider issue'},
-        {label:'A Post Discharge member has a new discharge', dest:'PD- New Discharge'},
+        {label:'A member has been newly discharged and needs services set up', dest:'PD - New Discharge'},
         {label:'Benefits Hub is down or behaving incorrectly', dest:'Report system issue/outage'},
         {label:'New Benefits Hub user access, or removing a user', dest:'Account Creation/Deletion'}
       ] },
