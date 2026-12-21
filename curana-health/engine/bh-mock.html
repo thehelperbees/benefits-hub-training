@@ -314,7 +314,7 @@ body.notes .newwrap { outline: 2px dashed #b99be9; outline-offset: 4px; border-r
 
 <script>
 /* =====================================================================================
-   HUMANA TRAINING DATA. Everything below is invented for training. Edit this block to
+   CURANA TRAINING DATA. Everything below is invented for training. Edit this block to
    change programs, amounts, questions or members; the screens read from it.
    Three program tracks: PHCS/PD (hours), Medicaid (count/lifetime/$), C3A (dollars).
    Unit: each program carries a "unit" field ("hours"|"dollars"|"meals"|"kits"|"units")
@@ -322,153 +322,1303 @@ body.notes .newwrap { outline: 2px dashed #b99be9; outline-offset: 4px; border-r
    data model for compatibility with the shared engine.
    ===================================================================================== */
 const CONFIG = {
-  today: "2026-12-03",
-  caseManager: { first: "Casey", last: "Trainer", email: "casey.trainer@example.test" },
-  trackingBase: "https://benefitshub.example.test/track/",
-
-  programs: {
-    // --- PHCS/PD Track ---
-    PHCS80:  { label: "PHCS", code: "H1036-077-000", hours: 80, unit: "hours", period: "Yearly", expiry: "yearEnd", service: "PC", icon: "home", uat: true, effective: "11/18/2026", authExpires: "12/31/2027", initialStatus: "Approved", authStatus: "New", encUnit: "hrs", periodFromReceived: true, sdqNarr: true, plainCart: true },
-    PD44:    { label: "Post Discharge", code: "H0028-067-000", hours: 44, unit: "hours", period: "Per discharge", expiry: "submitPlus30", service: "PD", icon: "hospital", uat: true, effective: "11/18/2026", authExpires: "1/18/2027", initialStatus: "Approved", authStatus: "New", encUnit: "hrs", periodFromReceived: true, periodDays: 60, sdqNarr: true, plainCart: true },
-
-    // --- Medicaid Track (Michigan) ---
-    MEALS_MI:  { label: "Medicaid Meals", code: "Humana_Medicaid-2027_Meals_12w-MI", hours: 252, unit: "points", period: "12 weeks (21/week)", expiry: "yearEnd", service: "MEALS", icon: "meals", uat: true, effective: "11/18/2026", authExpires: "12/31/2027", initialStatus: "Approved" },
-    FALL_MI:   { label: "Fall Prevention Kit", code: "Humana_Medicaid_Fall_Kit-MI", hours: 1, unit: "points", period: "Lifetime", expiry: "lifetime", onePer: "lifetime", service: "FALLKIT", icon: "shield", uat: true, effective: "11/18/2026", authExpires: "12/31/2026", initialStatus: "Approved" },
-    PERS_MI:   { label: "Medicaid PERS", code: "Humana_Medicaid-2027_PERS-MI", hours: 1, unit: "points", period: "Yearly", expiry: "yearEnd", onePer: "year", service: "PERS", icon: "store", uat: true, effective: "11/18/2026", authExpires: "12/31/2026", initialStatus: "Approved" },
-    HOUSING_MI:{ label: "Medicaid Housing Assistance", code: "Humana_Medicaid-2027_Housing_Assistance_500y-MI", hours: 500, unit: "points", period: "Yearly", expiry: "yearEnd", service: "HOUSING", icon: "store", uat: true, effective: "11/18/2026", authExpires: "12/31/2026", initialStatus: "Approved" },
-
-    // --- C3A Track ---
-    C3A500:  { label: "C3A", code: "H1036-054-000", hours: 500, unit: "dollars", period: "Yearly", expiry: "yearEnd", service: "URINAL", icon: "people", uat: true, effective: "11/18/2026", authExpires: "12/31/2027", initialStatus: "Approved", authStatus: "Active", periodFromReceived: true, periodEnd: "monthEnd", sdqNarr: true, plainCart: true, catalog: true },
+ "today": "2026-12-18",
+ "caseManager": {
+  "first": "Casey",
+  "last": "Trainer",
+  "email": "casey.trainer@example.test"
+ },
+ "trackingBase": "https://curanabenefits.example.test/track/",
+ "programs": {
+  "IHS84": {
+   "label": "In-Home Support",
+   "code": "",
+   "hours": 84,
+   "unit": "hours",
+   "period": "Yearly",
+   "expiry": "yearEnd",
+   "service": "PC",
+   "icon": "store",
+   "uat": true,
+   "effective": "1/1/2027",
+   "authExpires": "12/31/2027",
+   "initialStatus": "Approved",
+   "authStatus": "New",
+   "catalog": true,
+   "periodFromReceived": false,
+   "encUnit": "hrs",
+   "typedQty": true,
+   "cats": [
+    "In Home Support"
+   ]
   },
-
-  services: {
-    PC:   { id: 29351, name: "Personal Care", category: "In Home Support", desc: "- Help with Light Housekeeping - Help with washing, shampooing, getting in or out of the tub or shower, brushing teeth, and other aspects of personal grooming - Help Member with putting on or taking off clothing and footwear - Assist Member with getting on or off the toilet, commode, or bedpan, and to clean self, if the individual is incontinent - Obtain medication container from the storage area for the Member - Remind the Member that it is time to take the medication as prescribed - Observe the Member self-administering medication - Assist Member with getting to and from a bed or chair - Help Member move from one stationary point to another by removing obstacles, opening doors, and assisting with canes, wheelchairs, or other assistive devices - Assist with food preparation, meal reminders and assistance with feeding", descShort: "- Help with Light Housekeeping - Help with washing, shampooing, getting in or out of the tub or shower, brushing teeth, and other aspects of personal…", needOneYes: ["pcBathing", "pcDressing", "pcToileting", "pcTransferring", "pcMobility"], sdqs: ["pcNarr", "pcBathing", "pcDressing", "pcToileting", "pcTransferring", "pcMobility"] },
-    PD:   { id: 29354, name: "Post Discharge", category: "In Home Support", desc: "Referral expires 60 days from discharge date. 8 hours total Tasks: - Assessing the residential environment - Bathing - Assistance with dressing & clothing - Assisting with walking transfers - Feeding - Housekeeping - Errands", descShort: "Referral expires 60 days from discharge date. 8 hours total Tasks: - Assessing the residential environment - Bathing - Assistance with dressing & clothing -…", needOneYes: ["pdBathing", "pdDressing", "pdToileting", "pdTransferring", "pdMobility"], viewOrder: ["pdDischarge", "pdNarr", "pdBathing", "pdDressing", "pdToileting", "pdTransferring", "pdMobility"], sdqs: ["pdNarr", "pdDischarge", "pdBathing", "pdDressing", "pdToileting", "pdTransferring", "pdMobility"] },
-    MEALS:   { id: 25908, name: "Hive to Table 21 Meals per Week", category: "Meals", desc: "Weekly menu of 21 balanced meals to support overall wellness and recovery.", sdqs: ["mealDietary", "mealAllergens", "mealSpecial"] },
-    FALLKIT: { id: 17199, name: "Fall Prevention Kit", category: "Fall Prevention", desc: "Members who are at risk for falls may receive a Fall Prevention kit once per lifetime. Kit contains: Non-Slip Socks, Reacher/Grabber, Bathmat, Stair Treads....", sdqs: [] },
-    PERS:    { id: 30012, name: "PERS", category: "Personal Emergency Response", desc: "MGHome or MGMinilite device plus subscription, one per year. Device issues: Medical Guardian at 866-703-3079.", sdqs: ["bestNumber", "pp", "persDevice", "notes"] },
-    HOUSING: { id: 30013, name: "Housing Assistance Bill Pay", category: "Housing Assistance", desc: "Up to $500 per year for housing-related bills. Plan approval required. Not paid directly to the member. No rollover.", sdqs: ["bestNumber", "pp", "housingType", "housingAmount", "notes"] },
-    URINAL:    { id: 29093, name: "Urinal (men/women)", category: "Home Assistance Items", pts: 15, desc: "delivery of item to member's home", sdqs: [] },
-    RIDE:      { id: 29088, name: "One-Way Rideshare", category: "Transportation", pts: 60, desc: "Rideshare, Medical Sedan/Taxi, or Wheelchair Transportation - One-way trip up to 10 miles To complete transportation scheduling please call 888-...", sdqs: ["rideCmg", "rideGoal", "rideDx", "rideHow", "rideConfirm", "rideResources", "ridePickup", "rideDrop", "rideDate", "rideTime", "rideTz", "rideMobile", "rideSpecial"] },
-    BILLPAY:   { id: 32805, name: "General Supports for Living-Bill Pay", category: "Financial Assistance", pts: 0, byAmount: "bpAmount", desc: "Non-primarily health related benefit that can be used to assist members with addressing social determinants of health concerns as related to their...", sdqs: ["bpDx", "bpInvoice", "bpPayeeCost", "bpExpedite", "bpAmount", "bpVendor", "bpPayee", "bpPayeeAddr", "bpPayeePhone", "bpAcct", "bpMemberPhone", "bpAttest", "bpLandlord", "bpInfo", "bpDates"] },
-    UWM:       { id: 30031, name: "Incontinence underwear for men - heavy absorbency Lg/XL", category: "OTC Items", pts: 17, desc: "", sdqs: [] },
-    UWW:       { id: 30029, name: "Incontinence underwear for women - heavy absorbency Lg/XL", category: "OTC Items", pts: 17, desc: "", sdqs: [] },
+  "IHS60": {
+   "label": "In-Home Support",
+   "code": "",
+   "hours": 60,
+   "unit": "hours",
+   "period": "Yearly",
+   "expiry": "yearEnd",
+   "service": "PC",
+   "icon": "store",
+   "uat": true,
+   "effective": "1/1/2027",
+   "authExpires": "12/31/2027",
+   "initialStatus": "Approved",
+   "authStatus": "New",
+   "catalog": true,
+   "periodFromReceived": false,
+   "encUnit": "hrs",
+   "typedQty": true,
+   "cats": [
+    "In Home Support"
+   ]
   },
-
-
-  /* C3A service picker as shown in the Humana UAT captures. A null key means the service is listed but is not part of this training. */
-  catalog: [
-    ["In Home Support","Personal Care-4 hr",null],["In Home Support","Companion-2 hr",null],["In Home Support","Respite Care-4 hr",null],["In Home Support","Virtual Companion-1 hr",null],
-    ["Food","Mom's Meals: Lower Sodium-10 Meals",null],["Food","Mom's Meals: General Wellness-10 Meals",null],["Food","Mom's Meals: General Wellness-14 Meals",null],["Food","Mom's Meals: Lower Sodium-14 Meals",null],["Food","Mom's Meals: Diabetes-Friendly-10 Meals",null],["Food","Mom's Meals: Diabetes-Friendly-14 Meals",null],["Food","Mom's Meals: Heart-Friendly-10 Meals",null],["Food","Mom's Meals: Heart-Friendly-14 Meals",null],["Food","Mom's Meals: Renal-Friendly-10 Meals",null],["Food","Mom's Meals: Renal-Friendly-14 Meals",null],["Food","Mom's Meals: Gluten-Free-10 Meals",null],["Food","Mom's Meals: Gluten-Free-14 Meals",null],["Food","Mom's Meals: Protein Plus-10 Meals",null],["Food","Mom's Meals: Protein Plus-14 Meals",null],["Food","Mom's Meals: Vegetarian-10 Meals",null],["Food","Mom's Meals: Vegetarian-14 Meals",null],["Food","Mom's Meals: Pureed-10 Meals",null],["Food","Mom's Meals: Pureed-14 Meals",null],["Food","Mom's Produce: Mix of fruits and vegetables",null],["Food","Mom's Produce: Veggies only",null],["Food","Mom's Produce: Fruit Only",null],["Food","Mom's Produce: Snackable fruits and veggies",null],["Food","Mom's Meals 10 Meals per Week",null],["Food","Hive to Table Produce Box",null],["Meals","Mom's Meals 14 Meals per Week",null],["Transportation","One-Way Rideshare","RIDE"],["Transportation","Medical Sedan Ride",null],["Transportation","Wheelchair Van Ride",null],["Home Assistance Items","Urinal (men/women)","URINAL"],["OTC Items","Medicated lip treatment - squeeze tubes or jars",null],["OTC Items","Abreva Cold Sore Treatment",null],["OTC Items","Incontinence underwear for women - heavy absorbency Lg/XL",null],["OTC Items","Incontinence underwear for women - heavy absorbency Sm/Md",null],["OTC Items","Incontinence underwear for men - heavy absorbency Lg/XL",null],["OTC Items","Incontinence underwear for men - heavy absorbency Sm/Md",null],["OTC Items","Bladder control pad for women - Ultimate",null],["OTC Items","Bladder control pad for women - Maximum",null],["OTC Items","Bladder control pad for women - Moderate",null],["OTC Items","Bladder control pad for women - Light",null],["OTC Items","Bladder control guards for men",null],["OTC Items","Triple antibiotic ointment plus",null],["OTC Items","Replacement cane tips 5/8in",null],["OTC Items","Replacement cane tips 3/4in",null],["OTC Items","Dairy digestive supplement- lactase enzyme",null],["OTC Items","Motion Sickness Tablets Dimenhydrinate 50 mg",null],["OTC Items","Menthol/Benzocaine sore throat lozenges",null],["Financial Assistance","General Supports for Living-Bill Pay","BILLPAY"]
+  "TRAN24": {
+   "label": "Transportation",
+   "code": "",
+   "hours": 24,
+   "unit": "points",
+   "period": "Yearly",
+   "expiry": "yearEnd",
+   "service": "RIDE",
+   "icon": "store",
+   "uat": true,
+   "effective": "1/1/2027",
+   "authExpires": "12/31/2027",
+   "initialStatus": "Approved",
+   "authStatus": "New",
+   "catalog": true,
+   "periodFromReceived": false,
+   "encUnit": "rides",
+   "cats": [
+    "Transportation"
+   ]
+  },
+  "OTCD40": {
+   "label": "Over the Counter items",
+   "code": "",
+   "hours": 40,
+   "unit": "dollars",
+   "period": "Yearly",
+   "expiry": "yearEnd",
+   "service": "BPM",
+   "icon": "store",
+   "uat": true,
+   "effective": "1/1/2027",
+   "authExpires": "12/31/2027",
+   "initialStatus": "Approved",
+   "authStatus": "New",
+   "catalog": true,
+   "periodFromReceived": false,
+   "dollars": true,
+   "plainCart": true,
+   "cats": [
+    "Home Assistance Items",
+    "OTC Items"
+   ]
+  },
+  "OTCKC60": {
+   "label": "Over the Counter items",
+   "code": "",
+   "hours": 60,
+   "unit": "points",
+   "period": "Yearly",
+   "expiry": "yearEnd",
+   "service": "HSAN",
+   "icon": "store",
+   "uat": true,
+   "effective": "1/1/2027",
+   "authExpires": "12/31/2027",
+   "initialStatus": "Approved",
+   "authStatus": "New",
+   "catalog": true,
+   "periodFromReceived": false,
+   "encUnit": "pts",
+   "fixedPts": 5,
+   "cats": [
+    "Home Assistance Items",
+    "OTC Items"
+   ]
+  },
+  "RENT75": {
+   "label": "Rent/Mortgage",
+   "code": "",
+   "hours": 75,
+   "unit": "points",
+   "period": "Yearly",
+   "expiry": "yearEnd",
+   "service": "RENT",
+   "icon": "store",
+   "uat": true,
+   "effective": "1/1/2027",
+   "authExpires": "12/31/2027",
+   "initialStatus": "Approved",
+   "authStatus": "New",
+   "catalog": true,
+   "periodFromReceived": false,
+   "encUnit": "pts",
+   "cats": [
+    "Financial Assistance"
+   ]
+  },
+  "PERS1": {
+   "label": "Personal Emergency Response System",
+   "code": "",
+   "hours": 1,
+   "unit": "points",
+   "period": "Yearly",
+   "expiry": "yearEnd",
+   "service": "PERS",
+   "icon": "store",
+   "uat": true,
+   "effective": "1/1/2027",
+   "authExpires": "12/31/2027",
+   "initialStatus": "Approved",
+   "authStatus": "New",
+   "catalog": true,
+   "periodFromReceived": false,
+   "encUnit": "pts",
+   "cats": [
+    "Personal Emergency Response System"
+   ]
+  }
+ },
+ "services": {
+  "PC": {
+   "id": 29031,
+   "name": "Personal Care",
+   "category": "In Home Support",
+   "pts": 1,
+   "desc": "Assistance with bathing, dressing, walking, feeding and light housekeeping. Edit the quantity in your cart to the number of service hours that you would like to order.",
+   "sdqs": []
+  },
+  "HM": {
+   "id": 29032,
+   "name": "Homemaking",
+   "category": "In Home Support",
+   "pts": 1,
+   "desc": "Light housekeeping and home upkeep help. Edit the quantity in your cart to the number of service hours that you would like to order.",
+   "sdqs": []
+  },
+  "CC": {
+   "id": 29033,
+   "name": "Companion Care",
+   "category": "In Home Support",
+   "pts": 1,
+   "desc": "Companionship and supervision in the home. Edit the quantity in your cart to the number of service hours that you would like to order.",
+   "sdqs": []
+  },
+  "RIDE": {
+   "id": 25794,
+   "name": "One-way AssistRide",
+   "category": "Transportation",
+   "pts": 1,
+   "desc": "A one-way transportation service designed to provide safe and reliable travel options for individuals in need of assisted transport. To complete transportation scheduling please call the number in the confirmation.",
+   "sdqs": [
+    "rideDate",
+    "ridePickup",
+    "rideDesig",
+    "rideDest",
+    "rideTime",
+    "rideMobile",
+    "rideCompanion",
+    "rideHW",
+    "rideDevice",
+    "rideTransfer"
+   ]
+  },
+  "RENT": {
+   "id": 30340,
+   "name": "Rent/Mortgage Monthly Reimbursement",
+   "category": "Financial Assistance",
+   "pts": 75,
+   "desc": "Monthly reimbursement toward rent or mortgage, up to the plan allowance. A member can be reimbursed only once toward a given month in a year.",
+   "sdqs": [
+    "rentMonth"
+   ]
+  },
+  "PERS": {
+   "id": 30330,
+   "name": "Mobile Companion - Subscription",
+   "category": "Personal Emergency Response System",
+   "pts": 1,
+   "desc": "Wearable device with fall detection, live location tracking, and two-way emergency communication. One subscription per plan year.",
+   "sdqs": []
+  },
+  "HSAN": {
+   "id": 29906,
+   "name": "Hand sanitizer",
+   "category": "OTC Items",
+   "pts": 6.5,
+   "desc": "Delivery of item to member's home. Actual item may vary based on availability at the time of order.",
+   "sdqs": []
+  },
+  "APAD": {
+   "id": 29907,
+   "name": "Alcohol prep pads",
+   "category": "OTC Items",
+   "pts": 5.0,
+   "desc": "Delivery of item to member's home. Actual item may vary based on availability at the time of order.",
+   "sdqs": []
+  },
+  "HWIP": {
+   "id": 29908,
+   "name": "Hand sanitizer wipes",
+   "category": "OTC Items",
+   "pts": 7.5,
+   "desc": "Delivery of item to member's home. Actual item may vary based on availability at the time of order.",
+   "sdqs": []
+  },
+  "CPM": {
+   "id": 29909,
+   "name": "CPAP memory foam pillow",
+   "category": "OTC Items",
+   "pts": 22.0,
+   "desc": "Delivery of item to member's home. Actual item may vary based on availability at the time of order.",
+   "sdqs": []
+  },
+  "CPF": {
+   "id": 29910,
+   "name": "CPAP pillow - fiber filled",
+   "category": "OTC Items",
+   "pts": 18.0,
+   "desc": "Delivery of item to member's home. Actual item may vary based on availability at the time of order.",
+   "sdqs": []
+  },
+  "CFM": {
+   "id": 29911,
+   "name": "Cloth face masks",
+   "category": "OTC Items",
+   "pts": 9.0,
+   "desc": "Delivery of item to member's home. Actual item may vary based on availability at the time of order.",
+   "sdqs": []
+  },
+  "DFM": {
+   "id": 29912,
+   "name": "Disposable face masks",
+   "category": "OTC Items",
+   "pts": 8.0,
+   "desc": "Delivery of item to member's home. Actual item may vary based on availability at the time of order.",
+   "sdqs": []
+  },
+  "DGL": {
+   "id": 29913,
+   "name": "Disposable gloves - non-latex",
+   "category": "OTC Items",
+   "pts": 10.0,
+   "desc": "Delivery of item to member's home. Actual item may vary based on availability at the time of order.",
+   "sdqs": []
+  },
+  "DHA": {
+   "id": 29914,
+   "name": "Digital hearing amplifier",
+   "category": "OTC Items",
+   "pts": 35.0,
+   "desc": "Delivery of item to member's home. Actual item may vary based on availability at the time of order.",
+   "sdqs": []
+  },
+  "FCC": {
+   "id": 29915,
+   "name": "Flushable cleansing cloths",
+   "category": "OTC Items",
+   "pts": 6.0,
+   "desc": "Delivery of item to member's home. Actual item may vary based on availability at the time of order.",
+   "sdqs": []
+  },
+  "KTG": {
+   "id": 29816,
+   "name": "Key turning & grip aids",
+   "category": "Home Assistance Items",
+   "pts": 12.0,
+   "desc": "Delivery of item to member's home. Actual item may vary based on availability at the time of order.",
+   "sdqs": []
+  },
+  "MAG": {
+   "id": 29817,
+   "name": "Magnifying glass",
+   "category": "Home Assistance Items",
+   "pts": 9.0,
+   "desc": "Delivery of item to member's home. Actual item may vary based on availability at the time of order.",
+   "sdqs": []
+  },
+  "RDG": {
+   "id": 29818,
+   "name": "Reading glasses (4 pack)",
+   "category": "Home Assistance Items",
+   "pts": 15.0,
+   "desc": "Delivery of item to member's home. Actual item may vary based on availability at the time of order.",
+   "sdqs": []
+  },
+  "RCH": {
+   "id": 29819,
+   "name": "Reacher / Grabber (2027)",
+   "category": "Home Assistance Items",
+   "pts": 14.0,
+   "desc": "Delivery of item to member's home. Actual item may vary based on availability at the time of order.",
+   "sdqs": []
+  },
+  "CKU": {
+   "id": 29820,
+   "name": "Package of Cooking Utensils",
+   "category": "Home Assistance Items",
+   "pts": 16.0,
+   "desc": "Delivery of item to member's home. Actual item may vary based on availability at the time of order.",
+   "sdqs": []
+  },
+  "NSM": {
+   "id": 29821,
+   "name": "Non-Slip Floor Mats",
+   "category": "Home Assistance Items",
+   "pts": 20.0,
+   "desc": "Delivery of item to member's home. Actual item may vary based on availability at the time of order.",
+   "sdqs": []
+  },
+  "FSC": {
+   "id": 29822,
+   "name": "Set of Food Storage Containers",
+   "category": "Home Assistance Items",
+   "pts": 18.0,
+   "desc": "Delivery of item to member's home. Actual item may vary based on availability at the time of order.",
+   "sdqs": []
+  },
+  "SCL": {
+   "id": 29823,
+   "name": "Scale",
+   "category": "Home Assistance Items",
+   "pts": 17.0,
+   "desc": "Delivery of item to member's home. Actual item may vary based on availability at the time of order.",
+   "sdqs": []
+  },
+  "FMH": {
+   "id": 29824,
+   "name": "Face Mask and Hand Sanitizer",
+   "category": "Home Assistance Items",
+   "pts": 11.0,
+   "desc": "Delivery of item to member's home. Actual item may vary based on availability at the time of order.",
+   "sdqs": []
+  },
+  "GLC": {
+   "id": 29825,
+   "name": "Glasses Case",
+   "category": "Home Assistance Items",
+   "pts": 5.0,
+   "desc": "Delivery of item to member's home. Actual item may vary based on availability at the time of order.",
+   "sdqs": []
+  },
+  "BPM": {
+   "id": 29974,
+   "name": "Talking blood pressure monitor",
+   "category": "OTC Items",
+   "pts": 65.0,
+   "desc": "Delivery of item to members home. Similar to Omron actual item may vary based on availability at the time of order. **Limit one per plan year.",
+   "sdqs": []
+  }
+ },
+ "catalog": [
+  [
+   "Home Assistance Items",
+   "Key turning & grip aids",
+   "KTG"
   ],
-  c3aCatOrder: ["In Home Support","Food","Meals","Transportation","Home Assistance Items","OTC Items","Financial Assistance"],
-  sdqs: {
-    bestNumber: { q: "Best number to reach member", type: "Text", required: true },
-    pp: { group: true },
-    hospital: { q: "Current hospital / facility", type: "Text" },
-    anticipatedDischarge: { q: "Anticipated discharge date (may change)", type: "Date" },
-    careNeeded: { q: "Date care is needed", type: "Date", required: true },
-    supportNeeds: { q: "Support needs (select at least one)", type: "Multiple", required: true, list: "support" },
-    adlNeeds: { q: "Support needs - activities of daily living (select at least one)", type: "Multiple", required: true, list: "adl", min: 1, rule: true, help: "Annual PHCS requires help with at least one ADL." },
-    careInterest: { q: "Care interest confirmed with member?", type: "DropDown", options: ["Yes - member expressed interest", "Not yet - please confirm on outreach", "Speaking with POA / POC only"] },
-    notes: { q: "Notes for the THB coordinator", type: "Text" },
-    pdNarr: { q: "Referral Narrative", type: "Text" },
-    pdDischarge: { q: "What is the patient's discharge date?", type: "Date", required: true },
-    pdBathing: { q: "Do you need help with Bathing? Examples include help with washing, shampooing, getting in or out of the tub or shower, brushing teeth, and other aspects of personal grooming. Do you need help with any of those tasks?", type: "Text", required: true },
-    pdDressing: { q: "Do you need help with Dressing? Examples include Help with putting on or taking off clothing and footwear. Do you need help with any of those tasks?", type: "Text", required: true },
-    pdToileting: { q: "Do you need help with Toileting? Examples include Help with getting on or off the toilet, commode, or bedpan, assistance with cleaning themselves, or assistance if the individual is incontinent. Do you need help with any of these tasks?", type: "Text", required: true },
-    pdTransferring: { q: "Do you need help with Transferring? Examples include Help with getting to and from a bed or chair. Do you need help with any of these tasks?", type: "Text", required: true },
-    pdMobility: { q: "Do you need help with Walking and or Mobility? Examples include Help with moving from one stationary point to another by removing obstacles, opening doors, and assisting with canes, wheelchairs, or other assistive devices. Do you need help with any of these tasks?", type: "Text", required: true },
-    pcNarr: { q: "Referral Narrative", type: "Text" },
-    pcBathing: { q: "Do you need help with Bathing? Examples include help with washing, shampooing, getting in or out of the tub or shower, brushing teeth, and other aspects of personal grooming. Do you need help with any of those tasks?", type: "DropDown", required: true, options: ["Yes", "No"] },
-    pcDressing: { q: "Do you need help with Dressing? Examples include Help with putting on or taking off clothing and footwear. Do you need help with any of those tasks?", type: "DropDown", required: true, options: ["Yes", "No"] },
-    pcToileting: { q: "Do you need help with Toileting? Examples include Help with getting on or off the toilet, commode, or bedpan, assistance with cleaning themselves, or assistance if the individual is incontinent. Do you need help with any of these tasks?", type: "DropDown", required: true, options: ["Yes", "No"] },
-    pcTransferring: { q: "Do you need help with Transferring? Examples include Help with getting to and from a bed or chair. Do you need help with any of these tasks?", type: "DropDown", required: true, options: ["Yes", "No"] },
-    pcMobility: { q: "Do you need help with Walking and or Mobility? Examples include Help with moving from one stationary point to another by removing obstacles, opening doors, and assisting with canes, wheelchairs, or other assistive devices. Do you need help with any of these tasks?", type: "DropDown", required: true, options: ["Yes", "No"] },
-    mealDietary: { q: "Dietary Meal Type:", type: "DropDown", required: true, options: ["Heart-Friendly", "Diabetes-Friendly"] },
-    mealAllergens: { q: "Allergens (If the Allergen is contained anywhere in the meal kit, the meal will not be available to your client):", type: "Multiple", required: true, list: "allergens" },
-    mealSpecial: { q: "Special Delivery Instructions/Allergens/Food Preferences:", type: "Text" },
-    fallConfirm: { q: "Confirm: member is NOT in a residential or nursing facility", type: "DropDown", required: true, options: ["Confirmed - member is not in a residential or nursing facility", "Member IS in a facility - not eligible"] },
-    rideCmg: { q: "What Care Management Group are you representing?", type: "DropDown", required: true, options: ["Humana Care Support","Humana At Home SNP","Humana Transplant","Humana Beginnings","CarePlus- SNP","Care Plus","Delegated External Provider"] },
-    rideGoal: { q: "Healthcare goal:", type: "Text", required: true },
-    rideDx: { q: "Diagnosis:", type: "DropDown", required: true, options: ["Amyotrophic lateral sclerosis (ALS)", "Apastic anemia", "Asthma Chronic bronchitis", "Bipolar disorders", "Cancer excluding pre-cancer conditions or in-situ status", "Cardiac arrhythmias", "Chronic alcohol and other drug dependence", "Chronic heart failure", "Chronic venous thromboembolic disorder", "COPD", "Coronary artery disease", "Dementia", "Diabetes mellitus", "Emphysema", "End-stage liver disease", "End-stage renal disease (ESRD) requiring dialysis", "Epilepsy", "Extensive paralysis", "Hemophilia", "HIV/AIDS", "Huntington’s disease", "Immune thrombocytopenic purpura", "Major depressive disorders", "Multiple sclerosis", "Myelodysplastic syndrome", "Paranoid disorders", "Parkinson’s disease", "Peripheral vascular disease", "Polyarteritis nodosa", "Polymyalgia rheumatica", "Polymyositis", "Polyneuropathy", "Pulmonary fibrosis", "Pulmonary hypertension", "Rheumatoid arthritis", "Schizoaffective disorder", "Schizophrenia", "Sickle-cell disease (excluding sickle-cell trait)", "Spinal stenosis", "Stroke", "Stroke-related neurologic deficit", "Systemic lupus erythematosus"] },
-    rideHow: { q: "How will this help the member’s health and wellbeing.", type: "Text", required: true },
-    rideConfirm: { q: "I confirm that the member", type: "DropDown", required: true, options: ["Does not have benefits available on their plan","Has exhausted the benefits on their plan"] },
-    rideResources: { q: "I have assisted the member with accessing the following resources available within their community", type: "Text", required: true },
-    ridePickup: { q: "Ride pick up address", type: "Text", required: true },
-    rideDrop: { q: "Ride drop off address", type: "Text", required: true },
-    rideDate: { q: "Ride date (please allow one business day for booking)", type: "Date", required: true },
-    rideTime: { q: "Ride pick up time", type: "Time", required: true },
-    rideTz: { q: "Time Zone", type: "DropDown", required: true, options: ["Eastern","Central","Mountain","Pacific"] },
-    rideMobile: { q: "mobile number for ride updates (no special characters, please...only the digits)", type: "Number", required: true, ph: "Enter a number" },
-    rideSpecial: { q: "Special ride instructions. If this is an Emergent request, please initiate our Emergent workflow by pasting this link into a new browser window: https://forms.gle/9qtdirdm3P9ytxuM6", type: "Text", required: true },
-    bpDx: { q: "Diagnosis:", type: "DropDown", required: true, options: ["ALS", "Anxiety Disorders", "Apastic anemia", "Asthma Chronic bronchitis", "Bipolar disorder", "Cancer", "Cardiac arrhythmia", "Chronic alcohol/drug dependence (SUDs)", "Chronic fatigue syndrome", "Chronic Kidney Disease", "Chronic venous thromboembolic disorder", "Chronic heart failure", "COPD", "Coronary artery disease", "Cystic Fibrosis", "Dementia", "Dermatomyositis", "Diabetes mellitus", "Eating Disorders", "Emphysema", "Epilepsy", "Extensive paralysis", "Fibromyalgia", "Hemophilia", "HIV/AIDS", "Huntington’s disease", "Immune thrombocytopenic purpura", "Major depressive disorder", "Multiple sclerosis", "Myelodysplastic syndrome", "Paranoid disorders", "Parkinson’s disease", "Peripheral vascular disease", "Polyarteritis nodosa", "Polymyalgia rheumatica", "Polymyositis", "Polyneuropathy", "Post-organ transplantation", "Psoriatic arthritis", "PTSD", "Pulmonary fibrosis", "Pulmonary hypertension", "Rheumatoid arthritis", "Schizoaffective disorder", "Schizophrenia", "Scleroderma", "Sickle-cell disease", "Spinal cord injury", "Spinal stenosis", "Stroke", "Stroke-related neurologic deficit", "Systemic lupus erythematosus", "Valvular Heart disease"] },
-    bpInvoice: { q: "Invoice/Statement Total:", type: "Text", required: true },
-    bpPayeeCost: { q: "Payee transaction Costs", type: "Text" },
-    bpExpedite: { q: "Expedited Shipping for check payments. (Additional $20.00 fee will be deducted from allowance balance to cover shipping costs)", type: "DropDown", required: true, options: ["Yes","No"] },
-    bpAmount: { q: "Total Expected Transaction Amount", type: "Number", required: true, ph: "Enter a number" },
-    bpVendor: { q: "Provider / Vendor Type", type: "DropDown", required: true, options: ["Housing Assistance","Hotel/Motel Assistance","Utility Bill Assistance","Mobile Phone Assistance","Internet Bill Assistance","Home Phone Bill Asssistance"] },
-    bpPayee: { q: "Payee Name - Who is being paid ( e.g., Duke Energy, FPL, Verizon, AT&T) *Please inform the Vendor that THB will be reaching out to avoid delay in payment.*", type: "Text", required: true },
-    bpPayeeAddr: { q: "Payee Payment Address *Check payment may be necessary. Payment Address required. Payment address must be different from member's address", type: "Text", required: true },
-    bpPayeePhone: { q: "Payee Telephone Number *outreach to payee may be required. Telephone number required.", type: "Text", required: true },
-    bpAcct: { q: "Account Number * Invoice, Statement, or Address may be substituted if appropriate THB is not responsible for any misrouted payments if incorrect or incomplete information provided.", type: "Text", required: true },
-    bpMemberPhone: { q: "Please provide the member's telephone number associated with this account.", type: "Text", required: true },
-    bpAttest: { q: "I attest that I have assisted the member with accessing available community resources and can confirm that the member does not have similar benefits available to them.", type: "DropDown", required: true, options: ["Yes"] },
-    bpLandlord: { q: "Please provide the landlords email address if this the request is for rent payment", type: "Text" },
-    bpInfo: { q: "Please provide any additional information that may be helpful to complete this transaction. Ie website address for payment, PIN, name of the account holder if not in the member's name. (DO NOT INCLUDE any Passwords, UserNames, or any part of the member's SS #)", type: "Text" },
-    bpDates: { q: "Date(s) of service:", type: "Text", required: true },
-    persDevice: { q: "PERS device preference", type: "DropDown", options: ["MGHome", "MGMinilite"] },
-    housingType: { q: "Type of housing assistance", type: "Text", required: true },
-    housingAmount: { q: "Requested amount (up to $500)", type: "Text", required: true },
-  },
-
-  pointPerson: [
-    { k: "name", q: "Point person {n} name", type: "Text", req1: true, help1: "Who THB should work with to arrange care." },
-    { k: "rel", q: "Point person {n} relationship to member", type: "DropDown", req1: true, options: ["Member (self)", "Power of Attorney (POA)", "Point of Contact (POC) / family", "Facility / discharge planner", "Care Manager"] },
-    { k: "phi", q: "Can PHI be shared with point person {n}?", type: "DropDown", req1: true, options: ["Yes - PHI may be shared", "No - treat as non-authorized", "Member contact only"] },
-    { k: "email", q: "Point person {n} email", type: "Text" },
-    { k: "mobile", q: "Point person {n} mobile", type: "Text" },
-    { k: "home", q: "Point person {n} home phone", type: "Text" },
-    { k: "time", q: "Point person {n} best time to reach", type: "Text" },
+  [
+   "Home Assistance Items",
+   "Magnifying glass",
+   "MAG"
   ],
-
-  lists: {
-    support: [["ADL: Bathing & personal hygiene"], ["ADL: Dressing & grooming"], ["ADL: Toileting & continence"], ["ADL: Transfer assistance (bed / chair)"], ["ADL: Ambulation & mobility"], ["ADL: Feeding assistance"], ["IADL: Meal preparation"], ["IADL: Medication reminders"], ["IADL: Light housekeeping"]],
-    allergens: [["Milk"], ["Fish"], ["Shellfish"], ["Tree Nuts"], ["Sesame"], ["Egg"], ["Peanut"], ["Soy"], ["Wheat"], ["None"]],
-    adl: [["Bathing & personal hygiene"], ["Dressing & grooming"], ["Toileting & continence"], ["Transfer assistance (bed / chair)"], ["Ambulation & mobility"], ["Feeding assistance"]],
-  },
-
-  closeReasons: ["Member declined service", "Member no longer eligible", "Entered in error", "Readmission (new discharge)"],
-
-  members: [
-    { id: "Test1414", first: "Member", last: "Test14", dob: "1960-01-14", phone: "1414141414", mobile: "1414141414", email: "", lang: "Spanish",
-      addr: "1414 Helpful way", city: "Miami", state: "FL", zip: "33101", plan: "H1036-077-000", planType: "Individual",
-      programs: ["PHCS80"], authIds: { PHCS80: 407 },
-      referrals: [] },
-    { id: "Test1515", first: "Member", last: "Test15", dob: "1960-01-15", phone: "1515151515", mobile: "1515151515", email: "", lang: "English",
-      addr: "1515 Helpful way", city: "Miami", state: "FL", zip: "33101", plan: "H0028-067-000", planType: "Individual",
-      programs: ["PD44"], authIds: { PD44: 408 },
-      referrals: [] },
-    { id: "TESTIS333", first: "Member", last: "Test3", dob: "1961-01-03", phone: "3333333333", mobile: "3333333333", email: "", lang: "N/A",
-      addr: "333 Helpful Way, 7800 E JEFFERSON AVE", city: "DETROIT", state: "MI", zip: "48214", plan: "331967-001-000", planType: "Medicaid",
-      programs: ["FALL_MI", "HOUSING_MI", "MEALS_MI", "PERS_MI"],
-      referrals: [
-        ["MEALS_MI", "2026-11-18", "Completed", 252, 252, { id: 2382, provider: "Test Provider", providerId: "333", createdBy: "Training User", modBy: "Provider Trainer", answers: { mealDietary: "Heart-Friendly", mealAllergens: ["Soy"], mealSpecial: "testing" },
-          enc: { id: 1350, date: "2026-11-18", tasks: [["Delivery Status", 1, "Confirmation: test"], ["Ship Date", 1, "Completed: 11/19/2026"], ["Delivery Date", 1, "Completed: 11/19/2026"], ["Merchant Order ID", 0, ""], ["Tracking Number", 1, "Confirmation: 123456"], ["Carrier", 1, "Confirmation: UPS"], ["Tracking URL", 1, "Confirmation: 123456"]] } }],
-        ["FALL_MI", "2026-11-18", "Completed", 1, 1, { id: 2380, provider: "Test Provider", providerId: "333", createdBy: "Training User", modBy: "Provider Trainer", answers: {},
-          enc: { id: 1352, date: "2026-11-18", tasks: [["Order Placed", 1, ""], ["Tracking (tracking #)", 1, "Confirmation: 123456"]] } }]] },
-    { id: "TESTIS444", first: "Member", last: "Test4", dob: "1961-01-04", phone: "4444444444", mobile: "4444444444", email: "", lang: "N/A",
-      addr: "444 Helpful Way", city: "ROSEVILLE", state: "MI", zip: "48066", plan: "331955-001-000", planType: "Medicaid",
-      programs: ["FALL_MI", "HOUSING_MI", "MEALS_MI", "PERS_MI"],
-      referrals: [] },
-    { id: "Test999", first: "Member", last: "Test9", dob: "1960-01-09", phone: "9999999999", mobile: "9999999999", email: "", lang: "English",
-      addr: "999 Helpful way", city: "Miami", state: "FL", zip: "33157", plan: "H1036-054-000", planType: "Individual",
-      programs: ["C3A500"], authIds: { C3A500: 401 },
-      referrals: [
-        ["C3A500", "2026-11-18", "Completed", 17, 17, { id: 2385, svc: "UWM", provider: "Test Provider", providerId: "333", createdBy: "Training User", modBy: "Provider Trainer",
-          enc: { id: 1351, date: "2026-11-18", tasks: [["Projected Delivery Date", 1, "Completed: 11/19/2026"], ["Tracking (tracking #)", 1, "Confirmation: 123456"], ["Payment type (credit card, paper check, echeck)", 1, "Confirmation: 123456"]] } }],
-        ["C3A500", "2026-11-18", "Expired", 17, 0, { id: 2384, svc: "UWW", createdBy: "Training User", expiredHours: 17 }]] },
+  [
+   "Home Assistance Items",
+   "Reading glasses (4 pack)",
+   "RDG"
   ],
+  [
+   "Home Assistance Items",
+   "Reacher / Grabber (2027)",
+   "RCH"
+  ],
+  [
+   "Home Assistance Items",
+   "Package of Cooking Utensils",
+   "CKU"
+  ],
+  [
+   "Home Assistance Items",
+   "Non-Slip Floor Mats",
+   "NSM"
+  ],
+  [
+   "Home Assistance Items",
+   "Set of Food Storage Containers",
+   "FSC"
+  ],
+  [
+   "Home Assistance Items",
+   "Scale",
+   "SCL"
+  ],
+  [
+   "Home Assistance Items",
+   "Face Mask and Hand Sanitizer",
+   "FMH"
+  ],
+  [
+   "Home Assistance Items",
+   "Glasses Case",
+   "GLC"
+  ],
+  [
+   "In Home Support",
+   "Personal Care",
+   "PC"
+  ],
+  [
+   "In Home Support",
+   "Homemaking",
+   "HM"
+  ],
+  [
+   "In Home Support",
+   "Companion Care",
+   "CC"
+  ],
+  [
+   "Transportation",
+   "One-way AssistRide",
+   "RIDE"
+  ],
+  [
+   "Transportation",
+   "Stretcher Van",
+   null
+  ],
+  [
+   "Transportation",
+   "Rideshare",
+   null
+  ],
+  [
+   "Transportation",
+   "Medical Sedan",
+   null
+  ],
+  [
+   "Transportation",
+   "Wheelchair Van",
+   null
+  ],
+  [
+   "Financial Assistance",
+   "Rent/Mortgage Monthly Reimbursement",
+   "RENT"
+  ],
+  [
+   "Personal Emergency Response System",
+   "Mobile Companion - Subscription",
+   "PERS"
+  ],
+  [
+   "OTC Items",
+   "Hand sanitizer",
+   "HSAN"
+  ],
+  [
+   "OTC Items",
+   "Alcohol prep pads",
+   "APAD"
+  ],
+  [
+   "OTC Items",
+   "Hand sanitizer wipes",
+   "HWIP"
+  ],
+  [
+   "OTC Items",
+   "CPAP memory foam pillow",
+   "CPM"
+  ],
+  [
+   "OTC Items",
+   "CPAP pillow - fiber filled",
+   "CPF"
+  ],
+  [
+   "OTC Items",
+   "Cloth face masks",
+   "CFM"
+  ],
+  [
+   "OTC Items",
+   "Disposable face masks",
+   "DFM"
+  ],
+  [
+   "OTC Items",
+   "Disposable gloves - non-latex",
+   "DGL"
+  ],
+  [
+   "OTC Items",
+   "Digital hearing amplifier",
+   "DHA"
+  ],
+  [
+   "OTC Items",
+   "Flushable cleansing cloths",
+   "FCC"
+  ],
+  [
+   "OTC Items",
+   "Talking blood pressure monitor",
+   "BPM"
+  ]
+ ],
+ "c3aCatOrder": [
+  "Home Assistance Items",
+  "In Home Support",
+  "Transportation",
+  "Financial Assistance",
+  "Personal Emergency Response System",
+  "OTC Items"
+ ],
+ "sdqs": {
+  "rideDate": {
+   "q": "Ride date (please allow one business day for booking)",
+   "type": "Date",
+   "required": true
+  },
+  "ridePickup": {
+   "q": "Ride pick up location",
+   "type": "Text",
+   "required": true
+  },
+  "rideDesig": {
+   "q": "Designated pickup location (e.g., apartment# and building#)",
+   "type": "Text",
+   "required": true
+  },
+  "rideDest": {
+   "q": "Ride Destination",
+   "type": "Text",
+   "required": true
+  },
+  "rideTime": {
+   "q": "Ride pick up time",
+   "type": "Time",
+   "required": true
+  },
+  "rideMobile": {
+   "q": "Member mobile #",
+   "type": "Text",
+   "required": false
+  },
+  "rideCompanion": {
+   "q": "If anyone is accompanying you on this ride, please provide details",
+   "type": "Text",
+   "required": false
+  },
+  "rideHW": {
+   "q": "Height and weight",
+   "type": "Text",
+   "required": true
+  },
+  "rideDevice": {
+   "q": "Mobility assistance device type and details (wheelchair, rollator, etc...)",
+   "type": "Text",
+   "required": true
+  },
+  "rideTransfer": {
+   "q": "Do you require assistance with transferring?",
+   "type": "DropDown",
+   "required": true,
+   "options": [
+    "Yes",
+    "No"
+   ]
+  },
+  "rentMonth": {
+   "q": "Month the reimbursement applies to",
+   "type": "DropDown",
+   "required": true,
+   "options": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+   ]
+  }
+ },
+ "pointPerson": [],
+ "lists": {},
+ "closeReasons": [
+  "Entered in error"
+ ],
+ "members": [
+  {
+   "id": "Test0101",
+   "first": "Member",
+   "last": "Test01",
+   "dob": "1950-01-01",
+   "phone": "5555550100",
+   "mobile": "5555550100",
+   "email": "",
+   "lang": "N/A",
+   "addr": "101 Helpful Way",
+   "city": "Sacramento",
+   "state": "CA",
+   "zip": "95814",
+   "plan": "H3274-001",
+   "opt": "HMOISNP",
+   "planType": "Individual",
+   "programs": [
+    "TRAN24",
+    "IHS84",
+    "OTCD40"
+   ],
+   "referrals": []
+  },
+  {
+   "id": "Test0202",
+   "first": "Member",
+   "last": "Test02",
+   "dob": "1950-01-01",
+   "phone": "5555550100",
+   "mobile": "5555550100",
+   "email": "",
+   "lang": "N/A",
+   "addr": "202 Helpful Way",
+   "city": "Baltimore",
+   "state": "MD",
+   "zip": "21401",
+   "plan": "H6959-001",
+   "opt": "HMOISNP",
+   "planType": "Individual",
+   "programs": [
+    "OTCKC60"
+   ],
+   "referrals": []
+  },
+  {
+   "id": "Test0303",
+   "first": "Member",
+   "last": "Test03",
+   "dob": "1950-01-01",
+   "phone": "5555550100",
+   "mobile": "5555550100",
+   "email": "",
+   "lang": "N/A",
+   "addr": "303 Helpful Way",
+   "city": "Baton Rouge",
+   "state": "LA",
+   "zip": "70802",
+   "plan": "H6566-001",
+   "opt": "HMOISNP",
+   "planType": "Individual",
+   "programs": [
+    "OTCD40"
+   ],
+   "referrals": []
+  },
+  {
+   "id": "Test0404",
+   "first": "Member",
+   "last": "Test04",
+   "dob": "1950-01-01",
+   "phone": "5555550100",
+   "mobile": "5555550100",
+   "email": "",
+   "lang": "N/A",
+   "addr": "404 Helpful Way",
+   "city": "Richmond",
+   "state": "VA",
+   "zip": "23219",
+   "plan": "H2185-003",
+   "opt": "HMOISNP",
+   "planType": "Individual",
+   "programs": [
+    "OTCD40",
+    "TRAN24"
+   ],
+   "referrals": []
+  },
+  {
+   "id": "Test0505",
+   "first": "Member",
+   "last": "Test05",
+   "dob": "1950-01-01",
+   "phone": "5555550100",
+   "mobile": "5555550100",
+   "email": "",
+   "lang": "N/A",
+   "addr": "505 Helpful Way",
+   "city": "Nashville",
+   "state": "TN",
+   "zip": "37203",
+   "plan": "H4172-003",
+   "opt": "HMOISNP",
+   "planType": "Individual",
+   "programs": [
+    "OTCD40",
+    "IHS84"
+   ],
+   "referrals": []
+  },
+  {
+   "id": "Test0606",
+   "first": "Member",
+   "last": "Test06",
+   "dob": "1950-01-01",
+   "phone": "5555550100",
+   "mobile": "5555550100",
+   "email": "",
+   "lang": "N/A",
+   "addr": "606 Helpful Way",
+   "city": "Columbus",
+   "state": "OH",
+   "zip": "43215",
+   "plan": "H8797-004",
+   "opt": "HMOISNP",
+   "planType": "Individual",
+   "programs": [
+    "TRAN24",
+    "OTCD40",
+    "IHS60",
+    "RENT75"
+   ],
+   "referrals": []
+  },
+  {
+   "id": "Test0707",
+   "first": "Member",
+   "last": "Test07",
+   "dob": "1950-01-01",
+   "phone": "5555550100",
+   "mobile": "5555550100",
+   "email": "",
+   "lang": "N/A",
+   "addr": "707 Helpful Way",
+   "city": "Atlanta",
+   "state": "GA",
+   "zip": "30334",
+   "plan": "H3291-002",
+   "opt": "HMOISNP",
+   "planType": "Individual",
+   "programs": [
+    "PERS1",
+    "IHS84"
+   ],
+   "referrals": []
+  },
+  {
+   "id": "Test1101",
+   "first": "Member",
+   "last": "Test11",
+   "dob": "1950-01-01",
+   "phone": "5555550100",
+   "mobile": "5555550100",
+   "email": "",
+   "lang": "N/A",
+   "addr": "111 Helpful Way",
+   "city": "Sacramento",
+   "state": "CA",
+   "zip": "95814",
+   "plan": "H3274-001",
+   "opt": "HMOISNP",
+   "planType": "Individual",
+   "programs": [
+    "IHS84"
+   ],
+   "referrals": [
+    [
+     "IHS84",
+     "2026-12-08",
+     "Expired",
+     12,
+     0,
+     {
+      "id": 2409,
+      "svc": "HM",
+      "createdBy": "Training User",
+      "expiredHours": 12
+     }
+    ],
+    [
+     "IHS84",
+     "2026-12-08",
+     "Completed",
+     72,
+     72,
+     {
+      "id": 2410,
+      "svc": "PC",
+      "provider": "Test Provider",
+      "providerId": "333",
+      "createdBy": "Training User",
+      "modBy": "Provider Trainer",
+      "enc": {
+       "id": 1410,
+       "date": "2026-12-10",
+       "tasks": [
+        [
+         "Bathing/Showering - BAH",
+         1,
+         "Completed"
+        ],
+        [
+         "Dressing/Grooming - DRS",
+         1,
+         "Completed"
+        ],
+        [
+         "Walking/Mobility - MOB",
+         1,
+         "Completed"
+        ],
+        [
+         "Transportation provided",
+         0,
+         "N/A"
+        ]
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "Test1102",
+   "first": "Member",
+   "last": "Test12",
+   "dob": "1950-01-01",
+   "phone": "5555550100",
+   "mobile": "5555550100",
+   "email": "",
+   "lang": "N/A",
+   "addr": "111 Helpful Way",
+   "city": "Baltimore",
+   "state": "MD",
+   "zip": "21401",
+   "plan": "H6959-001",
+   "opt": "HMOISNP",
+   "planType": "Individual",
+   "programs": [
+    "OTCKC60"
+   ],
+   "referrals": [
+    [
+     "OTCKC60",
+     "2026-12-08",
+     "Expired",
+     5,
+     0,
+     {
+      "id": 2411,
+      "svc": "APAD",
+      "createdBy": "Training User",
+      "expiredHours": 5
+     }
+    ],
+    [
+     "OTCKC60",
+     "2026-12-08",
+     "Completed",
+     5,
+     5,
+     {
+      "id": 2412,
+      "svc": "HSAN",
+      "provider": "Test Provider",
+      "providerId": "333",
+      "createdBy": "Training User",
+      "modBy": "Provider Trainer",
+      "enc": {
+       "id": 1412,
+       "date": "2026-12-10",
+       "tasks": [
+        [
+         "Projected Delivery Date",
+         1,
+         "Completed: 12/10/2026"
+        ],
+        [
+         "Tracking (tracking #)",
+         1,
+         "Confirmation: 123456"
+        ]
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "Test1103",
+   "first": "Member",
+   "last": "Test13",
+   "dob": "1950-01-01",
+   "phone": "5555550100",
+   "mobile": "5555550100",
+   "email": "",
+   "lang": "N/A",
+   "addr": "111 Helpful Way",
+   "city": "Baton Rouge",
+   "state": "LA",
+   "zip": "70802",
+   "plan": "H6566-001",
+   "opt": "HMOISNP",
+   "planType": "Individual",
+   "programs": [
+    "OTCD40"
+   ],
+   "referrals": [
+    [
+     "OTCD40",
+     "2026-12-08",
+     "Expired",
+     5.0,
+     0,
+     {
+      "id": 2413,
+      "svc": "APAD",
+      "createdBy": "Training User",
+      "expiredHours": 5.0
+     }
+    ],
+    [
+     "OTCD40",
+     "2026-12-08",
+     "Completed",
+     6.5,
+     6.5,
+     {
+      "id": 2414,
+      "svc": "HSAN",
+      "provider": "Test Provider",
+      "providerId": "333",
+      "createdBy": "Training User",
+      "modBy": "Provider Trainer",
+      "enc": {
+       "id": 1414,
+       "date": "2026-12-10",
+       "tasks": [
+        [
+         "Projected Delivery Date",
+         1,
+         "Completed: 12/10/2026"
+        ],
+        [
+         "Tracking (tracking #)",
+         1,
+         "Confirmation: 123456"
+        ]
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "Test1104",
+   "first": "Member",
+   "last": "Test14",
+   "dob": "1950-01-01",
+   "phone": "5555550100",
+   "mobile": "5555550100",
+   "email": "",
+   "lang": "N/A",
+   "addr": "111 Helpful Way",
+   "city": "Richmond",
+   "state": "VA",
+   "zip": "23219",
+   "plan": "H2185-003",
+   "opt": "HMOISNP",
+   "planType": "Individual",
+   "programs": [
+    "OTCD40"
+   ],
+   "referrals": [
+    [
+     "OTCD40",
+     "2026-12-08",
+     "Expired",
+     5.0,
+     0,
+     {
+      "id": 2415,
+      "svc": "APAD",
+      "createdBy": "Training User",
+      "expiredHours": 5.0
+     }
+    ],
+    [
+     "OTCD40",
+     "2026-12-08",
+     "Completed",
+     6.5,
+     6.5,
+     {
+      "id": 2416,
+      "svc": "HSAN",
+      "provider": "Test Provider",
+      "providerId": "333",
+      "createdBy": "Training User",
+      "modBy": "Provider Trainer",
+      "enc": {
+       "id": 1416,
+       "date": "2026-12-10",
+       "tasks": [
+        [
+         "Projected Delivery Date",
+         1,
+         "Completed: 12/10/2026"
+        ],
+        [
+         "Tracking (tracking #)",
+         1,
+         "Confirmation: 123456"
+        ]
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "Test1105",
+   "first": "Member",
+   "last": "Test15",
+   "dob": "1950-01-01",
+   "phone": "5555550100",
+   "mobile": "5555550100",
+   "email": "",
+   "lang": "N/A",
+   "addr": "111 Helpful Way",
+   "city": "Nashville",
+   "state": "TN",
+   "zip": "37203",
+   "plan": "H4172-003",
+   "opt": "HMOISNP",
+   "planType": "Individual",
+   "programs": [
+    "IHS84"
+   ],
+   "referrals": [
+    [
+     "IHS84",
+     "2026-12-08",
+     "Expired",
+     12,
+     0,
+     {
+      "id": 2417,
+      "svc": "HM",
+      "createdBy": "Training User",
+      "expiredHours": 12
+     }
+    ],
+    [
+     "IHS84",
+     "2026-12-08",
+     "Completed",
+     72,
+     72,
+     {
+      "id": 2418,
+      "svc": "PC",
+      "provider": "Test Provider",
+      "providerId": "333",
+      "createdBy": "Training User",
+      "modBy": "Provider Trainer",
+      "enc": {
+       "id": 1418,
+       "date": "2026-12-10",
+       "tasks": [
+        [
+         "Bathing/Showering - BAH",
+         1,
+         "Completed"
+        ],
+        [
+         "Dressing/Grooming - DRS",
+         1,
+         "Completed"
+        ],
+        [
+         "Walking/Mobility - MOB",
+         1,
+         "Completed"
+        ],
+        [
+         "Transportation provided",
+         0,
+         "N/A"
+        ]
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "Test1106",
+   "first": "Member",
+   "last": "Test16",
+   "dob": "1950-01-01",
+   "phone": "5555550100",
+   "mobile": "5555550100",
+   "email": "",
+   "lang": "N/A",
+   "addr": "111 Helpful Way",
+   "city": "Columbus",
+   "state": "OH",
+   "zip": "43215",
+   "plan": "H8797-004",
+   "opt": "HMOISNP",
+   "planType": "Individual",
+   "programs": [
+    "IHS60"
+   ],
+   "referrals": [
+    [
+     "IHS60",
+     "2026-12-08",
+     "Expired",
+     12,
+     0,
+     {
+      "id": 2419,
+      "svc": "HM",
+      "createdBy": "Training User",
+      "expiredHours": 12
+     }
+    ],
+    [
+     "IHS60",
+     "2026-12-08",
+     "Completed",
+     48,
+     48,
+     {
+      "id": 2420,
+      "svc": "PC",
+      "provider": "Test Provider",
+      "providerId": "333",
+      "createdBy": "Training User",
+      "modBy": "Provider Trainer",
+      "enc": {
+       "id": 1420,
+       "date": "2026-12-10",
+       "tasks": [
+        [
+         "Bathing/Showering - BAH",
+         1,
+         "Completed"
+        ],
+        [
+         "Dressing/Grooming - DRS",
+         1,
+         "Completed"
+        ],
+        [
+         "Walking/Mobility - MOB",
+         1,
+         "Completed"
+        ],
+        [
+         "Transportation provided",
+         0,
+         "N/A"
+        ]
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "Test1107",
+   "first": "Member",
+   "last": "Test17",
+   "dob": "1950-01-01",
+   "phone": "5555550100",
+   "mobile": "5555550100",
+   "email": "",
+   "lang": "N/A",
+   "addr": "111 Helpful Way",
+   "city": "Atlanta",
+   "state": "GA",
+   "zip": "30334",
+   "plan": "H3291-002",
+   "opt": "HMOISNP",
+   "planType": "Individual",
+   "programs": [
+    "IHS84"
+   ],
+   "referrals": [
+    [
+     "IHS84",
+     "2026-12-08",
+     "Expired",
+     12,
+     0,
+     {
+      "id": 2421,
+      "svc": "HM",
+      "createdBy": "Training User",
+      "expiredHours": 12
+     }
+    ],
+    [
+     "IHS84",
+     "2026-12-08",
+     "Completed",
+     72,
+     72,
+     {
+      "id": 2422,
+      "svc": "PC",
+      "provider": "Test Provider",
+      "providerId": "333",
+      "createdBy": "Training User",
+      "modBy": "Provider Trainer",
+      "enc": {
+       "id": 1422,
+       "date": "2026-12-10",
+       "tasks": [
+        [
+         "Bathing/Showering - BAH",
+         1,
+         "Completed"
+        ],
+        [
+         "Dressing/Grooming - DRS",
+         1,
+         "Completed"
+        ],
+        [
+         "Walking/Mobility - MOB",
+         1,
+         "Completed"
+        ],
+        [
+         "Transportation provided",
+         0,
+         "N/A"
+        ]
+       ]
+      }
+     }
+    ]
+   ]
+  }
+ ]
 };
 
 const NOTES = {
@@ -481,9 +1631,9 @@ const NOTES = {
   noMemberContact: "Medicaid: no direct member channels. Only CMs contact THB.",
   noStatusChange: "C3A: CMs cannot change referral status themselves. Changes go through the C3A Zendesk form.",
   noCallbacks: "C3A: no callbacks are offered.",
-  noDemographics: "THB cannot change member demographics. Humana handles those.",
+  noDemographics: "THB cannot change member demographics. The plan handles those.",
   addressLock: "An alternative service address cannot be updated after referral creation. Close and resubmit.",
-  sdqAssumed: "Placeholder question, not yet confirmed from Humana UAT. Confirm or remove before training.",
+  sdqAssumed: "Placeholder question, not yet confirmed from Curana UAT. Confirm or remove before training.",
   narrative: "Care managers write the referral narrative on Add Referral and can edit it later (250 characters).",
   fallFacility: "Fall Prevention Kit is not for members in residential or nursing facilities.",
   mealsElig: "Meals benefit requires a diagnosis of CHF or diabetes.",
@@ -497,6 +1647,8 @@ const D = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(D
 const iso = (dt) => dt.toISOString().slice(0, 10);
 const addDays = (s, n) => { const d = D(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
 const fmt = (s) => { if (!s) return "-"; const d = D(s); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}/${d.getUTCFullYear()}`; };
+const money = (n) => "$" + Number(n).toFixed(2);
+const unitOf = (p) => (p.dollars ? "dollars" : "points");
 const quarterEnd = (s) => { const d = D(s); const q = Math.floor(d.getUTCMonth() / 3); return iso(new Date(Date.UTC(d.getUTCFullYear(), q * 3 + 3, 0))); };
 const quarterOf = (s) => `Q${Math.floor(D(s).getUTCMonth() / 3) + 1} ${D(s).getUTCFullYear()}`;
 const yearEnd = (s) => `${s.slice(0, 4)}-12-31`;
@@ -713,11 +1865,11 @@ function authSection(m, a) {
     <div class="authrow">
       <div><div class="k">Effective</div><div class="v">${p.effective || "1/1/2027"}</div></div>
       <div><div class="k">Expires</div><div class="v">${p.authExpires || "12/31/2027"}</div></div>
-      <div><div class="k">Plan code / option</div><div class="v">${esc(m.plan)}/-</div></div>
-      <div><div class="k">Plan Allowance</div><div class="v">${b.allowance.toFixed(2)}</div></div>
+      <div><div class="k">Plan code / option</div><div class="v">${esc(m.plan)}/${esc(m.opt || "-")}</div></div>
+      ${p.dollars ? `<div><div class="k" style="font-weight:700;color:var(--ink)">Available Balance</div><div class="v" style="color:#3f7d3f;font-weight:700">${money(b.remaining)}</div></div>` : `<div><div class="k">Plan Allowance</div><div class="v">${b.allowance.toFixed(2)}</div></div>
       <div><div class="k">Used</div><div class="v">${b.used.toFixed(2)}</div></div>
       <div><div class="k">Pending</div><div class="v">${b.pending.toFixed(2)}</div></div>
-      <div><div class="k">Remaining</div><div class="v">${b.remaining.toFixed(2)}</div></div>
+      <div><div class="k">Remaining</div><div class="v">${b.remaining.toFixed(2)}</div></div>`}
       <div class="btncell"><button class="btn btn-primary" data-add-ref="${a.id}" type="button">Add Referral</button>${p.topUp ? nb("topUp") : ""}</div>
     </div>
     ${refs.length ? referralsTable(m, refs) : `<div class="hint">No referrals found for ${esc(p.label)} benefit.</div>`}`;
@@ -726,11 +1878,11 @@ function authSection(m, a) {
 function referralsTable(m, refs) {
   const uat = !!CONFIG.programs[refs[0].program].uat;
   return `<div class="tscroll"><table>
-    <thead><tr><th>Received</th><th>Status</th><th>Service</th><th>Provider</th><th class="c">Notes</th><th class="c">Encounters</th><th class="c">Points Used</th>${uat ? "" : `<th class="c">Expires ${nb("expiry")}</th>`}<th class="c">Action</th><th></th></tr></thead>
+    <thead><tr><th>Received</th><th>Status</th><th>Service</th><th>Provider</th><th class="c">Notes</th><th class="c">Encounters</th><th class="c">${CONFIG.programs[refs[0].program].dollars ? "Amount Used" : "Points Used"}</th>${uat ? "" : `<th class="c">Expires ${nb("expiry")}</th>`}<th class="c">Action</th><th></th></tr></thead>
     <tbody>${refs.map((r) => { const open = S.expanded === r.id; const svc = svcOfRef(r);
       return `<tr class="click" data-expand="${r.id}">
         <td>${fmt(r.received)}</td><td>${chip(r.status)}${r.status === "On Hold" ? nb("pause", "Discovery") : ""}</td><td>${esc(svc.name)}</td><td>${provCell(r)}</td>
-        <td class="c">${r.notes.length}</td><td class="c">${uat ? (r.enc ? 1 : 0) : (r.used ? Math.ceil(r.used / 3) : 0)}</td><td class="c num">${r.used.toFixed(2)}</td>
+        <td class="c">${r.notes.length}</td><td class="c">${uat ? (r.enc ? 1 : 0) : (r.used ? Math.ceil(r.used / 3) : 0)}</td><td class="c num">${CONFIG.programs[r.program].dollars ? money(r.used) : r.used.toFixed(2)}</td>
         ${uat ? "" : `<td class="c">${r.expires ? fmt(r.expires) : '<span style="color:var(--ink-2);font-size:13px">After discharge<br>is confirmed</span>'}</td>`}
         <td class="c"><div class="actbtns"><button class="actbtn add" data-menu="add" data-ref="${r.id}" type="button">Add${ICONS.down}</button><button class="actbtn view" data-menu="view" data-ref="${r.id}" type="button">View${ICONS.down}</button></div></td>
         <td><button class="iconbtn" data-expand="${r.id}" aria-label="${open ? "Collapse" : "Expand"}">${open ? ICONS.up : ICONS.down}</button></td></tr>
@@ -742,8 +1894,8 @@ function provCell(r) { return r.providerId ? `<div class="pv">${esc(r.provider)}
 function expandedUat(m, r) {
   const p = CONFIG.programs[r.program], svc = svcOfRef(r);
   const a = authOf(m, r.auth), done = !!r.enc;
-  const allowed = p.encUnit ? r.hours : 1, used = p.encUnit ? r.used : (done ? 1 : 0), bar = allowed ? Math.min(100, used / allowed * 100) : 0;
-  const eu = (n) => p.encUnit ? `${n.toFixed(2)} ${p.encUnit}` : n;
+  const allowed = (p.encUnit || p.dollars) ? r.hours : 1, used = (p.encUnit || p.dollars) ? r.used : (done ? 1 : 0), bar = allowed ? Math.min(100, used / allowed * 100) : 0;
+  const eu = (n) => p.dollars ? money(n) : (p.encUnit ? `${n.toFixed(2)} ${p.encUnit}` : n);
   const addr = `${m.addr}, ${m.city}, ${m.state}, ${m.zip}`.toUpperCase();
   const dt = (x) => done ? fmt(x) : "N/A";
   return `<div class="exp"><div class="exp-grid">
@@ -752,7 +1904,7 @@ function expandedUat(m, r) {
       <div class="xl">
         <div><div class="k">Status</div>${chip(r.status)}</div><div><div class="k">Source</div>N/A</div>
         <div><div class="k">Service</div>${esc(svc.name)}</div><div><div class="k">Service Provider</div>${r.providerId ? `<u>${esc(r.provider)}</u>` : "N/A"}</div>
-        <div><div class="k">Provider ID</div>${r.providerId ? `${esc(r.providerId)} <span class="copyi">${ICONS.copy}</span>` : "-"}</div><div><div class="k">Plan code/option</div>${esc(m.plan)}</div>
+        <div><div class="k">Provider ID</div>${r.providerId ? `${esc(r.providerId)} <span class="copyi">${ICONS.copy}</span>` : "-"}</div><div><div class="k">Plan code/option</div>${esc(m.plan)}${m.opt ? "/" + esc(m.opt) : ""}</div>
         <div><div class="k">Effective Period</div>${esc(p.periodFromReceived ? fmt(r.received) : p.effective)} - ${esc(p.periodEnd === "monthEnd" ? fmt(iso(new Date(Date.UTC(+r.received.slice(0, 4), +r.received.slice(5, 7), 0)))) : p.periodDays ? fmt(addDays((r.answers && r.answers.pdDischarge) || r.received, p.periodDays)) : p.authExpires)}</div><div><div class="k">Service Address</div>${esc(addr)}</div>
       </div>
       <hr class="d">
@@ -846,28 +1998,28 @@ function addView(m, authId) {
     <div class="ar-top">
       <section class="card"><h2>Authorization Information</h2>
         <div class="tscroll"><table><thead><tr><th>Auth ID</th><th>Client Program</th><th>Plan Code</th><th>Plan Option</th><th>Status</th><th>Expires</th></tr></thead>
-        <tbody><tr><td>${a.id}</td><td>${esc(p.label)}</td><td>${esc(m.plan)}</td><td></td><td>${p.authStatus || (p.uat ? "Active" : "Open")}</td><td>${p.authExpires || "12/31/2027"}</td></tr></tbody></table></div>
+        <tbody><tr><td>${a.id}</td><td>${esc(p.label)}</td><td>${esc(m.plan)}</td><td>${esc(m.opt || "")}</td><td>${p.authStatus || (p.uat ? "Active" : "Open")}</td><td>${p.authExpires || "12/31/2027"}</td></tr></tbody></table></div>
       </section>
-      <section class="card"><h2>Benefit Summary</h2>
+      ${p.dollars ? `<section class="card" style="text-align:center"><h2>Available Balance</h2><div style="font-size:44px;font-weight:700;color:#3f7d3f;margin-top:14px">${money(b.remaining)}</div></section>` : `<section class="card"><h2>Benefit Summary</h2>
         <div class="bs-bar"><i style="width:${b.allowance ? (b.used / b.allowance) * 100 : 0}%"></i></div>
         <div class="bs"><div><b class="o">${b.allowance}</b><br><span>Plan Allowance</span></div><div><b class="g">${b.used}</b><br><span>Used</span></div><div><b class="o">${b.pending}</b><br><span>Pending</span></div></div>
-      </section>
+      </section>`}
     </div>
     <section class="card" style="padding:22px 38px 28px">
       <div class="svc-title">Available Services for ${esc(m.first)} ${esc(m.last)} in ${esc(f.zip)} <button class="link" data-addr type="button">(change service address)</button></div>
       ${openIHSPC ? `<div class="alert warn newwrap">${ICONS.info}<div>This member has an open Personal Care referral (#${openIHSPC.id}). Recovery at Home hours apply first: when you submit this referral, the personal care referral goes on hold and resumes when Recovery at Home ends. ${nb("pause", "Discovery")}</div></div>` : ""}
       <div class="filters">
-        <div class="fld"><label class="float" for="catSel">Service Category</label>${p.catalog ? `<select id="catSel"><option>All Categories</option>${CONFIG.c3aCatOrder.map((c) => `<option ${f.cat === c ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>` : `<select id="catSel"><option>All Categories</option><option>${esc(svc.category)}</option></select>`}</div>
+        <div class="fld"><label class="float" for="catSel">Service Category</label>${p.catalog ? `<select id="catSel"><option>All Categories</option>${CONFIG.c3aCatOrder.filter((c) => !p.cats || p.cats.includes(c)).map((c) => `<option ${f.cat === c ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>` : `<select id="catSel"><option>All Categories</option><option>${esc(svc.category)}</option></select>`}</div>
         <div class="fld"><label class="float" for="svcSearch" ${f.svc ? "" : "hidden"}>Search For Services</label>
           <input class="big ${f.svcOpen ? "focus" : ""}" id="svcSearch" placeholder="Search For Services" value="${f.svc ? esc(svc.name) : ""}" autocomplete="off" readonly>
-          ${f.svcOpen && p.catalog ? `<div class="opts" role="listbox">${CONFIG.catalog.filter((c) => !f.cat || f.cat === "All Categories" || c[0] === f.cat).map((c) => c[2] ? `<button type="button" role="option" data-pick-svc="${c[2]}">${esc(c[1])}<small class="vp">View Photo(s)</small></button>` : `<button type="button" role="option" data-nosvc="1">${esc(c[1])}<small class="vp">View Photo(s)</small></button>`).join("")}</div>` : ""}
+          ${f.svcOpen && p.catalog ? `<div class="opts" role="listbox">${CONFIG.catalog.filter((c) => (!p.cats || p.cats.includes(c[0])) && (!f.cat || f.cat === "All Categories" || c[0] === f.cat)).map((c) => c[2] ? `<button type="button" role="option" data-pick-svc="${c[2]}">${esc(c[1])}<small class="vp">View Photo(s)</small></button>` : `<button type="button" role="option" data-nosvc="1">${esc(c[1])}<small class="vp">View Photo(s)</small></button>`).join("")}</div>` : ""}
           ${f.svcOpen && !p.catalog ? `<div class="opts" role="listbox">${(p.services || [p.service]).map((k) => `<button type="button" role="option" data-pick-svc="${k}">${esc(CONFIG.services[k].name)}<small>${esc(CONFIG.services[k].desc)}</small></button>`).join("")}</div>` : ""}
         </div>
       </div>
       ${f.svc ? `
         <hr class="d">
         <div class="ssd"><h3 style="margin:0 0 22px">Selected Service Details</h3>
-          <div class="ssd-grid"><div><b>Service ID</b><span>${svc.id}</span></div><div><b>Service Name</b><span>${esc(svc.name)}</span></div><div><b>Points</b><span>${(p.catalog ? svc.pts : (f.unit || f.qty)).toFixed(2)}</span></div><div><b>Status</b><span>Active</span></div><div style="grid-column:span 1"><b>Description</b><span ${svc.descShort ? `title="${esc(svc.desc)}"` : ""}>${esc(svc.descShort || svc.desc)}</span></div></div>
+          <div class="ssd-grid"><div><b>Service ID</b><span>${svc.id}</span></div><div><b>Service Name</b><span>${esc(svc.name)}</span></div><div><b>${p.dollars ? "Price" : "Points"}</b><span>${p.dollars ? money(svc.pts) : (p.catalog ? (p.fixedPts || svc.pts) : (f.unit || f.qty)).toFixed(2)}</span></div><div><b>Status</b><span>Active</span></div><div style="grid-column:span 1"><b>Description</b><span ${svc.descShort ? `title="${esc(svc.desc)}"` : ""}>${esc(svc.descShort || svc.desc)}</span></div></div>
         </div>
         <hr class="d">
         ${svc.sdqs.length ? `<h2 style="font-size:21px;font-weight:600;margin:6px 0 18px">Service Questions</h2>` : ""}
@@ -877,8 +2029,8 @@ function addView(m, authId) {
         <h2 style="font-size:21px;font-weight:600;margin:6px 0 14px">Order Details</h2>
         <div class="order">
           <div><div style="font-weight:600;margin-bottom:10px">Quantity</div>
-            <div class="qty"><button type="button" data-qty="-1" aria-label="Decrease quantity">−</button><input id="qty" value="${p.catalog && !f.qty ? "" : (f.n || 1)}" readonly aria-label="Quantity"><button type="button" data-qty="1" aria-label="Increase quantity">+</button></div></div>
-          <div class="tp"><b>Total Points</b><span class="num">${f.qty || 0}</span></div>
+            <div class="qty"><button type="button" data-qty="-1" aria-label="Decrease quantity">−</button><input id="qty" value="${p.catalog && !f.qty && !p.typedQty ? "" : (f.n || 1)}" ${p.typedQty ? 'type="number" min="1"' : "readonly"} aria-label="Quantity"><button type="button" data-qty="1" aria-label="Increase quantity">+</button></div></div>
+          <div class="tp"><b>${p.dollars ? "Total" : "Total Points"}</b><span class="num">${p.dollars ? money(f.qty || 0) : (f.qty || 0)}</span></div>
         </div>
         ${p.uat ? "" : `<div class="alert info newwrap" style="margin-top:20px">${ICONS.info}<div>${exp} ${nb("expiry")}</div></div>`}
         ${f.error ? `<div class="alert warn">${ICONS.info}<div>${esc(f.error)}</div></div>` : ""}
@@ -936,9 +2088,9 @@ function pointPersonFields(f) {
 }
 function c3aSync(p, svc, f) {
   if (!p.catalog || !f.svc) return;
-  const unit = svc.byAmount ? (parseFloat(f.answers[svc.byAmount]) || 0) : svc.pts;
+  const unit = svc.byAmount ? (parseFloat(f.answers[svc.byAmount]) || 0) : (p.fixedPts || svc.pts);
   const ready = svc.sdqs.every((k) => { const d = CONFIG.sdqs[k]; if (!d.required) return true; const v = f.answers[k]; return !!v && (!Array.isArray(v) || v.length > 0); });
-  f.n = f.n || 1; f.unit = unit;
+  if (f.n === undefined) f.n = 1; f.unit = unit;
   f.qty = (svc.sdqs.length && !ready) || unit <= 0 ? 0 : Math.round(unit * f.n * 100) / 100;
 }
 function formValid(svc, f) {
@@ -954,6 +2106,10 @@ function formValid(svc, f) {
   return true;
 }
 
+function cartOver() {
+  return S.cart.some((it) => { const p = CONFIG.programs[it.program]; if (!p.dollars) return false; const m = member(it.member); const a = authOf(m, it.auth);
+    return S.cart.filter((x) => x.auth === a.id).reduce((s, x) => s + x.qty, 0) > balance(m, a).remaining + 1e-9; });
+}
 function closingNotice() {
   const lines = [];
   const progs = new Set();
@@ -971,6 +2127,15 @@ function cartView() {
     <div class="pagehead"><button class="back" data-back="${m ? m.id : ""}" aria-label="Back">${ICONS.back}</button>
       <div><h1>Referrals Summary</h1><div class="sub">${m ? `${esc(m.first)} ${esc(m.last)} | ` : ""}Items: ${S.cart.length}</div></div></div>
     ${S.cart.length ? `<section class="card" style="padding:0;overflow:hidden">${Object.entries(groups).map(([authId, items]) => { const p = CONFIG.programs[items[0].program]; const b = balance(member(items[0].member), authOf(member(items[0].member), Number(authId)));
+      if (p.dollars) { const tot = items.reduce((x, i) => x + i.qty, 0), over = tot - b.remaining; return `<div class="tscroll"><table class="cart-tbl"><thead><tr><th>Service</th><th class="c">Quantity</th><th class="c">Price Each</th><th class="c">Total</th><th class="c">Actions</th></tr></thead><tbody>
+      ${items.map((it) => `<tr><td><b>${esc(CONFIG.services[it.svc || p.service].name)}</b><div style="color:var(--ink-2);font-size:13px">Added: ${fmt(CONFIG.today)}</div></td>
+        <td class="c num"><button class="iconbtn" data-cqty="-1:${it.key}" aria-label="Decrease quantity">−</button> <b>${it.n || 1}</b> <button class="iconbtn" data-cqty="1:${it.key}" aria-label="Increase quantity">+</button></td><td class="c num">${money(it.unit)}</td><td class="c num"><b>${money(it.qty)}</b><div style="color:var(--ink-2);font-size:12px">(includes tax)</div></td>
+        <td class="c"><button class="iconbtn" data-remove="${it.key}" aria-label="Remove item">${ICONS.trash}</button></td></tr>`).join("")}
+      </tbody></table></div>
+      <div class="cart-foot" style="display:block;border-top:3px solid ${over > 0 ? "#b3342b" : "#3f7d3f"}"><div style="display:flex;gap:70px;flex-wrap:wrap"><div><div style="color:var(--ink-2);font-weight:600">FlexCard Balance</div><div style="font-size:34px;font-weight:700;color:#3f7d3f">${money(b.remaining)}</div></div>
+        <div><div style="color:var(--ink-2);font-weight:600">Cart Total</div><div style="font-size:34px;font-weight:700">${money(tot)}</div></div>
+        ${over > 0 ? `<div><div style="color:var(--ink-2);font-weight:600">Over Balance By</div><div style="font-size:34px;font-weight:700;color:#b3342b">${money(over)}</div></div>` : ""}</div>
+        ${over > 0 ? `<div class="alert warn" style="margin-top:14px">${ICONS.info}<div>This cart exceeds available balance by ${money(over)}. Remove items or lower quantities to fit the FlexCard balance.</div></div>` : ""}</div>`; }
       return `${p.plainCart ? "" : `<div class="cart-head">${esc(p.label)}</div>`}<div class="tscroll"><table class="cart-tbl"><thead><tr><th>Service</th><th class="c">Quantity</th><th class="c">Points Each</th><th class="c">Total Points</th><th class="c">Actions</th></tr></thead><tbody>
       ${items.map((it) => `<tr><td><b>${esc(CONFIG.services[it.svc || p.service].name)}</b><div style="color:var(--ink-2);font-size:13px">Added: ${fmt(CONFIG.today)}</div></td>
         <td class="c num">${it.qty / (it.unit || it.qty) || 1}</td><td class="c num">${(it.unit || it.qty).toFixed(2)} pts</td><td class="c num"><b>${it.qty.toFixed(2)} pts</b></td>
@@ -978,7 +2143,7 @@ function cartView() {
       </tbody></table></div>${p.plainCart ? "" : `<div class="cart-foot"><span>Available: ${b.remaining.toFixed(2)} pts</span><b>Total: ${items.reduce((x, i) => x + i.qty, 0).toFixed(2)} pts</b></div>`}`; }).join("")}</section>
       ${closingNotice()}
       <section class="card" style="margin-top:28px"><h2 style="margin-bottom:10px">Service Address</h2><div>${esc(S.cart[0].addr)}<br>${esc(S.cart[0].city)}, ${esc(S.cart[0].state)} ${esc(S.cart[0].zip)}</div></section>
-      <div class="cart-tot"><h3>Total Points: ${total.toFixed(2)}</h3><div class="btns"><button class="btn btn-danger" id="clearCart" type="button">Clear Cart</button><button class="btn btn-outline" data-back="${m.id}" type="button">Continue Shopping</button><button class="btn btn-primary" id="checkout" type="button">Checkout</button></div></div>`
+      <div class="cart-tot"><h3>${S.cart.some((i) => CONFIG.programs[i.program].dollars) ? "FlexCard Total: " + money(total) : "Total Points: " + total.toFixed(2)}</h3><div class="btns"><button class="btn btn-danger" id="clearCart" type="button">Clear Cart</button><button class="btn btn-outline" data-back="${m.id}" type="button">Continue Shopping</button><button class="btn btn-primary" id="checkout" type="button" ${cartOver() ? "disabled" : ""}>Checkout</button></div></div>`
     : `<section class="card c" style="padding:34px 20px"><h2 style="margin-bottom:12px">Your cart is empty</h2><p style="margin:0 0 20px;color:var(--ink-2)">Add items to your cart to create referrals</p><button class="btn btn-primary" data-back="${S.lastMember || ""}" type="button">Continue Shopping</button></section>`}
   </div>`;
 }
@@ -1098,8 +2263,8 @@ function addToCart() {
   const b = balance(m, a);
   const f = S.form;
   const inCart = S.cart.filter((i) => i.auth === a.id).reduce((s, i) => s + i.qty, 0);
-  if (f.qty > b.remaining - inCart) { f.error = `Insufficient points: this referral costs ${f.qty} points and ${b.remaining - inCart} are available.`; return render(); }
-  S.cart.push({ key: `${Date.now()}`, member: m.id, auth: a.id, program: a.program, svc: svcKey(CONFIG.programs[a.program], f.svc), qty: f.qty, unit: f.unit || f.qty, answers: structuredClone(f.answers), narr: f.narr, addr: f.addr, city: f.city, state: f.state, zip: f.zip });
+  if (!CONFIG.programs[a.program].dollars && f.qty > b.remaining - inCart) { f.error = `Insufficient points: this referral costs ${f.qty} points and ${b.remaining - inCart} are available.`; return render(); }
+  S.cart.push({ key: `${Date.now()}`, member: m.id, auth: a.id, program: a.program, svc: svcKey(CONFIG.programs[a.program], f.svc), qty: f.qty, n: f.n || 1, unit: f.unit || f.qty, answers: structuredClone(f.answers), narr: f.narr, addr: f.addr, city: f.city, state: f.state, zip: f.zip });
   if (!CONFIG.programs[a.program].uat) toast("Added to cart.");
   go({ name: "cart" });
 }
@@ -1125,6 +2290,7 @@ function checkoutErrors() {
   return errs;
 }
 function doCheckout() {
+  if (cartOver()) { toast("This cart exceeds your available balance. Remove items or lower quantities.", "err"); return; }
   dialog(`<h2 style="text-align:center;margin:10px 0 56px">Confirm referrals?</h2><div class="acts" style="justify-content:center"><button class="btn btn-primary" id="confirmCo" type="button">Confirm</button><button class="btn btn-sec-o" data-x type="button">Close</button></div>`, (el) => {
     el.querySelector("[data-x]").onclick = closeDialog;
     el.querySelector("#confirmCo").onclick = () => {
@@ -1194,12 +2360,14 @@ function bind() {
     const na = $("#narrAdd"); if (na) na.oninput = () => { f.narr = na.value; $("#narrAdd-c").textContent = `${na.value.length}/${na.maxLength}`; };
     // Aetna: each item costs the full allotment. - / + change how many items (UAT shows them); one is the norm.
     app.querySelectorAll("[data-qty]").forEach((bt) => bt.onclick = () => { f.unit = f.unit || f.qty; f.n = Math.max(1, (f.n || 1) + Number(bt.dataset.qty)); f.qty = f.n * f.unit; f.error = ""; render(); });
+    const qin = $("#qty"); if (qin && !qin.readOnly) qin.oninput = () => { const v = parseInt(qin.value, 10); f.n = v > 0 ? v : 0; f.error = ""; refreshValidity(); };
     const atc = $("#addToCart"); if (atc) atc.onclick = addToCart;
     app.querySelector("[data-addr]").onclick = () => addressDialog();
   }
   if (S.route.name === "cart") {
     app.querySelectorAll("[data-remove]").forEach((b) => b.onclick = () => { S.cart = S.cart.filter((i) => i.key !== b.dataset.remove); render(); });
     app.querySelectorAll("[data-sdqview]").forEach((b) => b.onclick = () => { const it = S.cart.find((i) => i.key === b.dataset.sdqview); const svc = CONFIG.services[it.svc || CONFIG.programs[it.program].service]; showSdq(svc, it.answers, `SDQ Answers - ${svc.name}`); });
+    app.querySelectorAll("[data-cqty]").forEach((b) => b.onclick = () => { const [d, k] = b.dataset.cqty.split(":"); const it = S.cart.find((i) => i.key === k); if (!it) return; it.n = Math.max(1, (it.n || 1) + Number(d)); it.qty = Math.round(it.unit * it.n * 100) / 100; render(); });
     const cc = $("#clearCart"); if (cc) cc.onclick = () => { S.cart = []; toast("Cart cleared.", "info"); render(); };
     const co = $("#checkout"); if (co) co.onclick = doCheckout;
   }
@@ -1207,7 +2375,7 @@ function bind() {
 function refreshValidity() {
   const m = member(S.route.id); const a = authOf(m, S.route.auth);
   const svc = CONFIG.services[svcKey(CONFIG.programs[a.program], S.form && S.form.svc)];
-  const pr = CONFIG.programs[a.program]; if (pr.catalog) { c3aSync(pr, svc, S.form); const q = $("#qty"); if (q) q.value = S.form.qty ? (S.form.n || 1) : ""; const tp = $(".tp .num"); if (tp) tp.textContent = S.form.qty || 0; }
+  const pr = CONFIG.programs[a.program]; if (pr.catalog) { c3aSync(pr, svc, S.form); const q = $("#qty"); if (q && q.readOnly) q.value = S.form.qty ? (S.form.n || 1) : ""; const tp = $(".tp .num"); if (tp) tp.textContent = pr.dollars ? money(S.form.qty || 0) : (S.form.qty || 0); }
   const btn = $("#addToCart"); if (btn) btn.disabled = !formValid(svc, S.form);
 }
 function addressDialog() {
@@ -1233,15 +2401,65 @@ function addressDialog() {
 
 /* ------------------------------ training guide ------------------------------ */
 const SCENARIOS = [
-  { t: "Create a PHCS Personal Care referral", who: "Test1414", tile: "PHCS80",
-    why: "PHCS gives the member 80 hours. One Personal Care referral uses the full 80.",
-    steps: ["Search for Member Test14 by member number Test1414.", "Select the PHCS tile, then Add Referral.", "Choose Personal Care and answer the five Yes/No questions.", "Add to Cart, check the Service Address, then Checkout and Confirm."] },
-  { t: "Create a Medicaid Meals referral", who: "TESTIS444", tile: "MEALS_MI",
-    why: "Medicaid Meals is 21 meals a week for 12 weeks (252 points). This member has not used the benefit yet.",
-    steps: ["Search for Member Test4 by first name, last name and date of birth.", "Select the Medicaid Meals tile, then Add Referral.", "Choose Hive to Table 21 Meals per Week and answer Dietary Meal Type and Allergens.", "Add to Cart, check the Service Address, then Checkout and Confirm."] },
-  { t: "Create a Fall Prevention Kit referral", who: "TESTIS444", tile: "FALL_MI",
-    why: "One Fall Prevention Kit per lifetime. The service has no questions to answer.",
-    steps: ["Open Member Test4 and select the Fall Prevention Kit tile.", "Choose Add Referral and select Fall Prevention Kit.", "Add to Cart, check the Service Address, then Checkout and Confirm."] },
+ {
+  "t": "Create an In-Home Support referral",
+  "who": "Test0505",
+  "tile": "IHS84",
+  "why": "In-Home Support is counted in hours: 1 point is 1 hour. Order the member's full allowance in one referral.",
+  "steps": [
+   "Open Member Test05 and select the In-Home Support tile.",
+   "Select Add Referral, choose In Home Support and a service.",
+   "Type the full allowance as the quantity, then Add to Cart.",
+   "Check the Service Address, then Checkout and Confirm."
+  ]
+ },
+ {
+  "t": "Create an Over the Counter referral",
+  "who": "Test0303",
+  "tile": "OTCD40",
+  "why": "Dollar OTC uses an Available Balance. A cart can't go over the balance.",
+  "steps": [
+   "Open Member Test03 and select the Over the Counter items tile.",
+   "Select Add Referral, choose OTC Items and an item.",
+   "Add it to the cart and compare the cart total to the balance.",
+   "Checkout and Confirm when the cart fits."
+  ]
+ },
+ {
+  "t": "Create a Transportation referral",
+  "who": "Test0404",
+  "tile": "TRAN24",
+  "why": "Each one-way ride costs 1 point. Required questions must be answered before Add to Cart turns on.",
+  "steps": [
+   "Open Member Test04 and select the Transportation tile.",
+   "Select Add Referral, choose Transportation and One-way AssistRide.",
+   "Answer the required service questions.",
+   "Add to Cart, then Checkout and Confirm."
+  ]
+ },
+ {
+  "t": "Create a Rent/Mortgage referral",
+  "who": "Test0606",
+  "tile": "RENT75",
+  "why": "One referral uses the member's whole 75-point allowance.",
+  "steps": [
+   "Open Member Test06 and select the Rent/Mortgage tile.",
+   "Select Add Referral and choose Rent/Mortgage Monthly Reimbursement.",
+   "Pick the month, then Add to Cart.",
+   "Checkout and Confirm."
+  ]
+ },
+ {
+  "t": "Create a PERS referral",
+  "who": "Test0707",
+  "tile": "PERS1",
+  "why": "PERS is one subscription: the allowance is 1 point.",
+  "steps": [
+   "Open Member Test07 and select the PERS tile.",
+   "Select Add Referral and choose Mobile Companion - Subscription.",
+   "Add to Cart, then Checkout and Confirm."
+  ]
+ }
 ];
 function openGuide() {
   const el = document.createElement("aside");

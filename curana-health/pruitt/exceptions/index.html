@@ -267,9 +267,6 @@ var SCREENS = [
   "kicker": "Ordering limits",
   "h": "Carts cannot go over the benefit",
   "sub": "Points-based benefits and dollar-based balances both have a limit. If a cart goes over the available balance, Benefits Hub shows an error and will not let you check out. Remove items or lower quantities to fit.",
-  "visual": "placeholder",
-  "phLabel": "Over-balance cart message",
-  "phNote": "The cart message when a cart exceeds the available balance is captured for ASC. Confirm the screen to use.",
   "n": 5,
   "of": 6,
   "au": "EX-06.mp3"
@@ -589,6 +586,7 @@ function render(){
       '<div class="eyebrow"><span class="dot"></span>All set</div>'+
       '<h1 class="hl">'+OUTRO.h+'</h1>'+
       '<p class="sub">'+OUTRO.sub+'</p>'+
+      '<a class="cta-btn" href="https://thbcurana.zendesk.com/hc/en-us/requests/new?ticket_form_id=46492608860443" target="_blank" rel="noopener">Curana support form (Zendesk)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
       '</div>';
     stage.appendChild(d3);
     next.disabled = false;
