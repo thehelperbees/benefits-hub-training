@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../gate.js" data-home="index.html"></script>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<title>Resource Library | Gold Kidney &amp; The Helper Bees</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700;800&display=swap');
+
+  :root {
+    --night-black: #000000;
+    --charcoal: #2c2c2c;
+    --thb-yellow: #FFD646;
+    --honeycomb-cream: #F4E3C9;
+    --mist-cream: #FCF7EE;
+    --forest-green: #003322;
+    --meadow-green: #E6EC82;
+    --cloud-white: #FFFFFF;
+    --border-soft: #e7ddc7;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Karla', Arial, sans-serif;
+    background: var(--cloud-white);
+    color: var(--charcoal);
+  }
+
+  header.brand-bar {
+    background: var(--forest-green);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  header.brand-bar .scan-chip {
+    background: var(--mist-cream);
+    border-radius: 12px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+  }
+
+  header.brand-bar .scan-chip img {
+    height: 26px;
+    display: block;
+  }
+
+  header.brand-bar .thb-logo img {
+    height: 32px;
+    display: block;
+  }
+
+  .hero {
+    background: var(--mist-cream);
+    padding: 64px 40px 56px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .hero .eyebrow {
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: var(--forest-green);
+    margin-bottom: 14px;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+    font-weight: 800;
+    margin: 0 0 14px;
+    color: var(--night-black);
+    letter-spacing: -0.01em;
+  }
+
+  .hero p {
+    font-size: 17px;
+    max-width: 620px;
+    margin: 0 auto;
+    line-height: 1.55;
+    color: #4a4636;
+  }
+
+  main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 56px 40px 30px;
+  }
+
+  .section-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--night-black);
+    margin: 0 0 6px;
+  }
+
+  .section-sub {
+    font-size: 15px;
+    color: #666;
+    margin: 0 0 32px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .card.banner {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .card.banner .banner-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .card.banner .cta {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .card {
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 26px 22px;
+    background: var(--cloud-white);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .card:hover {
+    box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+    transform: translateY(-3px);
+    border-color: var(--meadow-green);
+  }
+
+  .badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--forest-green);
+    color: var(--thb-yellow);
+    font-weight: 800;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card.intro {
+    background: var(--meadow-green);
+    border: 2px solid var(--forest-green);
+  }
+
+  .card.intro:hover {
+    border-color: var(--forest-green);
+  }
+
+  .card.intro h3 {
+    color: var(--forest-green);
+  }
+
+  .card.intro p {
+    color: #2b3a1c;
+  }
+
+  .card.intro .cta {
+    background: var(--forest-green);
+    color: var(--thb-yellow);
+    font-weight: 800;
+    font-size: 14px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    width: fit-content;
+    margin-top: 6px;
+    transition: background 0.2s ease;
+  }
+
+  .card.intro:hover .cta {
+    background: var(--night-black);
+    color: var(--thb-yellow);
+  }
+
+  .badge.intro {
+    background: var(--forest-green);
+    color: var(--thb-yellow);
+  }
+
+  .card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+    color: var(--night-black);
+  }
+
+  .card p {
+    font-size: 14px;
+    color: #5b5b5b;
+    line-height: 1.5;
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  .card .cta {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--forest-green);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .card:hover .cta {
+    color: var(--night-black);
+  }
+
+  .card.soon {
+    cursor: default;
+    opacity: .62;
+  }
+
+  .card.soon:hover {
+    box-shadow: none;
+    transform: none;
+    border-color: var(--border-soft);
+  }
+
+  .card.soon .cta {
+    color: #9a9a9a;
+  }
+
+  footer {
+    background: var(--forest-green);
+    padding: 18px 40px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--meadow-green);
+    margin-top: 50px;
+  }
+
+  .placeholder-note {
+    max-width: 1080px;
+    margin: 0 auto 8px;
+    padding: 0 40px;
+  }
+
+  .placeholder-note span.tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--meadow-green);
+    color: var(--forest-green);
+    padding: 6px 12px;
+    border-radius: 20px;
+  }
+
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; }
+    header.brand-bar { gap: 14px; padding: 16px 20px; flex-wrap: wrap; }
+    header.brand-bar .scan-chip img { height: 20px; }
+    header.brand-bar .thb-logo img { height: 22px; }
+    .hero { padding: 44px 20px 40px; }
+    .hero h1 { font-size: 28px; }
+    .hero p { font-size: 15px; }
+    main { padding: 40px 20px 20px; }
+  }
+
+  .reslib-banner {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    border: 1.5px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 28px 32px;
+    background: var(--mist-cream);
+    text-decoration: none;
+    color: inherit;
+    margin-top: 28px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  }
+  .reslib-banner:hover {
+    box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+    transform: translateY(-3px);
+    border-color: var(--meadow-green);
+  }
+  .reslib-art { flex: none; display: flex; align-items: center; }
+  .reslib-text { flex: 1; }
+  .reslib-text h3 { font-size: 20px; font-weight: 800; margin: 0 0 6px; color: var(--night-black); }
+  .reslib-text p { font-size: 14px; color: #5b5b5b; line-height: 1.5; margin: 0 0 10px; }
+  .reslib-text .cta { font-size: 13px; font-weight: 700; color: var(--forest-green); display: inline-flex; align-items: center; gap: 6px; }
+  .reslib-banner:hover .cta { color: var(--night-black); }
+  @media (max-width: 720px) {
+    .reslib-banner { flex-direction: column; text-align: center; padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+  <header class="brand-bar"><div class="scan-chip"><span style="font-weight:800;color:var(--forest-green);font-size:18px;letter-spacing:0.02em;">Gold Kidney</span></div></header>
+  <section class="hero"><div class="eyebrow">Resource Library</div><h1>Job Aids and FAQ</h1><p>Keep these handy for day-to-day questions. Each one is a single page you can open, print or save.</p></section>
+  <main>
+    <div class="grid">
+      <a class="card" href="resources/Signing%20In%20-%20Job%20Aid.pdf" target="_blank" rel="noopener"><div class="badge">PDF</div><h3>Signing In</h3><p>Where to sign in, and what to do if you cannot.</p><span class="cta">Open Job Aid &rarr;</span></a>
+      <a class="card" href="resources/Finding%20a%20Member%20-%20Job%20Aid.pdf" target="_blank" rel="noopener"><div class="badge">PDF</div><h3>Finding and Reviewing a Member</h3><p>Member ID search, Advanced Search, and reading the member page.</p><span class="cta">Open Job Aid &rarr;</span></a>
+      <a class="card" href="resources/Gold%20Kidney%20Benefits%20at%20a%20Glance%20-%20Job%20Aid.pdf" target="_blank" rel="noopener"><div class="badge">PDF</div><h3>Gold Kidney Benefits at a Glance</h3><p>Every benefit, its rules, and what a quantity of 1 means.</p><span class="cta">Open Job Aid &rarr;</span></a>
+      <a class="card" href="resources/Creating%20a%20Referral%20-%20Job%20Aid.pdf" target="_blank" rel="noopener"><div class="badge">PDF</div><h3>Creating a Referral</h3><p>The steps from member search to checkout.</p><span class="cta">Open Job Aid &rarr;</span></a>
+      <a class="card" href="resources/Managing%20a%20Referral%20-%20Job%20Aid.pdf" target="_blank" rel="noopener"><div class="badge">PDF</div><h3>Managing a Referral</h3><p>What to check on a referral, and what each status means.</p><span class="cta">Open Job Aid &rarr;</span></a>
+      <a class="card" href="resources/Quick%20Tips%20Before%20Submitting%20a%20Ticket%20-%20Job%20Aid.pdf" target="_blank" rel="noopener"><div class="badge">PDF</div><h3>Quick Tips Before Submitting a Ticket</h3><p>What to check first, and how to fill in the support form.</p><span class="cta">Open Job Aid &rarr;</span></a>
+      <a class="card" href="resources/Case%20Manager%20FAQ.pdf" target="_blank" rel="noopener"><div class="badge">PDF</div><h3>Case Manager FAQ</h3><p>Quick answers to common questions.</p><span class="cta">Open Faq &rarr;</span></a>
+    </div>
+    <p style="margin-top:28px"><a href="Begin-Training.html" style="font-weight:700;color:var(--forest-green)">&larr; Back to the training</a></p>
+  </main>
+  <footer>&copy; 2026 Gold Kidney &amp; The Helper Bees. All rights reserved.</footer>
+</body>
+</html>
