@@ -675,7 +675,13 @@ function renderReferralDetail(wrap){
 
 /* ---- Render: Encounters ---- */
 function renderEncounters(wrap){
-  var html = '<div class="rd-detail"><h4>Encounters</h4>'+
+  var html = '<div class="rd-detail"><h4>Encounter Summary</h4>'+
+    '<div class="rd-enc-summary" style="margin-top:4px;">'+
+    '<div class="g"><b>1</b><span>Allowed</span></div>'+
+    '<div class="o"><b>1</b><span>Used</span></div>'+
+    '<div class="r"><b>0</b><span>Remaining</span></div>'+
+    '</div></div>'+
+    '<div class="rd-detail" style="margin-top:8px;"><h4>Encounters</h4>'+
     '<div class="rd-encounter">'+
     '<div class="rd-encounter-grid">'+
     '<div><b>ID</b><span>1298</span></div>'+
