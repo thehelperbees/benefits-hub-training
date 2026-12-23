@@ -1,8 +1,8 @@
-/* Guided-module shell for Aetna trainings.
+/* Guided-module shell for partner trainings (same click behavior as the approved Aetna training).
    Hosts the live Benefits Hub mock (bh-mock.html) in our module frame, tells the learner what to do,
    waits until they actually do it (Next stays locked until then), points at the control with a pink tag,
    and offers the right-side "Training scenarios" panel for free practice.
-   A module supplies window.GUIDE_CONFIG (see recovery-at-home/module-4-create-referral/config.js). */
+   A module supplies window.GUIDE_CONFIG. */
 (function () {
   'use strict';
   var CFG = window.GUIDE_CONFIG;
@@ -16,6 +16,7 @@
     : [{ t: 'cover' }].concat(CFG.steps.map(function (s) { return Object.assign({ t: 'step' }, s); }), [{ t: 'outro' }]);
   var nSteps = screens.filter(function (s) { return s.t === 'step'; }).length;
   var learnerName = '', quizAnswered = {}, hintOn = {}, customNext = null;
+  var forward = false;
   var i = 0, done = {}, practice = false, frame, TM = null, doc = null, win = null;
   var curTarget = null, tagEl = null, scrolledFor = null, started = {}, pendingEnter = false;
 
@@ -144,7 +145,9 @@
   function enterStep() {
     var s = screens[i];
     if (!TM) { pendingEnter = true; return; }
-    if (s.enter) { try { s.enter(H); } catch (e) { console.error('enter failed', e); } }
+    var ahead = false; if (s.keep && forward) { try { ahead = !!s.done(H); } catch (e) {} }   // already finished: don't make the learner repeat it
+    forward = false;
+    if (s.enter && !ahead) { try { s.enter(H); } catch (e) { console.error('enter failed', e); } }
     done[i] = false; scrolledFor = null; clearHot();
     check();
   }
@@ -304,7 +307,7 @@
   next.onclick = function () {
     if (next.disabled) return;
     if (customNext) { customNext(); return; }
-    if (i < screens.length - 1) { i++; render(); } else { window.location.href = CFG.finishHref; }
+    if (i < screens.length - 1) { i++; forward = true; render(); forward = false; } else { window.location.href = CFG.finishHref; }
   };
   back.onclick = function () { if (i > 0) { i--; render(); } };
 
@@ -315,10 +318,13 @@
     drawer = el('aside', 'scn-drawer'); drawer.setAttribute('aria-label', 'Training scenarios');
     var items = CFG.scenarios.map(function (k) {      // a scenario can be named by its title (safe if the SME reorders) or by position
       var idx = typeof k === 'string' ? TM.SCENARIOS.findIndex(function (s) { return s.t === k; }) : k;
-      return idx >= 0 ? { k: idx, s: TM.SCENARIOS[idx] } : null;
+      if (idx < 0) return null;
+      var sc = Object.assign({}, TM.SCENARIOS[idx]);
+      if (CFG.trainee) { sc.who = CFG.trainee; sc.steps = sc.steps.map(function (t) { return t.replace(/Member Test\d\d/, 'Member ' + CFG.trainee.slice(0, 6)).replace('{last}', CFG.trainee.slice(0, 6)); }); }
+      return { k: idx, s: sc };
     }).filter(Boolean);
     drawer.innerHTML = '<header><h2>Training scenarios</h2><button type="button" id="scnClose" aria-label="Close">&times;</button></header><div class="scn-body">' +
-      '<div class="scn-legend">Today in this training is <b>' + TM.fmt(TM.CONFIG.today) + '</b>. In-Home Support counts one point as one hour. Starting a scenario resets the practice data and pauses the guided steps.</div>' +
+      '<div class="scn-legend">Today in this training is <b>' + TM.fmt(TM.CONFIG.today) + '</b>. ' + (/In-Home/.test(items.map(function (x) { return x.s.t; }).join()) ? 'In-Home Support counts one point as one hour. ' : '') + 'Starting a scenario resets the practice data and pauses the guided steps.</div>' +
       items.map(function (x) {
         return '<div class="scn"><h3>' + TM.esc(x.s.t) + '</h3><p>' + TM.esc(x.s.why) + '</p><ol>' + x.s.steps.map(function (t) { return '<li>' + TM.esc(t) + '</li>'; }).join('') +
           '</ol><div class="row"><span class="meta">Member ' + x.s.who + '</span><button type="button" class="go" data-scn="' + x.k + '">Start</button></div></div>';
@@ -335,7 +341,7 @@
     if (screens[i].t !== 'step') { i = 1; render(); }
     practice = true; clearHot();
     doc.body.classList.remove('guided'); doc.body.classList.add('practice');
-    TM.startScenario(k);
+    TM.startScenario(k, CFG.trainee);
     banner.classList.add('show'); setNext(true);
     if (window.innerWidth < 900 && drawer) drawer.classList.remove('open');
   }

@@ -1,10 +1,10 @@
-/* Shared helpers for the guided Aetna benefit modules (loaded before each module's config.js).
+/* Shared helpers for the guided benefit modules (loaded before each module's config.js).
    One kit per training member + program. It puts the embedded Benefits Hub into the state a step expects
    (used when a learner goes Back), fills sample answers, and checks which questions are answered. */
 window.GuideKit = function (o) {
   var MID = o.member, PROG = o.program, GROUPS = o.groups || [], QTY = o.qty || 12;
   var K = { MID: MID, PROG: PROG, GROUPS: GROUPS, QTY: QTY };
-  var SVC = o.svc || true;   /* multi-service programs (C3A) pass the service key and its category */
+  var SVC = o.svc || true;   /* multi-service programs pass the service key and its category */
   function S(H) { return H.TM.S; }
   K.S = S;
 
@@ -17,15 +17,7 @@ window.GuideKit = function (o) {
       facility: 'Sample Partner Facility', facilityContact: 'Jordan Sample, Activities Director', facilityPhone: '555-0150, sample@example.test',
       prefDates: 'Any weekday next week', prefTimes: 'Mornings between 9 and 11 AM', facilityRules: 'Visitors check in at the front desk. Visiting hours are 9 AM to 5 PM.'
     };
-    map.pdNarr = 'N/A'; map.pdDischarge = H.TM.CONFIG.today; map.pdBathing = map.pdDressing = map.pdToileting = map.pdTransferring = map.pdMobility = 'Yes'; map.pcNarr = 'N/A'; map.pcBathing = 'Yes'; map.pcDressing = 'No'; map.pcToileting = 'No'; map.pcTransferring = 'No'; map.pcMobility = 'No';
     if (map[key] !== undefined) return map[key];
-    var def = H.TM.CONFIG.sdqs[key];
-    if (def && def.byC3a !== false && /^(ride|bp)/.test(key)) {
-      var c3a = { rideCmg: 1, rideGoal: 'Get to a follow-up visit with the care team', rideDx: 'COPD', rideHow: 'Gets the member to a needed visit that supports their health.', rideConfirm: 0, rideResources: 'Reviewed county senior ride program; no openings this week.', ridePickup: '999 Helpful way, Miami, FL 33157', rideDrop: '123 Sample Clinic Road, Miami, FL 33150', rideTime: '10:00', rideTz: 'Eastern', rideMobile: '5550123456', rideSpecial: 'N/A',
-        bpDx: 'COPD', bpInvoice: '$150.00', bpPayeeCost: '', bpExpedite: 'No', bpAmount: '150', bpVendor: 'Utility Bill Assistance', bpPayee: 'Sample Power Company', bpPayeeAddr: '100 Sample Billing Street, Faketon, FL 33100', bpPayeePhone: '555-0160', bpAcct: '000123456', bpMemberPhone: '555-0999', bpAttest: 'Yes', bpLandlord: '', bpInfo: 'N/A', bpDates: 'December 2026' };
-      if (key === 'rideDate') { var d = new Date(H.TM.CONFIG.today + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 3); return d.toISOString().slice(0, 10); }
-      if (c3a[key] !== undefined) return typeof c3a[key] === 'number' ? def.options[c3a[key]] : c3a[key];
-    }
     if (key === 'conditions') return [L.conditions[H.TM.CONFIG.programs[PROG].oncePerDx ? 0 : 1][0]];   /* [0] is the N/A option: Recovery at Home picks it; Post-Discharge picks a real condition */
     if (key === 'supportNeeds') return first('support', 1);
     if (key === 'adlNeeds') return first('adl', 2);
@@ -56,7 +48,7 @@ window.GuideKit = function (o) {
     if (tile) H.selectTile(MID, PROG); else { delete s.tile[MID]; s.expanded = null; H.TM.render(); }
   };
   K.ensureAdd = function (H, svc) {
-    var s = S(H);
+    var s = S(H); if (s.cart.length) s.cart = [];
     if (!(s.route.name === 'add' && s.route.id === MID)) { K.ensureMember(H, true); K.begin(H); s = S(H); }
     s.form.svc = svc ? SVC : false; s.form.cat = svc && o.cat ? o.cat : undefined; s.form.svcOpen = false; s.form.msOpen = null; H.TM.render();
   };
@@ -79,12 +71,9 @@ window.GuideKit = function (o) {
   /* build up to the cart, or all the way through checkout, the same way the learner would */
   K.buildCart = function (H) { H.TM.reset(); H.openMember(MID); H.selectTile(MID, PROG); K.begin(H); S(H).form.svc = SVC; if (o.cat) S(H).form.cat = o.cat; K.fill(H, GROUPS.length); H.TM.addToCart(); };
   K.submit = function (H) { K.buildCart(H); H.TM.doCheckout(); H.q('#confirmCo').click(); var ok = H.q('#thanksOk'); if (ok) ok.click(); };
-  /* stop on the "Thank you" dialog, before Continue */
-  K.toThanks = function (H) { K.ensureCart(H); H.TM.doCheckout(); H.q('#confirmCo').click(); };
-  K.thanksOpen = function (H) { return !!H.q('#thanksOk'); };
   K.newRef = function (H) { var today = H.TM.CONFIG.today; return H.member(MID).referrals.filter(function (r) { return r.program === PROG && r.received === today; })[0]; };
   K.cartHas = function (H) { return H.route().name === 'cart' && S(H).cart.length > 0; };
-  K.ensureCart = function (H) { if (!K.cartHas(H)) K.buildCart(H); };
+  K.ensureCart = function (H) { if (!K.cartHas(H) && !H.q('#thanksOk')) K.buildCart(H); };
   K.ensureSubmitted = function (H) {
     H.TM.closeDialog();
     if (K.newRef(H) && !S(H).cart.length) { if (S(H).route.name !== 'member') H.openMember(MID); return; }
@@ -102,7 +91,7 @@ window.GuideKit = function (o) {
   };
   K.secondInCart = function (H, qty2) { K.startSecond(H, qty2); H.TM.addToCart(); };
   K.checkoutFailed = function (H) { return !!H.q('.toast.err'); };
-  K.failSecond = function (H, qty2) { K.secondInCart(H, qty2); H.TM.doCheckout(); H.q('#confirmCo').click(); };
+  K.failSecond = function (H, qty2) { K.secondInCart(H, qty2); H.TM.doCheckout(); H.q('#confirmCo').click(); var ok = H.q('#thanksOk'); if (ok) ok.click(); };
 
   /* pieces every module's steps use */
   K.setCat = function (H, cat) { K.ensureAdd(H, false); var f = S(H).form; f.cat = cat; f.svcOpen = true; H.TM.render(); };
@@ -110,8 +99,8 @@ window.GuideKit = function (o) {
   K.svcTarget = function (H) { return H.form() && H.form().svcOpen ? H.q('[data-pick-svc]') : H.q('#svcSearch'); };
   K.svcTag = function (label) { return function (H) { return H.form() && H.form().svcOpen ? 'Select ' + label : 'Select to search'; }; };
   K.addressCard = function (H, doc) { var h = Array.prototype.slice.call(doc.querySelectorAll('h2')).filter(function (e) { return /Service Address/.test(e.textContent); })[0]; return h ? h.parentElement : null; };
-  K.confirmTarget = function (H, doc) { return doc.querySelector('#confirmCo') || doc.querySelector('#checkout'); };
-  K.confirmTag = function (H) { return H.q('#confirmCo') ? 'Select Confirm' : 'Select Checkout'; };
+  K.confirmTarget = function (H, doc) { return doc.querySelector('#thanksOk') || doc.querySelector('#confirmCo') || doc.querySelector('#checkout'); };
+  K.confirmTag = function (H) { return H.q('#thanksOk') ? 'Select Continue' : H.q('#confirmCo') ? 'Select Confirm' : 'Select Checkout'; };
   K.submittedDone = function (H) { return H.route().name === 'member' && !!K.newRef(H) && S(H).cart.length === 0; };
   K.expandNew = function (H) { K.ensureSubmitted(H); H.selectTile(MID, PROG); S(H).expanded = K.newRef(H).id; H.TM.render(); };
   K.showRow = function (H) { H.TM.closeDialog(); K.ensureSubmitted(H); H.selectTile(MID, PROG); S(H).expanded = null; H.TM.render(); };
