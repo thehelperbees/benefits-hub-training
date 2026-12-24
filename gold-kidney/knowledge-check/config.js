@@ -1,7 +1,7 @@
-/* Knowledge check: two blind scenarios (Personal Care TEST-2007, Gold Assist TEST-2004), a 10-question quiz (pass 7), certificate.
+/* Knowledge check: two blind scenarios (Personal Care TEST-2008, Gold Assist TEST-2004), a 10-question quiz (pass 7), certificate.
    Scenario steps reuse GKFlow with the pointer off (blind: true); "Need a hint?" turns the pointer on. No narration: the page is silent until clips are recorded. */
 (function () {
-  var A = GKFlow({ id: 'kc1', member: 'TEST-2007', program: 'IHS60', label: 'Personal Care', svcName: 'Personal Care', svcKey: 'IHS60', qty: 1, groups: [],
+  var A = GKFlow({ id: 'kc1', member: 'TEST-2008', program: 'IHS60', label: 'Personal Care', svcName: 'Personal Care', svcKey: 'IHS60', qty: 1, groups: [],
     authSub: '', authSay: '', orderSub: '', orderSay: '', afterSub: '', afterSay: '' });
   var G = GKFlow({ id: 'kc2', member: 'TEST-2004', program: 'GA', label: 'Gold Assist', svcName: 'Dialysis Assist', svcKey: 'GA', qty: 12,
     groups: [['gaFacility', 'gaSchedule', 'gaConfirm']], qs: { h: '', sub: '', say: '', keys: ['gaFacility', 'gaSchedule', 'gaConfirm'] },
@@ -18,12 +18,13 @@
     return out;
   }
   var s1 = pick(A, {
-    search: ['Find the member', 'A care manager tells you a member needs help at home with bathing and dressing. The training member\'s Member ID is <b>TEST-2007</b>. Find the member.'],
+    search: ['Find the member', 'A care manager tells you a member needs help at home with bathing and dressing. The training member\'s Member ID is <b>TEST-2008</b>. Find the member.'],
     tile: ['Choose the benefit', 'Open the tile for the benefit that fits.'],
     auth: ['Check, then start the referral', 'Read the authorization and the existing referrals, then start a new referral.'],
     service: ['Choose the service', 'Choose the service for this benefit.'],
-    order: ['Set the hours', 'The member\'s plan and need call for one 30-hour block. Enter the quantity that matches.'],
+    order: ['Set the hours', 'The member\'s plan and need call for one 30-hour block. Enter 1.'],
     cart: ['Add it to the cart', 'Add the referral to the cart.'],
+    opencart: ['Open the cart', 'Open your cart.'],
     checkout: ['Submit the referral', 'Check out, confirm, and click Continue.']
   }, 'Scenario 1 of 2 · Personal Care');
   var s2 = pick(G, {
@@ -34,6 +35,7 @@
     questions: ['Answer the service questions', 'Answer every required question. Use these details: Sample Dialysis Center, three treatments a week of 4 hours each, and confirm that you updated the hours.'],
     order: ['Set the hours', 'Enter the hours. For this practice, one hour is enough.'],
     cart: ['Add it to the cart', 'Add the referral to the cart.'],
+    opencart: ['Open the cart', 'Open your cart.'],
     checkout: ['Submit the referral', 'Check out, confirm, and click Continue.']
   }, 'Scenario 2 of 2 · Gold Assist');
 

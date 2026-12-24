@@ -369,6 +369,9 @@ const CONFIG = {
       addr: "707 Sample Lane", city: "Testville", state: "FL", zip: "00007", plan: "H0000-007", planType: "Individual",
       programs: ["IHS60"],
       referrals: [["IHS60", "2027-01-10", "Completed", 30, 30, { provider: "Sample Home Care Co." }]] },
+    { id: "TEST-2008", first: "Testmember", last: "Theta", dob: "1950-11-30", phone: "555-0208", mobile: "555-0218", email: "", lang: "English",
+      addr: "808 Practice Road", city: "Testville", state: "FL", zip: "00008", plan: "H0000-008", planType: "Individual",
+      programs: ["IHS60"], referrals: [] },
     { id: "TEST-2006", first: "Testmember", last: "Zeta", dob: "1944-07-08", phone: "555-0206", mobile: "", email: "", lang: "English",
       addr: "606 Sample Court", city: "Faketon", state: "FL", zip: "00006", plan: "H0000-006", planType: "Individual",
       programs: ["ASSESS"],
@@ -707,7 +710,7 @@ function addView(m, authId) {
           <div class="tp"><b>Total Points</b><span class="num">${f.qty || 0}</span></div>
         </div>
         ${f.error ? `<div class="alert warn errbar" role="alert"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18v.5"/></svg><span>${esc(f.error)}</span><button class="btn-x" data-err-x type="button" aria-label="Close">\u2715</button></div>` : ""}
-        <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn btn-primary" id="addToCart" type="button" ${formValid(svc, f) ? "" : "disabled"}>Add to Cart</button></div>
+        <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn btn-primary" id="addToCart" type="button" ${formValid(svc, f) && !f.added ? "" : "disabled"}>${f.added ? "Added to Cart" : "Add to Cart"}</button></div>
       ` : ""}
     </section>
   </div>`;
@@ -896,7 +899,7 @@ function refreshHold(m, rah) {
   });
 }
 
-function addToCart() {
+function addToCart(opt) {
   const m = member(S.route.id);
   const a = authOf(m, S.route.auth);
   const b = balance(m, a);
@@ -907,6 +910,7 @@ function addToCart() {
   if (f.qty > b.remaining - inCart) { f.error = `Insufficient Points: ${(b.remaining - inCart).toFixed(2)} available, ${f.qty.toFixed(2)} required`; return render(); }
   S.cart.push({ key: `${Date.now()}${S.cart.length}`, member: m.id, auth: a.id, program: a.program, svc: svcKey(CONFIG.programs[a.program], f.svc), n: f.n, qty: f.qty, unit: svcA.pts, answers: structuredClone(f.answers), narr: f.narr, addr: f.addr, city: f.city, state: f.state, zip: f.zip });
   toast("Added to cart.");
+  if (opt && opt.stay) { f.added = true; return render(); }   /* learner click: stay on Add Referral, then open the cart from the cart icon */
   go({ name: "cart" });
 }
 
@@ -972,7 +976,7 @@ function bind() {
     // DRAFT: quantity behavior for Gold Kidney is pending validation. - / + change how many items; one is the norm.
     app.querySelectorAll("[data-qty]").forEach((bt) => bt.onclick = () => { f.n = Math.max(0, (f.n || 0) + Number(bt.dataset.qty)); f.error = ""; render(); });
     app.querySelectorAll("[data-err-x]").forEach((bt) => bt.onclick = () => { if (f) f.error = ""; S.cartErr = ""; render(); });
-    const atc = $("#addToCart"); if (atc) atc.onclick = addToCart;
+    const atc = $("#addToCart"); if (atc) atc.onclick = () => addToCart({ stay: true });
     app.querySelector("[data-addr]").onclick = () => addressDialog();
   }
   if (S.route.name === "cart") {
@@ -987,7 +991,7 @@ function bind() {
 function refreshValidity() {
   const m = member(S.route.id); const a = authOf(m, S.route.auth);
   const svc = CONFIG.services[svcKey(CONFIG.programs[a.program], S.form && S.form.svc)];
-  const btn = $("#addToCart"); if (btn) btn.disabled = !formValid(svc, S.form);
+  const btn = $("#addToCart"); if (btn) btn.disabled = !formValid(svc, S.form) || !!S.form.added;
 }
 function addressDialog() {
   const f = S.form;

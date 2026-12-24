@@ -56,8 +56,17 @@
   au.addEventListener('play', updateAudioBtn); au.addEventListener('pause', updateAudioBtn); au.addEventListener('ended', function () { updateAudioBtn(); if (!next.disabled) markReady(); });
   audioToggle.onclick = function () { if (au.paused) { if (au.ended) au.currentTime = 0; au.play().catch(function () {}); } else au.pause(); };
 
-  function markReady() { hint.classList.add('show'); next.classList.add('ready'); }
-  function clearReady() { hint.classList.remove('show'); next.classList.remove('ready'); }
+  /* One shared spoken cue ("When you're ready, click Next.") plays once per step, after the step's own narration, when Next turns on.
+     It stays silent if assets/audio/click_next.mp3 has not been recorded, or if the step has no narration. */
+  var cue = new Audio(), cued = false;
+  function sayNext() {
+    if (cued || !au.paused || !au.getAttribute('src') || audioToggle.hidden) return;
+    cued = true; cue.onerror = function () {}; cue.src = AUDIO_DIR + 'click_next.mp3';
+    var p = cue.play(); if (p && p.catch) p.catch(function () {});
+  }
+  au.addEventListener('ended', function () { if (next.classList.contains('ready')) sayNext(); });
+  function markReady() { hint.classList.add('show'); next.classList.add('ready'); sayNext(); }
+  function clearReady() { hint.classList.remove('show'); next.classList.remove('ready'); cued = false; try { cue.pause(); } catch (e) {} }
   new MutationObserver(function () { if (!next.disabled) markReady(); }).observe(next, { attributes: true, attributeFilter: ['disabled'] });
 
   /* ---------- the embedded Benefits Hub ---------- */

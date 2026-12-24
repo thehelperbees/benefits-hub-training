@@ -61,14 +61,18 @@
     });
 
     add({ id: 'order', h: o.orderH || 'Enter the quantity', sub: o.orderSub, say: o.orderSay,
-      enter: function (H) { K.ensureForm(H, K.GROUPS.length - 1); S(H).form.n = 0; H.TM.render(); },
+      enter: function (H) { K.ensureForm(H, K.GROUPS.length - 1); S(H).form.n = 0; S(H).form.added = false; S(H).cart.length = 0; H.TM.render(); },
       target: '[data-qty="1"]', tag: 'Select + to set the quantity', done: function (H) { return !!(H.form() && H.form().n >= 1); } });
 
     (o.preCart || []).forEach(function (x) { add({ id: x.id, info: true, h: x.h, sub: x.sub, say: x.say, enter: function (H) { K.ensureForm(H, K.GROUPS.length); }, target: x.target || '.ssd', tag: x.tag || 'Draft' }); });
 
     add({ id: 'cart', h: 'Add it to the cart', sub: 'Once a quantity is entered' + (o.qs ? ' and every required question is answered' : '') + ', <b>Add to Cart</b> turns on. Select it.',
       say: 'Every required question is answered, so Add to Cart is active. Click it.',
-      enter: function (H) { K.ensureForm(H, K.GROUPS.length); }, target: '#addToCart', tag: 'Select Add to Cart', done: function (H) { return H.route().name === 'cart'; } });
+      enter: function (H) { K.ensureForm(H, K.GROUPS.length); S(H).form.added = false; S(H).cart.length = 0; H.TM.render(); }, target: '#addToCart', tag: 'Select Add to Cart', done: function (H) { return H.route().name === 'cart' || S(H).cart.length > 0; } });
+
+    add({ id: 'opencart', h: 'Open the cart', sub: 'A message confirms the service was added to your cart. Select the <b>cart icon</b> at the top right to open your cart.',
+      say: 'A message confirms the service was added to your cart. Click the cart icon at the top right to open it.',
+      enter: function (H) { if (H.route().name !== 'cart' && !S(H).cart.length) { K.ensureForm(H, K.GROUPS.length); H.TM.addToCart({ stay: true }); } }, target: '#cartBtn', tag: 'Select the cart', done: function (H) { return H.route().name === 'cart'; } });
 
     if (!o.short) add({ id: 'review', info: true, h: 'Review the Referrals Summary',
       sub: 'Check the quantity and the <b>Service Address</b>. This is where the referral will route. <b>You can\'t edit the address here.</b> If it is wrong, remove the item with the trash icon, go back, and change the address on the Add Referral screen before you check out.',

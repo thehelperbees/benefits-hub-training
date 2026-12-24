@@ -51,6 +51,13 @@
         target: '.tile[title="Personal Care"]', tag: 'Select this benefit',
         done: function (H) { return S(H).tile[MID] === H.authId(MID, PC); } },
 
+      { id: 'enccount', au: 'mr_01b_enccount.mp3', info: true, kicker: 'Part 1 · Read a referral',
+        h: 'Spot the encounters',
+        sub: 'An <b>encounter</b> is a visit the provider has completed. On the referral row, the <b>Encounters</b> column shows how many have been recorded and <b>Points Used</b> shows the hours they add up to.',
+        say: "An encounter is a visit the provider has completed. On the referral row, the encounters column shows how many visits have been recorded, and points used shows the hours they add up to.",
+        enter: function (H) { freshPC(H, false, false); },
+        target: byText('th', /^Encounters$/), tag: 'Encounters' },
+
       { id: 'expand', au: 'mr_02_expand.mp3', kicker: 'Part 1 · Read a referral',
         h: 'Open the referral',
         sub: 'The referral is listed under the authorization. Select the <b>arrow</b> at the end of its row to expand the details.',
@@ -81,10 +88,10 @@
         enter: function (H) { freshPC(H, true, true); },
         target: '.exp .enc', tag: 'Hours' },
 
-      { id: 'encounters', au: 'mr_06_encounters.mp3', info: true, kicker: 'Part 1 · Read a referral',
+      { id: 'encounters', au: 'mr_06b_encounters.mp3', info: true, kicker: 'Part 1 · Read a referral',
         h: 'Review the encounters',
-        sub: '<b>Encounters</b> lists each completed visit with its date, status, and hours. This member has four visits of 3 hours each, which adds up to the 12 hours used.',
-        say: "At the bottom, encounters lists every completed visit, with the date, status, and hours. This member has four visits of three hours each, which adds up to the twelve hours used. If a member or family asks what's been delivered so far, this is where you find the answer.",
+        sub: 'To review the visits, open the referral and scroll to <b>Encounters</b>. Each row is one visit, with its <b>Date</b>, <b>Status</b>, <b>Hours</b> and <b>Type</b>. This member has four completed visits of 3 hours each, which adds up to the 12 hours <b>Used</b> above. If the visits and the hours used do not match, submit a support form.',
+        say: "To review the visits, open the referral and scroll down to encounters. Each row is one visit, with the date, status, hours, and type. This member has four completed visits of three hours each, which adds up to the twelve hours used above. Check that the visits add up to the hours used. If a member or family asks what's been delivered so far, this is where you find the answer.",
         enter: function (H) { freshPC(H, true, true); },
         target: function (H, doc) { var h = byText('.exp h3', /^Encounters$/)(H, doc); return h ? (h.nextElementSibling || h) : null; }, tag: 'Visits' },
 
@@ -108,9 +115,9 @@
     ],
     outro: {
       eyebrow: 'All set', title: 'You can manage a referral.',
-      sub: 'You read a Personal Care referral, read its notes, and checked its notes and service questions.',
-      au: 'mr_22_outro.mp3',
-      say: "You can now read a referral, read its notes, and you know where to find its notes and service questions. Next, what to do when something can't be solved inside Benefits Hub."
+      sub: 'You read a Personal Care referral, reviewed its encounters, and checked its notes and service questions.',
+      au: 'mr_22b_outro.mp3',
+      say: "You can now read a referral, review its encounters, and you know where to find its notes and service questions. Next, what to do when something can't be solved inside Benefits Hub."
     }
   };
 })();
