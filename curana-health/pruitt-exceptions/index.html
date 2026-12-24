@@ -478,6 +478,15 @@ au.addEventListener('play', updateAudioBtn);
 au.addEventListener('pause', updateAudioBtn);
 au.addEventListener('ended', updateAudioBtn);
 
+/* One shared spoken cue ("When you're ready, click Next."): once per screen, after its narration has finished and Next is on. Not on the last screen. */
+var cue=new Audio('../assets/audio/click_next.mp3'), cued={}; cue.preload='auto';
+function stopCue(){ try{ cue.pause(); cue.currentTime=0; }catch(e){} }
+setInterval(function(){
+  if(i>=SCREENS.length-1 || cued[i] || next.disabled || !au.ended) return;
+  cued[i]=true; var p=cue.play(); if(p && p.catch) p.catch(function(){});
+}, 250);
+au.addEventListener('play', stopCue); next.addEventListener('click', stopCue); back.addEventListener('click', stopCue);
+
 audioToggle.onclick=function(){
   if(au.paused){
     if(au.ended){ au.currentTime=0; }

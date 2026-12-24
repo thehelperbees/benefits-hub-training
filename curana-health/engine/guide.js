@@ -46,7 +46,7 @@
       ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Play narration</span>'
       : '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Pause narration</span>';
   }
-  function stopAu() { try { au.pause(); } catch (e) {} au.removeAttribute('src'); audioToggle.hidden = true; }
+  function stopAu() { stopCue(); try { au.pause(); } catch (e) {} au.removeAttribute('src'); audioToggle.hidden = true; }
   function play(src) {
     stopAu();
     if (!src) return;
@@ -56,6 +56,21 @@
   }
   au.addEventListener('play', updateAudioBtn); au.addEventListener('pause', updateAudioBtn); au.addEventListener('ended', function () { updateAudioBtn(); if (!next.disabled) markReady(); });
   audioToggle.onclick = function () { if (au.paused) { if (au.ended) au.currentTime = 0; au.play().catch(function () {}); } else au.pause(); };
+
+  /* One shared spoken cue ("When you're ready, click Next."), same as Gold Kidney. Plays once per screen, after that screen's narration has finished and Next is on.
+     Silent on hint-only knowledge check steps, on quiz and results screens, in practice mode, and when the learner paused the narration. */
+  var cue = new Audio(), cued = {};
+  cue.preload = 'auto'; cue.src = AUDIO_DIR + 'click_next.mp3';
+  function stopCue() { try { cue.pause(); cue.currentTime = 0; } catch (e) {} }
+  function maybeCue() {
+    var s = screens[i];
+    if (!s || cued[i] || s.blind || practice || next.disabled || !au.ended) return;
+    if (['cover', 'step', 'intro', 'tip'].indexOf(s.t) < 0) return;
+    cued[i] = true;
+    var p = cue.play(); if (p && p.catch) p.catch(function () {});
+  }
+  au.addEventListener('play', stopCue);
+  setInterval(maybeCue, 250);
 
   function markReady() { hint.classList.add('show'); next.classList.add('ready'); }
   function clearReady() { hint.classList.remove('show'); next.classList.remove('ready'); }
