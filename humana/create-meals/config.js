@@ -1,4 +1,4 @@
-/* Medicaid Meals: create the referral. Member TESTIS444 (Member Test4), Medicaid Meals allowance 252 points, nothing used yet.
+/* Medicaid Meals: create the referral. Member TESTIS444 (Member Test4), Medicaid Meals allowance 252 meals, nothing used yet.
    Screens follow the Humana UAT captures (Dec 2026). `say` = narration script, `sub` = on-screen caption.
    Narration is explanatory, not a read-out of the screen. Audio files are recorded separately (see narration script). */
 (function () {
@@ -18,7 +18,7 @@
       badge: 'Benefits Hub',
       title: 'Create a Medicaid Meals Referral',
       sub: 'Medicaid Meals gives a member a weekly menu of 21 meals for 12 weeks. In this module you will create a Meals referral for a training member, from searching for the member to checkout, on the real Benefits Hub screens.',
-      meta: [['~12 minutes', 'self-paced'], ['252 points', '21 meals a week for 12 weeks']],
+      meta: [['~12 minutes', 'self-paced'], ['252 meals', '3 meals a day for 12 weeks']],
       au: 'ml_00_cover.mp3',
       say: 'Medicaid Meals gives a member a weekly menu of twenty-one meals, for twelve weeks. In this module, you\'ll create a Meals referral for a training member, from finding the member to checkout, on the real Benefits Hub screens.'
     },
@@ -56,8 +56,8 @@
 
       { id: 'auth', au: 'ml_05_auth.mp3',
         h: 'Check the authorization, then add a referral',
-        sub: 'The <b>Plan Allowance</b> is 252 points: 21 meals a week for 12 weeks, one point per meal. Nothing is <b>Used</b> or <b>Pending</b>, so all 252 are <b>Remaining</b>. Select <b>Add Referral</b>.',
-        say: 'Below the tile is the authorization. The plan allowance is two hundred fifty-two points, which is twenty-one meals a week for twelve weeks, at one point per meal. Nothing is used or pending yet, so the full amount is remaining. Click Add Referral.',
+        sub: 'The <b>Plan Allowance</b> is 252 meals: 3 meals a day, 21 meals a week, for 12 weeks. The 252 is the total number of meals available over the 12-week benefit period. Nothing is <b>Used</b> or <b>Pending</b>, so all 252 are <b>Remaining</b>. Select <b>Add Referral</b>.',
+        say: 'Below the tile is the authorization. The plan allowance is two hundred fifty-two meals. That\'s three meals a day, twenty-one meals a week, for twelve weeks, so the two fifty-two is the total number of meals available over those twelve weeks. Nothing is used or pending yet, so the full amount is remaining. Click Add Referral.',
         enter: function (H) { K.ensureMember(H, true); },
         target: '[data-add-ref]', tag: 'Select Add Referral',
         done: function (H) { return H.route().name === 'add'; } },
@@ -79,8 +79,8 @@
 
       { id: 'details', au: 'ml_08_details.mp3', info: true,
         h: 'Review the selected service',
-        sub: '<b>Selected Service Details</b> shows the service and its <b>Points</b>: 252.00, the full allowance. Select <b>Service Questions</b> next.',
-        say: 'Once you choose the service, Benefits Hub shows its details, including the points, which is the full two hundred fifty-two. Below that are the service questions.',
+        sub: '<b>Selected Service Details</b> shows the service and the total number of meals (252.00, the full allowance). Select <b>Service Questions</b> next.',
+        say: 'Once you choose the service, Benefits Hub shows its details, including the total number of meals, which is the full two hundred fifty-two. Below that are the service questions.',
         enter: function (H) { K.ensureForm(H, -1); },
         target: '.ssd', tag: 'Service details' },
 
@@ -109,10 +109,10 @@
 
       { id: 'order', au: 'ml_12_order.mp3', info: true,
         h: 'Check the order details',
-        sub: 'Under <b>Order Details</b>, <b>Quantity</b> is <b>1</b> and <b>Total Points</b> is <b>252</b>. One referral uses the member\'s full Meals allowance, so there is nothing to change.',
-        say: 'Look at order details. The quantity is one, and total points is two fifty-two. One Meals referral covers the member\'s full allowance, so there\'s nothing for you to change here.',
+        sub: 'Under <b>Order Details</b>, <b>Quantity</b> is <b>1</b> and the total is <b>252 meals</b>. One referral uses the member\'s full Meals allowance, so there is nothing to change.',
+        say: 'Look at order details. The quantity is one, and the total is two hundred fifty-two meals. One Meals referral covers the member\'s full allowance, so there\'s nothing for you to change here.',
         enter: function (H) { K.ensureForm(H, 0); },
-        target: function (H, doc) { return doc.querySelector('.order'); }, tag: '1 referral, 252 points' },
+        target: function (H, doc) { return doc.querySelector('.order'); }, tag: '1 referral, 252 meals' },
 
       { id: 'cart', au: 'ml_13_cart.mp3',
         h: 'Add it to the cart',
@@ -124,8 +124,8 @@
 
       { id: 'review', au: 'ml_14_review.mp3', info: true,
         h: 'Review the Referrals Summary',
-        sub: 'The summary lists each item with its points, and <b>Available</b> shows what the benefit has left. Check the <b>Service Address</b>: <b>it can\'t be edited after checkout.</b> If it\'s wrong, remove the item with the trash icon, go back, and change the address first. The eye icon lets you review your answers.',
-        say: 'This is the Referrals Summary. Each item shows its points, and available shows what the benefit has left. Check the service address now, because this is where the meals will go, and it can\'t be edited after checkout. If it\'s wrong, remove the item with the trash icon, go back, and change it before you check out. The eye icon lets you review your answers.',
+        sub: 'The summary lists each item with its quantity, and <b>Available</b> shows what the benefit has left. Check the <b>Service Address</b>: <b>it can\'t be edited after checkout.</b> If it\'s wrong, remove the item with the trash icon. That returns you to the member\'s home screen, so you\'ll need to start the referral again with the correct address. The eye icon lets you review your answers.',
+        say: 'This is the Referrals Summary. Each item shows its quantity, and available shows what the benefit has left. Check the service address now, because this is where the meals will go, and it can\'t be edited after checkout. If it\'s wrong, remove the item with the trash icon. That takes you back to the member\'s home screen, and you\'ll need to start the referral over with the correct address. The eye icon lets you review your answers.',
         enter: function (H) { K.ensureCart(H); },
         target: K.addressCard, tag: 'Verify the address' },
 
@@ -147,15 +147,15 @@
 
       { id: 'row', au: 'ml_17_row.mp3', info: true,
         h: 'See the new referral',
-        sub: 'The new referral is in the table with the status <b>Approved</b>. There\'s no provider yet, and no notes, encounters, or points used. Approved means the system recognizes the referral but it hasn\'t been assigned to a local provider yet.',
-        say: 'The new referral is in the table, with the status Approved. Approved means the system recognizes the referral, but it hasn\'t been assigned to a local provider yet. So there\'s no provider listed, and no notes, encounters, or points used.',
+        sub: 'The new referral is in the table with the status <b>Approved</b>. There\'s no provider yet, and no notes, encounters, or meals used. Approved means the system recognizes the referral but it hasn\'t been assigned to a local provider yet.',
+        say: 'The new referral is in the table, with the status Approved. Approved means the system recognizes the referral, but it hasn\'t been assigned to a local provider yet. So there\'s no provider listed, and no notes, encounters, or meals used.',
         enter: function (H) { K.showRow(H); },
         target: 'tr[data-expand]', tag: 'Your new referral' },
 
       { id: 'balance', au: 'ml_18_balance.mp3', info: true,
-        h: 'See how the points changed',
-        sub: '<b>Pending</b> now shows 252.00, and <b>Remaining</b> is 0.00. Pending means the points are being held against the benefit while the referral is in progress. They are not available for other referrals.',
-        say: 'Now look at the authorization again. The two fifty-two points have moved to pending, and remaining is zero. Pending means those points are being held against the benefit while the referral is in progress, so they can\'t be used for other referrals.',
+        h: 'See how the meals changed',
+        sub: '<b>Pending</b> now shows 252.00, and <b>Remaining</b> is 0.00. Pending means the meals are being held against the benefit while the referral is in progress. They are not available for other referrals.',
+        say: 'Now look at the authorization again. The two hundred fifty-two meals have moved to pending, and remaining is zero. Pending means those meals are being held against the benefit while the referral is in progress, so they can\'t be used for other referrals.',
         enter: function (H) { K.showRow(H); },
         target: '.authrow', tag: '252 Pending' }
     ],

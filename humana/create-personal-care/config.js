@@ -19,10 +19,10 @@
     cover: {
       badge: 'Benefits Hub',
       title: 'Create a PHCS Personal Care Referral',
-      sub: 'PHCS gives a member 80 hours of Personal Care. In this module you will create a Personal Care referral for a training member, from searching for the member to checkout, on the real Benefits Hub screens.',
+      sub: 'PHCS gives a member Personal Care hours, and the number of hours varies by plan. In this module you will create a Personal Care referral for a training member, from searching for the member to checkout, on the real Benefits Hub screens.',
       meta: [['~11 minutes', 'self-paced'], ['80 hours', 'Personal Care']],
       au: 'pc_00_cover.mp3',
-      say: 'PHCS gives a member eighty hours of Personal Care. In this module, you\'ll create a Personal Care referral for a training member, from finding the member to checkout, on the real Benefits Hub screens.'
+      say: 'PHCS gives a member Personal Care hours, and the number of hours varies by plan. In this module, you\'ll create a Personal Care referral for a training member, from finding the member to checkout, on the real Benefits Hub screens.'
     },
 
     steps: [
@@ -58,8 +58,8 @@
 
       { id: 'auth', au: 'pc_05_auth.mp3',
         h: 'Check the authorization, then add a referral',
-        sub: 'The <b>Plan Allowance</b> is 80 hours. Nothing is <b>Used</b> or <b>Pending</b>, so all 80 are <b>Remaining</b>. Select <b>Add Referral</b>.',
-        say: 'Below the tile is the authorization. The plan allowance is eighty hours. Nothing is used or pending yet, so the full amount is remaining. Click Add Referral.',
+        sub: 'Available hours vary by the member\'s plan. This training member\'s plan has a <b>Plan Allowance</b> of 80 hours. Nothing is <b>Used</b> or <b>Pending</b>, so all 80 are <b>Remaining</b>. Select <b>Add Referral</b>.',
+        say: 'Below the tile is the authorization. Available hours vary by the member\'s plan. This training member\'s plan allows eighty hours. Nothing is used or pending yet, so the full amount is remaining. Click Add Referral.',
         enter: function (H) { K.ensureMember(H, true); },
         target: '[data-add-ref]', tag: 'Select Add Referral',
         done: function (H) { return H.route().name === 'add'; } },
@@ -81,32 +81,32 @@
 
       { id: 'details', au: 'pc_08_details.mp3', info: true,
         h: 'Review the selected service',
-        sub: '<b>Selected Service Details</b> shows the <b>Service ID</b>, <b>Service Name</b>, <b>Points</b>: 80.00, the full allowance, and the <b>Status</b>. Hover over the <b>Description</b> to read all of it. The <b>Service Questions</b> are below.',
-        say: 'Once you choose the service, Benefits Hub shows its details, including the points, which is the full eighty. Below that are the service questions.',
+        sub: '<b>Selected Service Details</b> shows the <b>Service ID</b>, <b>Service Name</b>, the hours (80.00 on this plan, the full allowance), and the <b>Status</b>. Hover over the <b>Description</b> to read all of it. The <b>Service Questions</b> are below.',
+        say: 'Once you choose the service, Benefits Hub shows its details, including the hours, which on this plan is the full eighty. Below that are the service questions.',
         enter: function (H) { K.ensureForm(H, -1); },
         target: '.ssd', tag: 'Service details' },
 
       { id: 'narr', au: 'pc_09_narr.mp3', info: true,
         h: 'Referral Narrative (optional)',
-        sub: '<b>Referral Narrative</b> is the first question and it isn\'t required. Enter anything the provider should know, or <b>N/A</b>. Your answer is saved with the service questions.',
-        say: 'The first question is the referral narrative, and it isn\'t required. Enter anything the provider should know, or put N/A if you have nothing to add. Your answer is saved with the rest of the service questions.',
+        sub: '<b>Referral Narrative</b> is the first question and it isn\'t required, but it helps the provider. Include things like the member\'s best contact number or primary point of contact, preferred language or communication needs, pets in the home, and anything else the provider should know. If you have nothing to add, enter <b>N/A</b>.',
+        say: 'The first question is the referral narrative, and it isn\'t required, but it helps the provider. Include anything useful for coordinating care, such as the member\'s best contact number or primary point of contact, their preferred language or communication needs, whether there are pets in the home, and anything else the provider should know. If you have nothing to add, put N/A. Your answer is saved with the rest of the service questions.',
         enter: function (H) { K.ensureForm(H, -1); K.clear(H, ['pcNarr']); },
         target: '#q-pcNarr', tag: 'Optional' },
 
       { id: 'adl', au: 'pc_10_adl.mp3',
         h: 'Answer the five help questions',
-        sub: 'Each question is required, and the answer is <b>Yes</b> or <b>No</b>: <b>Bathing</b>, <b>Dressing</b>, <b>Toileting</b>, <b>Transferring</b>, and <b>Walking and or Mobility</b>. Ask each question as written and record the member\'s actual answers. Never suggest or lead the answers. This benefit is for members who need help with at least one of these areas, so the referral can only move forward when the answers show that need.',
-        say: 'Now the five required questions: bathing, dressing, toileting, transferring, and walking or mobility. Each one asks whether the member needs help with those tasks, and the answer is yes or no. Ask each question as written, and record the member\'s actual answers. Never suggest or lead their answers. This benefit is for members who need help with at least one of these areas, so the referral can only move forward when their answers show that need. Answer all five.',
+        sub: 'Each question is required, and the answer is <b>Yes</b> or <b>No</b>: <b>Bathing</b>, <b>Dressing</b>, <b>Toileting</b>, <b>Transferring</b>, and <b>Walking and or Mobility</b>. Answer each question based on the member\'s actual needs and circumstances. Ask each one as written, and never suggest or lead the answers.',
+        say: 'Now the five required questions: bathing, dressing, toileting, transferring, and walking or mobility. Each one asks whether the member needs help with those tasks, and the answer is yes or no. Answer each one based on the member\'s actual needs and circumstances. Ask each question as written, and never suggest or lead their answers. Answer all five.',
         enter: function (H) { K.ensureForm(H, 0); K.clear(H, ADL); },
         target: function (H) { return K.missing(H, ADL) || H.q('#q-pcBathing'); }, tag: 'Answer each question',
         done: function (H) { return K.answered(H, ADL); } },
 
       { id: 'order', au: 'pc_11_order.mp3', info: true,
         h: 'Check the order details',
-        sub: 'Under <b>Order Details</b>, <b>Quantity</b> is <b>1</b> and <b>Total Points</b> is <b>80</b>. One referral uses the member\'s full PHCS allowance, so there is nothing to change.',
-        say: 'Look at order details. The quantity is one, and total points is eighty. One Personal Care referral covers the member\'s full allowance, so there\'s nothing for you to change here.',
+        sub: 'Under <b>Order Details</b>, <b>Quantity</b> is <b>1</b> and the total is <b>80 hours</b>. One referral uses the member\'s full PHCS allowance, so there is nothing to change.',
+        say: 'Look at order details. The quantity is one, and the total is eighty hours, this plan\'s full allowance. One Personal Care referral covers the member\'s full allowance, so there\'s nothing for you to change here.',
         enter: function (H) { K.ensureForm(H, 1); },
-        target: function (H, doc) { return doc.querySelector('.order'); }, tag: '1 referral, 80 points' },
+        target: function (H, doc) { return doc.querySelector('.order'); }, tag: '1 referral, 80 hours' },
 
       { id: 'cart', au: 'pc_12_cart.mp3',
         h: 'Add it to the cart',
@@ -118,8 +118,8 @@
 
       { id: 'review', au: 'pc_13_review.mp3', info: true,
         h: 'Review the Referrals Summary',
-        sub: 'The summary lists the service with its quantity and points. Check the <b>Service Address</b>: <b>it can\'t be edited after checkout.</b> If it\'s wrong, remove the item with the trash icon, go back, and change the address first. The eye icon lets you review your answers.',
-        say: 'This is the Referrals Summary. It lists the service with its quantity and points. Check the service address now, because this is where the care will take place, and it can\'t be edited after checkout. If it\'s wrong, remove the item with the trash icon, go back, and change it before you check out. The eye icon lets you review your answers.',
+        sub: 'The summary lists the service with its quantity. Check the <b>Service Address</b>: <b>it can\'t be edited after checkout.</b> If it\'s wrong, remove the item with the trash icon. That returns you to the member\'s home screen, so you\'ll need to start the referral again with the correct address. The eye icon lets you review your answers.',
+        say: 'This is the Referrals Summary. It lists the service with its quantity. Check the service address now, because this is where the care will take place, and it can\'t be edited after checkout. If it\'s wrong, remove the item with the trash icon. That takes you back to the member\'s home screen, and you\'ll need to start the referral over with the correct address. The eye icon lets you review your answers.',
         enter: function (H) { K.ensureCart(H); },
         target: K.addressCard, tag: 'Verify the address' },
 
@@ -141,8 +141,8 @@
 
       { id: 'row', au: 'pc_16_row.mp3', info: true,
         h: 'See the new referral',
-        sub: 'The new referral is in the table with the status <b>Approved</b>. There\'s no provider yet, and no notes, encounters, or points used. Approved means the system recognizes the referral but it hasn\'t been assigned to a local provider yet.',
-        say: 'The new referral is in the table, with the status Approved. Approved means the system recognizes the referral, but it hasn\'t been assigned to a local provider yet. So there\'s no provider listed, and no notes, encounters, or points used.',
+        sub: 'The new referral is in the table with the status <b>Approved</b>. There\'s no provider yet, and no notes, encounters, or hours used. Approved means the system recognizes the referral but it hasn\'t been assigned to a local provider yet.',
+        say: 'The new referral is in the table, with the status Approved. Approved means the system recognizes the referral, but it hasn\'t been assigned to a local provider yet. So there\'s no provider listed, and no notes, encounters, or hours used.',
         enter: function (H) { K.showRow(H); },
         target: 'tr[data-expand]', tag: 'Your new referral' },
 

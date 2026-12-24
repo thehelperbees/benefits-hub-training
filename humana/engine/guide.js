@@ -226,7 +226,7 @@
     } else if (s.t === 'outro') {
       wrap.innerHTML = '<div class="eyebrow"><span class="dot"></span>' + (c.eyebrow || 'All set') + '</div><h1 class="hl">' + c.title + '</h1><p class="sub">' + c.sub + '</p>' +
         (c.links && c.links.length ? '<div style="margin-top:22px"><div class="eyebrow" style="margin-bottom:10px"><span class="dot"></span>Keep these handy</div><div style="display:flex;gap:12px;flex-wrap:wrap">' +
-          c.links.map(function (l) { return '<a class="reslink" href="' + l.href + '" target="_blank" rel="noopener"><span>' + l.label + '</span></a>'; }).join('') + '</div></div>' : '');
+          c.links.map(function (l) { var ext = /^https?:/i.test(l.href); return '<a class="reslink" href="' + l.href + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '><span>' + l.label + '</span></a>'; }).join('') + '</div></div>' : '');
       ix.appendChild(wrap); setNext(true); play(c.au);
     } else if (s.t === 'name') {
       wrap.innerHTML = '<div class="eyebrow"><span class="dot"></span>Before we begin</div><h1 class="hl">What\'s your name?</h1><p class="sub">We\'ll add this to your certificate of completion once you pass the knowledge check.</p>' +

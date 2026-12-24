@@ -108,8 +108,8 @@
 
       { id: 'review', au: 'co_12_review.mp3', info: true,
         h: 'Review the Referrals Summary',
-        sub: 'The summary lists the service with its quantity and points. Check the <b>Service Address</b>: <b>it can\'t be edited after checkout.</b> If it\'s wrong, remove the item with the trash icon, go back, and change the address first. The eye icon lets you review your answers.',
-        say: 'This is the Referrals Summary. It lists the service with its quantity and points. Check the service address now, because this is where the service will go, and it can\'t be edited after checkout. If it\'s wrong, remove the item with the trash icon, go back, and change it before you check out. The eye icon lets you review your answers.',
+        sub: 'The summary lists the service with its quantity and points. Check the <b>Service Address</b>: <b>it can\'t be edited after checkout.</b> If it\'s wrong, remove the item with the trash icon. That returns you to the member\'s home screen, so you\'ll need to start the referral again with the correct address. The eye icon lets you review your answers.',
+        say: 'This is the Referrals Summary. It lists the service with its quantity and points. Check the service address now, because this is where the service will go, and it can\'t be edited after checkout. If it\'s wrong, remove the item with the trash icon. That takes you back to the member\'s home screen, and you\'ll need to start the referral over with the correct address. The eye icon lets you review your answers.',
         enter: function (H) { K.ensureCart(H); },
         target: K.addressCard, tag: 'Verify the address' },
 

@@ -73,8 +73,8 @@
 
       { id: 'auth', au: 'pm_02_auth.mp3', info: true, kicker: 'Part 1 · Read a referral',
         h: 'Read the authorization',
-        sub: 'The <b>Plan Allowance</b> is 80 hours. <b>Pending</b> is now 80.00 and <b>Remaining</b> is 0.00, because the referral below has the full 80 hours.',
-        say: 'First, the authorization. The plan allowance is eighty hours. Pending is now eighty, and remaining is zero, because the referral below holds all of the hours.',
+        sub: 'Hours vary by plan. This member\'s <b>Plan Allowance</b> is 80 hours. <b>Pending</b> is now 80.00 and <b>Remaining</b> is 0.00, because the referral below has the full 80 hours.',
+        say: 'First, the authorization. Hours vary by plan, and this member\'s plan allows eighty hours. Pending is now eighty, and remaining is zero, because the referral below holds all of the hours.',
         enter: function (H) { fresh(H, true, false); },
         target: '.authrow', tag: 'Hours' },
 
@@ -171,8 +171,8 @@
 
       { id: 'pd-compare', au: 'pm_15_pd_compare.mp3', info: true, kicker: 'Part 3 · Compare a Post Discharge referral',
         h: 'Compare the details',
-        sub: 'The layout is the same, with <b>Hours</b> in the Encounter Summary. The difference is the <b>Effective Period</b>: a Post Discharge referral expires 60 days from the discharge date, instead of at the end of the plan year.',
-        say: 'The layout is the same, with hours in the encounter summary. The difference is the effective period. A Post Discharge referral expires sixty days from the discharge date, so its end date is much sooner than a PHCS referral\'s.',
+        sub: 'The layout is the same, with <b>Hours</b> in the Encounter Summary. The difference is the <b>Effective Period</b>: a Post Discharge referral expires 60 days after it is received, but never later than the end of the plan year.',
+        say: 'The layout is the same, with hours in the encounter summary. The difference is the effective period. A Post Discharge referral expires sixty days after it\'s received, but never later than the end of the plan year. In this example, that\'s December thirty-first, twenty twenty-six.',
         enter: function (H) { freshD(H, true, true); },
         target: byText('.exp .xl > div', /Effective Period/), tag: 'Expires sooner' },
 

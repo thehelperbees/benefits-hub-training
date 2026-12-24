@@ -63,8 +63,8 @@
 
       { id: 'address', au: 'cb_06_address.mp3', info: true,
         h: 'Confirm the service address',
-        sub: 'Check the address in <b>Available Services for Member Test9 in 33157</b>. <b>For bill pay, the service address must match the member\'s residential address on file with Humana.</b> If it doesn\'t, the member needs to contact Humana to update it; the change reaches Benefits Hub through the daily eligibility file, so allow about a day. <b>Once the referral is created, the address can\'t be edited.</b> If it\'s wrong, submit a Case Manager Request Form to close the referral, then submit a new one.',
-        say: 'Before you choose the service, confirm the service address. For bill pay, this address must match the member\'s residential address on file with Humana. If it doesn\'t match, the member needs to contact Humana to update their address. The change reaches Benefits Hub through the daily eligibility file, so allow about a day. This matters, because once the referral is created, the address can\'t be edited. If it\'s wrong, you\'ll submit a Case Manager Request Form to have the referral closed, and then submit a new one.',
+        sub: 'Check the address in <b>Available Services for Member Test9 in 33157</b>. <b>For bill pay, the service address is the member\'s residential address on file with Humana. It is not where the payment is sent; the payee\'s address is entered later.</b> If it doesn\'t, the member needs to contact Humana to update it; the change reaches Benefits Hub through the daily eligibility file, so allow about a day. <b>Once the referral is created, the address can\'t be edited.</b> If it\'s wrong, submit a Case Manager Request Form to close the referral, then submit a new one.',
+        say: 'Before you choose the service, confirm the service address. For bill pay, the service address is the member\'s residential address on file with Humana. It is not the payee\'s address or where the payment is going. You\'ll enter that later. If it doesn\'t match, the member needs to contact Humana to update their address. The change reaches Benefits Hub through the daily eligibility file, so allow about a day. This matters, because once the referral is created, the address can\'t be edited. If it\'s wrong, you\'ll submit a Case Manager Request Form to have the referral closed, and then submit a new one.',
         enter: function (H) { K.ensureAdd(H, false); },
         target: '.svc-title', tag: 'Match the address on file' },
 
@@ -93,8 +93,8 @@
 
       { id: 'bill', au: 'cb_10_bill.mp3',
         h: 'Diagnosis, invoice total and expedited shipping',
-        sub: 'Choose a <b>Diagnosis</b> and enter the <b>Invoice/Statement Total</b>. <b>Payee transaction Costs</b> is optional. For <b>Expedited Shipping for check payments</b>, choose Yes or No: a Yes means an additional $20.00 fee is deducted from the allowance balance.',
-        say: 'Choose a diagnosis, and enter the invoice or statement total. Payee transaction costs is optional. Then, expedited shipping for check payments. Choose yes or no. If you choose yes, an additional twenty dollars is deducted from the allowance balance to cover shipping.',
+        sub: 'Choose a <b>Diagnosis</b> and enter the <b>Invoice/Statement Total</b>. <b>Payee transaction Costs</b> is optional. For <b>Expedited Shipping for check payments</b>, choose Yes or No: a Yes means an additional $20.00 fee is deducted from the allowance balance. <b>Expedited shipping isn\'t available when the payee address is a PO Box.</b>',
+        say: 'Choose a diagnosis, and enter the invoice or statement total. Payee transaction costs is optional. Then, expedited shipping for check payments. Choose yes or no. If you choose yes, an additional twenty dollars is deducted from the allowance balance to cover shipping. Keep in mind that expedited shipping isn\'t available when the payee address is a PO Box.',
         enter: function (H) { K.ensureForm(H, 0); K.clear(H, ["bpDx", "bpInvoice", "bpPayeeCost", "bpExpedite"]); },
         target: function (H) { return K.missing(H, ["bpDx", "bpInvoice", "bpExpedite"]) || H.q('#q-bpDx'); }, tag: 'Answer each question',
         done: function (H) { return K.answered(H, ["bpDx", "bpInvoice", "bpExpedite"]); } },
@@ -125,8 +125,8 @@
 
       { id: 'order', au: 'cb_14_order.mp3', info: true,
         h: 'Check the order details',
-        sub: 'Once the required questions are answered, <b>Order Details</b> shows <b>Quantity</b> <b>1</b>, and <b>Total Points</b> equals the amount you entered. With $150.00, it shows <b>150</b> points.',
-        say: 'Look at order details. It fills in once the required questions are answered. The quantity is one, and total points equals the amount you entered. In this example, that\'s one hundred fifty points.',
+        sub: 'Once the required questions are answered, <b>Order Details</b> shows <b>Quantity</b> <b>1</b>, which is the most a bill pay referral can have, and <b>Total Points</b> equals the amount you entered. With $150.00, it shows <b>150</b> points.',
+        say: 'Look at order details. It fills in once the required questions are answered. The quantity is one, and for bill pay it can never be more than one. Total points equals the amount you entered. In this example, that\'s one hundred fifty points.',
         enter: function (H) { K.ensureForm(H, 4); },
         target: function (H, doc) { return doc.querySelector('.order'); }, tag: 'Points = amount' },
 
@@ -140,8 +140,8 @@
 
       { id: 'review', au: 'cb_16_review.mp3', info: true,
         h: 'Review the Referrals Summary',
-        sub: 'The summary lists the service with its quantity and points. Check the <b>Service Address</b>: <b>it can\'t be edited after checkout.</b> If it\'s wrong, remove the item with the trash icon, go back, and change the address first. The eye icon lets you review your answers.',
-        say: 'This is the Referrals Summary. It lists the service with its quantity and points. Check the service address now, because this is where the service will go, and it can\'t be edited after checkout. If it\'s wrong, remove the item with the trash icon, go back, and change it before you check out. The eye icon lets you review your answers.',
+        sub: 'The summary lists the service with its quantity and points. Check the <b>Service Address</b>: <b>it can\'t be edited after checkout.</b> If it\'s wrong, remove the item with the trash icon. That returns you to the member\'s home screen, so you\'ll need to start the referral again with the correct address. The eye icon lets you review your answers.',
+        say: 'This is the Referrals Summary. It lists the service with its quantity and points. Check the service address now, because this is where the service will go, and it can\'t be edited after checkout. If it\'s wrong, remove the item with the trash icon. That takes you back to the member\'s home screen, and you\'ll need to start the referral over with the correct address. The eye icon lets you review your answers.',
         enter: function (H) { K.ensureCart(H); },
         target: K.addressCard, tag: 'Verify the address' },
 

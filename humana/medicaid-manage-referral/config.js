@@ -58,10 +58,10 @@
 
       { id: 'auth', au: 'mm_02_auth.mp3', info: true, kicker: 'Part 1 · Read a referral',
         h: 'Read the authorization',
-        sub: 'This member\'s <b>Plan Allowance</b> is 252 points, and all 252 are <b>Used</b>. <b>Pending</b> and <b>Remaining</b> are 0, because the one referral below is complete.',
-        say: 'First, the authorization. The plan allowance is two hundred fifty-two points, and all two hundred fifty-two are used. Pending and remaining are both zero, because the one referral below has been completed.',
+        sub: 'This member\'s <b>Plan Allowance</b> is 252 meals (3 meals a day, 21 a week, for 12 weeks), and all 252 are <b>Used</b>. <b>Pending</b> and <b>Remaining</b> are 0, because the one referral below is complete.',
+        say: 'First, the authorization. The plan allowance is two hundred fifty-two meals. That\'s three meals a day, twenty-one a week, for twelve weeks, and all two hundred fifty-two are used. Pending and remaining are both zero, because the one referral below has been completed.',
         enter: function (H) { fresh(H, MEALS, false, false); },
-        target: '.authrow', tag: 'Points' },
+        target: '.authrow', tag: '252 meals' },
 
       { id: 'expand', au: 'mm_03_expand.mp3', kicker: 'Part 1 · Read a referral',
         h: 'Open the referral',
@@ -89,7 +89,7 @@
       { id: 'summary', au: 'mm_06_summary.mp3', info: true, kicker: 'Part 1 · Read a referral',
         h: 'Read the Encounter Summary and Key Dates',
         sub: '<b>Encounter Summary</b> counts encounters: 1 <b>Allowed</b>, 1 <b>Used</b>, 0 <b>Remaining</b>. <b>Key Dates</b> shows when the referral was received, accepted, and assigned.',
-        say: 'On the right, encounter summary counts encounters, not points. Here, one is allowed, one is used, and none remain. Key dates shows when the referral was received, accepted, and assigned.',
+        say: 'On the right, encounter summary counts encounters, not meals. Here, one is allowed, one is used, and none remain. Key dates shows when the referral was received, accepted, and assigned.',
         enter: function (H) { fresh(H, MEALS, true, false); },
         target: function (H, doc) { var e = doc.querySelector('.exp .enc'); return e ? e.parentElement : null; }, tag: 'Encounters and dates' },
 

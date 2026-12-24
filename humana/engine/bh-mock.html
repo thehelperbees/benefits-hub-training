@@ -328,28 +328,28 @@ const CONFIG = {
 
   programs: {
     // --- PHCS/PD Track ---
-    PHCS80:  { label: "PHCS", code: "H1036-077-000", hours: 80, unit: "hours", period: "Yearly", expiry: "yearEnd", service: "PC", icon: "home", uat: true, effective: "11/18/2026", authExpires: "12/31/2027", initialStatus: "Approved", authStatus: "New", encUnit: "hrs", periodFromReceived: true, sdqNarr: true, plainCart: true },
-    PD44:    { label: "Post Discharge", code: "H0028-067-000", hours: 44, unit: "hours", period: "Per discharge", expiry: "submitPlus30", service: "PD", icon: "hospital", uat: true, effective: "11/18/2026", authExpires: "1/18/2027", initialStatus: "Approved", authStatus: "New", encUnit: "hrs", periodFromReceived: true, periodDays: 60, sdqNarr: true, plainCart: true },
+    PHCS80:  { label: "PHCS", code: "H1036-077-000", hours: 80, unit: "hours", period: "Yearly", expiry: "yearEnd", service: "PC", icon: "home", uat: true, effective: "11/18/2026", authExpires: "12/31/2026", initialStatus: "Approved", authStatus: "New", encUnit: "hrs", periodFromReceived: true, sdqNarr: true, plainCart: true },
+    PD44:    { label: "Post Discharge", code: "H0028-067-000", hours: 44, unit: "hours", period: "Per discharge", expiry: "receivedPlus60", service: "PD", icon: "hospital", uat: true, effective: "11/18/2026", authExpires: "12/31/2026", initialStatus: "Approved", authStatus: "New", encUnit: "hrs", periodFromReceived: true, periodDays: 60, sdqNarr: true, plainCart: true },
 
     // --- Medicaid Track (Michigan) ---
-    MEALS_MI:  { label: "Medicaid Meals", code: "Humana_Medicaid-2027_Meals_12w-MI", hours: 252, unit: "points", period: "12 weeks (21/week)", expiry: "yearEnd", service: "MEALS", icon: "meals", uat: true, effective: "11/18/2026", authExpires: "12/31/2027", initialStatus: "Approved" },
-    FALL_MI:   { label: "Fall Prevention Kit", code: "Humana_Medicaid_Fall_Kit-MI", hours: 1, unit: "points", period: "Lifetime", expiry: "lifetime", onePer: "lifetime", service: "FALLKIT", icon: "shield", uat: true, effective: "11/18/2026", authExpires: "12/31/2026", initialStatus: "Approved" },
-    PERS_MI:   { label: "Medicaid PERS", code: "Humana_Medicaid-2027_PERS-MI", hours: 1, unit: "points", period: "Yearly", expiry: "yearEnd", onePer: "year", service: "PERS", icon: "store", uat: true, effective: "11/18/2026", authExpires: "12/31/2026", initialStatus: "Approved" },
-    HOUSING_MI:{ label: "Medicaid Housing Assistance", code: "Humana_Medicaid-2027_Housing_Assistance_500y-MI", hours: 500, unit: "points", period: "Yearly", expiry: "yearEnd", service: "HOUSING", icon: "store", uat: true, effective: "11/18/2026", authExpires: "12/31/2026", initialStatus: "Approved" },
+    MEALS_MI:  { label: "Medicaid Meals", code: "Humana_Medicaid-2027_Meals_12w-MI", hours: 252, unit: "meals", period: "12 weeks (21/week)", expiry: "yearEnd", service: "MEALS", icon: "meals", uat: true, effective: "11/18/2026", authExpires: "12/31/2026", initialStatus: "Approved" },
+    FALL_MI:   { label: "Fall Prevention Kit", code: "Humana_Medicaid_Fall_Kit-MI", hours: 1, unit: "kits", period: "Lifetime", expiry: "lifetime", onePer: "lifetime", service: "FALLKIT", icon: "shield", uat: true, effective: "11/18/2026", authExpires: "12/31/2026", initialStatus: "Approved" },
+    PERS_MI:   { label: "Medicaid PERS", code: "Humana_Medicaid-2027_PERS-MI", hours: 1, unit: "units", period: "Yearly", expiry: "yearEnd", onePer: "year", service: "PERS", icon: "store", uat: true, effective: "11/18/2026", authExpires: "12/31/2026", initialStatus: "Approved" },
+    HOUSING_MI:{ label: "Medicaid Housing Assistance", code: "Humana_Medicaid-2027_Housing_Assistance_500y-MI", hours: 500, unit: "dollars", period: "Yearly", expiry: "yearEnd", service: "HOUSING", icon: "store", uat: true, effective: "11/18/2026", authExpires: "12/31/2026", initialStatus: "Approved" },
 
     // --- C3A Track ---
-    C3A500:  { label: "C3A", code: "H1036-054-000", hours: 500, unit: "dollars", period: "Yearly", expiry: "yearEnd", service: "UWM", icon: "people", uat: true, effective: "11/18/2026", authExpires: "12/31/2027", initialStatus: "Approved", authStatus: "Active", periodFromReceived: true, periodEnd: "monthEnd", sdqNarr: true, plainCart: true, catalog: true },
+    C3A500:  { label: "C3A", code: "H1036-054-000", hours: 500, unit: "dollars", period: "Yearly", expiry: "yearEnd", service: "UWM", icon: "people", uat: true, effective: "11/18/2026", authExpires: "12/31/2026", initialStatus: "Approved", authStatus: "Active", periodFromReceived: true, periodEnd: "monthEnd", sdqNarr: true, plainCart: true, catalog: true },
   },
 
   services: {
-    PC:   { id: 29351, name: "Personal Care", category: "In Home Support", desc: "- Help with Light Housekeeping - Help with washing, shampooing, getting in or out of the tub or shower, brushing teeth, and other aspects of personal grooming - Help Member with putting on or taking off clothing and footwear - Assist Member with getting on or off the toilet, commode, or bedpan, and to clean self, if the individual is incontinent - Obtain medication container from the storage area for the Member - Remind the Member that it is time to take the medication as prescribed - Observe the Member self-administering medication - Assist Member with getting to and from a bed or chair - Help Member move from one stationary point to another by removing obstacles, opening doors, and assisting with canes, wheelchairs, or other assistive devices - Assist with food preparation, meal reminders and assistance with feeding", descShort: "- Help with Light Housekeeping - Help with washing, shampooing, getting in or out of the tub or shower, brushing teeth, and other aspects of personal…", needOneYes: ["pcBathing", "pcDressing", "pcToileting", "pcTransferring", "pcMobility"], sdqs: ["pcNarr", "pcBathing", "pcDressing", "pcToileting", "pcTransferring", "pcMobility"] },
-    PD:   { id: 29354, name: "Post Discharge", category: "In Home Support", desc: "Referral expires 60 days from discharge date. 8 hours total Tasks: - Assessing the residential environment - Bathing - Assistance with dressing & clothing - Assisting with walking transfers - Feeding - Housekeeping - Errands", descShort: "Referral expires 60 days from discharge date. 8 hours total Tasks: - Assessing the residential environment - Bathing - Assistance with dressing & clothing -…", needOneYes: ["pdBathing", "pdDressing", "pdToileting", "pdTransferring", "pdMobility"], viewOrder: ["pdDischarge", "pdNarr", "pdBathing", "pdDressing", "pdToileting", "pdTransferring", "pdMobility"], sdqs: ["pdNarr", "pdDischarge", "pdBathing", "pdDressing", "pdToileting", "pdTransferring", "pdMobility"] },
+    PC:   { id: 29351, name: "Personal Care", category: "In Home Support", desc: "Personal Care services are nonmedical services that assist members with a variety of Activities of Daily Living (ADLs) and Instrumental Activities of Daily Living (IADLs). Providers can visit a member's home to assist with: \u2022 Walking / Mobility: Help members move around their home, walk with assistive devices, use a wheelchair, or do exercises that help maintain mobility. \u2022 Transferring: Support for moving from one position to another, e.g., from bed to a chair or a wheelchair to the toilet. \u2022 Dressing / Grooming: Assist members choose appropriate clothing (considering both comfort and personal preferences), put it on, and take it off. Can also help with shaving, clipping nails, brushing or combing hair, and other grooming activities. \u2022 Bathing / Showering: Help with getting into and out of the tub or shower, washing skin and hair, rinsing, and drying off. \u2022 Toileting: Assist members with getting on and off the toilet, using the bathroom, cleaning up, and practicing good hygiene. \u2022 Eating / Drinking / Feeding: Support for chewing, sipping, swallowing, and bringing food from the plate to the mouth with utensils. \u2022 Meal Prep: Help with making nutritious meals, cooking, and cleaning up in the kitchen afterward. \u2022 Light Housekeeping: Perform tasks that help members maintain a comfortable living space, e.g., tidying, wiping kitchen and bathroom counters, or taking out trash. \u2022 Laundry: Assist with washing and drying clothes, towels, or bedsheets. \u2022 Errands / Grocery Shopping / Pickup: Complete local errands (10-mile round-trip limit) on behalf of the member, e.g., grocery shopping or pharmacy pickup. Purchases not included \u2014 member must pay for any items out of pocket. \u2022 Environment Assessment: Perform a light evaluation of the member's home and living conditions to identify immediate threats to their health or safety.", descShort: "Personal Care services are nonmedical services that assist members with a variety of Activities of Daily Living (ADLs) and Instrumental Activities of\u2026", needOneYes: ["pcBathing", "pcDressing", "pcToileting", "pcTransferring", "pcMobility"], sdqs: ["pcNarr", "pcBathing", "pcDressing", "pcToileting", "pcTransferring", "pcMobility"] },
+    PD:   { id: 29354, name: "Post Discharge", category: "In Home Support", desc: "Post-Discharge Support is a group of nonmedical services that assist members with a variety of Activities of Daily Living (ADLs) and Instrumental Activities of Daily Living (IADLs) after they are discharged home from a hospital or facility. Post-Discharge Support providers can assist with: \u2022 Walking / Mobility: Help members move around their home, walk with assistive devices, use a wheelchair, or do exercises that help maintain mobility. \u2022 Transferring: Support for moving from one position to another, e.g., from bed to a chair or a wheelchair to the toilet. \u2022 Dressing / Grooming: Assist members choose appropriate clothing (considering both comfort and personal preferences), put it on, and take it off. Can also help with shaving, clipping nails, brushing or combing hair, and other grooming activities. \u2022 Bathing / Showering: Help with getting into and out of the tub or shower, washing skin and hair, rinsing, and drying off. \u2022 Toileting: Assist members with getting on and off the toilet, using the bathroom, cleaning up, and practicing good hygiene. \u2022 Eating / Drinking / Feeding: Support for chewing, sipping, swallowing, and bringing food from the plate to the mouth with utensils. \u2022 Meal Prep: Help with making nutritious meals, cooking, and cleaning up in the kitchen afterward. \u2022 Light Housekeeping: Perform tasks that help members maintain a comfortable living space, e.g., tidying, wiping kitchen and bathroom counters, or taking out trash. \u2022 Laundry: Assist with washing and drying clothes, towels, or bedsheets. \u2022 Errands / Grocery Shopping / Pickup: Complete local errands (10-mile round-trip limit) on behalf of the member, e.g., grocery shopping or pharmacy pickup. Purchases not included \u2014 member must pay for any items out of pocket.", descShort: "Post-Discharge Support is a group of nonmedical services that assist members with a variety of Activities of Daily Living (ADLs) and Instrumental Acti\u2026", needOneYes: ["pdBathing", "pdDressing", "pdToileting", "pdTransferring", "pdMobility"], viewOrder: ["pdDischarge", "pdNarr", "pdBathing", "pdDressing", "pdToileting", "pdTransferring", "pdMobility"], sdqs: ["pdNarr", "pdDischarge", "pdBathing", "pdDressing", "pdToileting", "pdTransferring", "pdMobility"] },
     MEALS:   { id: 25908, name: "Hive to Table 21 Meals per Week", category: "Meals", desc: "Weekly menu of 21 balanced meals to support overall wellness and recovery.", sdqs: ["mealDietary", "mealAllergens", "mealSpecial"] },
     FALLKIT: { id: 17199, name: "Fall Prevention Kit", category: "Fall Prevention", desc: "Members who are at risk for falls may receive a Fall Prevention kit once per lifetime. Kit contains: Non-Slip Socks, Reacher/Grabber, Bathmat, Stair Treads....", sdqs: [] },
     PERS:    { id: 30012, name: "PERS", category: "Personal Emergency Response", desc: "MGHome or MGMinilite device plus subscription, one per year. Device issues: Medical Guardian at 866-703-3079.", sdqs: ["bestNumber", "pp", "persDevice", "notes"] },
     HOUSING: { id: 30013, name: "Housing Assistance Bill Pay", category: "Housing Assistance", desc: "Up to $500 per year for housing-related bills. Plan approval required. Not paid directly to the member. No rollover.", sdqs: ["bestNumber", "pp", "housingType", "housingAmount", "notes"] },
-    RIDE:      { id: 29088, name: "One-way Health-related Rideshare", category: "Transportation", pts: 60, desc: "Rideshare, Medical Sedan/Taxi, or Wheelchair Transportation - One-way trip up to 10 miles To complete transportation scheduling please call 888-...", sdqs: ["rideDate", "ridePickup", "rideStand", "rideDrop", "rideTime", "rideMobile", "rideSpecial", "rideAttest"] },
-    BILLPAY:   { id: 32805, name: "General Supports for Living-Bill Pay", category: "Financial Assistance", pts: 0, byAmount: "bpAmount", desc: "Non-primarily health related benefit that can be used to assist members with addressing social determinants of health concerns as related to their...", sdqs: ["bpDx", "bpInvoice", "bpPayeeCost", "bpExpedite", "bpAmount", "bpVendor", "bpPayee", "bpPayeeAddr", "bpPayeePhone", "bpAcct", "bpMemberPhone", "bpAttest", "bpLandlord", "bpInfo", "bpDates"] },
+    RIDE:      { id: 29088, name: "One-way Health-related Rideshare", category: "Transportation", pts: 60, desc: "A Standard Rideshare offers a basic ride service in a standard vehicle. Drivers can help members get into and out of the vehicle, handle their belongings, and ensure their comfort during the trip. Our transportation services provide members with safe and reliable transportation to appointments, errands, social visits, and other destinations. Once a member requests a ride and provides pickup and drop-off details online, The Helper Bees will coordinate the ride service. Both one-way and round-trip ride options are available. Rides will travel up to 10 miles (one way) from the member's home address, with surcharges applied to one-way rides of 10+ miles. All transportation services are for nonemergency rides only.", sdqs: ["rideDate", "ridePickup", "rideStand", "rideDrop", "rideTime", "rideMobile", "rideSpecial", "rideAttest"] },
+    BILLPAY:   { id: 32805, name: "General Supports for Living-Bill Pay", category: "Financial Assistance", pts: 0, byAmount: "bpAmount", desc: "Members may be eligible for needs-based financial assistance for a variety of bills and expenses. To receive financial support, members or their care managers must submit a request form. If the request is granted, we will pay for the service either through direct bill pay or by reimbursing the member if they have already paid the bill. Bill Pay may include financial assistance for the following: Medical Bills: \u2022 Copays \u2022 Dental/vision \u2022 Hearing \u2022 Podiatry \u2022 Transitional care Nonmedical Bills: \u2022 In-home support \u2022 Transportation \u2022 Weight management \u2022 Pest control \u2022 PERS \u2022 Utilities (e.g., electricity, water, internet)", sdqs: ["bpDx", "bpInvoice", "bpPayeeCost", "bpExpedite", "bpAmount", "bpVendor", "bpPayee", "bpPayeeAddr", "bpPayeePhone", "bpAcct", "bpMemberPhone", "bpAttest", "bpLandlord", "bpInfo", "bpDates"] },
     UWM:       { id: 30031, name: "Incontinence underwear for men - heavy absorbency Lg/XL", category: "OTC Items", pts: 17, desc: "", sdqs: [] },
     UWW:       { id: 30029, name: "Incontinence underwear for women - heavy absorbency Lg/XL", category: "OTC Items", pts: 17, desc: "", sdqs: [] },
   },
@@ -494,6 +494,9 @@ const fmt = (s) => { if (!s) return "-"; const d = D(s); return `${d.getUTCMonth
 const quarterEnd = (s) => { const d = D(s); const q = Math.floor(d.getUTCMonth() / 3); return iso(new Date(Date.UTC(d.getUTCFullYear(), q * 3 + 3, 0))); };
 const quarterOf = (s) => `Q${Math.floor(D(s).getUTCMonth() / 3) + 1} ${D(s).getUTCFullYear()}`;
 const yearEnd = (s) => `${s.slice(0, 4)}-12-31`;
+const capYear = (e, s) => { const ye = yearEnd(s); return e > ye ? ye : e; };
+const U = (p) => p.catalog ? "Points" : ({ hours: "Hours", meals: "Meals", kits: "Kits", units: "Units", dollars: "Dollars" }[p.unit] || "Hours");
+const UA = (p) => p.catalog ? "pts" : ({ hours: "hrs", meals: "meals", kits: "kit", units: "units", dollars: "$" }[p.unit] || "hrs");
 const OPEN = new Set(["New", "Pending Assignment", "Approved", "Assigned to Provider", "Accepted By Provider", "On Hold"]);
 
 const ICONS = {
@@ -556,6 +559,7 @@ function computeExpiry(r) {
   if (p.expiry === "yearEnd") return yearEnd(r.received);
   if (p.expiry === "quarterEnd") return quarterEnd(r.received);
   if (p.expiry === "submitPlus30") return addDays(r.received, 30);
+  if (p.expiry === "receivedPlus60") return capYear(addDays(r.received, 60), r.received);
   if (p.expiry === "dischargePlus30") { const e = addDays(r.discharge || r.received, 30); const ye = yearEnd(r.received); return e > ye ? ye : e; }
   if (p.expiry === "lifetime") return "2099-12-31";
   return yearEnd(r.received);
@@ -592,6 +596,7 @@ function closeDialog() { $("#layer").innerHTML = ""; }
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeDialog(); closeMenus(); } });
 function closeMenus() { document.querySelectorAll(".menu").forEach((m) => m.remove()); }
 document.addEventListener("click", (e) => { if (!e.target.closest(".menu") && !e.target.closest("[data-menu]")) closeMenus(); });
+function lastMemberId() { return (S.cart[0] && S.cart[0].member) || (S.members[0] && S.members[0].id); }
 function go(route) { S.route = route; closeMenus(); render(); window.scrollTo(0, 0); }
 function chip(status) {
   if (status === "Approved") return `<span>Approved</span>`;
@@ -681,7 +686,7 @@ function memberView(m) {
       <aside class="card recent">
         <div class="t">${ICONS.doc}<span>Recent Activity</span></div>
         <h4>Last Authorization</h4>
-        <p>Auth# ${last.id} updated at ${CONFIG.programs[last.program].uat ? "11/18/2026 by Interface Service" : "1/1/2027 by Eligibility file"}</p>
+        <p>Auth# ${last.id} updated at ${CONFIG.programs[last.program].uat ? "11/18/2026 by Interface Service" : "11/18/2026 by Eligibility file"}</p>
         <h4 style="margin-top:14px">Last Referral</h4>
         ${lastRef ? `<p>Ref# ${lastRef.id} updated at ${fmt(lastRef.received)} by ${esc(lastRef.createdBy)}</p>` : `<p>No referrals found.</p>`}
         ${lastNote ? `<h4 style="margin-top:14px">Last Referral Note</h4><p>Note updated for Ref# ${lastNote.r.id} at ${fmt(lastNote.n.d)} by ${esc(lastNote.n.by || `${CONFIG.caseManager.first} ${CONFIG.caseManager.last[0]}`)}</p>` : `<p>No referral notes found.</p>`}
@@ -720,7 +725,7 @@ function authSection(m, a) {
 function referralsTable(m, refs) {
   const uat = !!CONFIG.programs[refs[0].program].uat;
   return `<div class="tscroll"><table>
-    <thead><tr><th>Received</th><th>Status</th><th>Service</th><th>Provider</th><th class="c">Notes</th><th class="c">Encounters</th><th class="c">Points Used</th>${uat ? "" : `<th class="c">Expires ${nb("expiry")}</th>`}<th class="c">Action</th><th></th></tr></thead>
+    <thead><tr><th>Received</th><th>Status</th><th>Service</th><th>Provider</th><th class="c">Notes</th><th class="c">Encounters</th><th class="c">${U(CONFIG.programs[refs[0].program])} Used</th>${uat ? "" : `<th class="c">Expires ${nb("expiry")}</th>`}<th class="c">Action</th><th></th></tr></thead>
     <tbody>${refs.map((r) => { const open = S.expanded === r.id; const svc = svcOfRef(r);
       return `<tr class="click" data-expand="${r.id}">
         <td>${fmt(r.received)}</td><td>${chip(r.status)}${r.status === "On Hold" ? nb("pause", "Discovery") : ""}</td><td>${esc(svc.name)}</td><td>${provCell(r)}</td>
@@ -747,7 +752,7 @@ function expandedUat(m, r) {
         <div><div class="k">Status</div>${chip(r.status)}</div><div><div class="k">Source</div>N/A</div>
         <div><div class="k">Service</div>${esc(svc.name)}</div><div><div class="k">Service Provider</div>${r.providerId ? `<u>${esc(r.provider)}</u>` : "N/A"}</div>
         <div><div class="k">Provider ID</div>${r.providerId ? `${esc(r.providerId)} <span class="copyi">${ICONS.copy}</span>` : "-"}</div><div><div class="k">Plan code/option</div>${esc(m.plan)}</div>
-        <div><div class="k">Effective Period</div>${esc(p.periodFromReceived ? fmt(r.received) : p.effective)} - ${esc(p.periodEnd === "monthEnd" ? fmt(iso(new Date(Date.UTC(+r.received.slice(0, 4), +r.received.slice(5, 7), 0)))) : p.periodDays ? fmt(addDays((r.answers && r.answers.pdDischarge) || r.received, p.periodDays)) : p.authExpires)}</div><div><div class="k">Service Address</div>${esc(addr)}</div>
+        <div><div class="k">Effective Period</div>${esc(p.periodFromReceived ? fmt(r.received) : p.effective)} - ${esc(p.periodEnd === "monthEnd" ? fmt(iso(new Date(Date.UTC(+r.received.slice(0, 4), +r.received.slice(5, 7), 0)))) : p.periodDays ? fmt(capYear(addDays(r.received, p.periodDays), r.received)) : p.authExpires)}</div><div><div class="k">Service Address</div>${esc(addr)}</div>
       </div>
       <hr class="d">
       <h3>Referral Narrative</h3>
@@ -861,7 +866,7 @@ function addView(m, authId) {
       ${f.svc ? `
         <hr class="d">
         <div class="ssd"><h3 style="margin:0 0 22px">Selected Service Details</h3>
-          <div class="ssd-grid"><div><b>Service ID</b><span>${svc.id}</span></div><div><b>Service Name</b><span>${esc(svc.name)}</span></div><div><b>Points</b><span>${(p.catalog ? svc.pts : (f.unit || f.qty)).toFixed(2)}</span></div><div><b>Status</b><span>Active</span></div><div style="grid-column:span 1"><b>Description</b><span ${svc.descShort ? `title="${esc(svc.desc)}"` : ""}>${esc(svc.descShort || svc.desc)}</span></div></div>
+          <div class="ssd-grid"><div><b>Service ID</b><span>${svc.id}</span></div><div><b>Service Name</b><span>${esc(svc.name)}</span></div><div><b>${U(p)}</b><span>${(p.catalog ? svc.pts : (f.unit || f.qty)).toFixed(2)}</span></div><div><b>Status</b><span>Active</span></div><div style="grid-column:span 1"><b>Description</b><span ${svc.descShort ? `title="${esc(svc.desc)}"` : ""}>${esc(svc.descShort || svc.desc)}</span></div></div>
         </div>
         <hr class="d">
         ${svc.sdqs.length ? `<h2 style="font-size:21px;font-weight:600;margin:6px 0 18px">Service Questions</h2>` : ""}
@@ -872,7 +877,7 @@ function addView(m, authId) {
         <div class="order">
           <div><div style="font-weight:600;margin-bottom:10px">Quantity</div>
             <div class="qty"><button type="button" data-qty="-1" aria-label="Decrease quantity">−</button><input id="qty" value="${p.catalog && !f.qty ? "" : (f.n || 1)}" readonly aria-label="Quantity"><button type="button" data-qty="1" aria-label="Increase quantity">+</button></div></div>
-          <div class="tp"><b>Total Points</b><span class="num">${f.qty || 0}</span></div>
+          <div class="tp"><b>Total ${U(p)}</b><span class="num">${f.qty || 0}</span></div>
         </div>
         ${p.uat ? "" : `<div class="alert info newwrap" style="margin-top:20px">${ICONS.info}<div>${exp} ${nb("expiry")}</div></div>`}
         ${f.error ? `<div class="alert warn">${ICONS.info}<div>${esc(f.error)}</div></div>` : ""}
@@ -894,6 +899,7 @@ function previewExpiry(p, f) {
   const t = CONFIG.today;
   if (p.expiry === "yearEnd") return `This referral will expire on <b>${fmt(yearEnd(t))}</b>, the end of the plan year. Hours don't roll over.`;
   if (p.expiry === "quarterEnd") return `This referral will expire on <b>${fmt(quarterEnd(t))}</b>, the end of ${quarterOf(t)}. Hours don't roll over to the next quarter.`;
+  if (p.expiry === "receivedPlus60") { const e = capYear(addDays(t, 60), t); return `This referral will expire on <b>${fmt(e)}</b>. A Post Discharge referral expires 60 days after it is received, but never later than the end of the plan year.`; }
   if (p.expiry === "submitPlus30") return `This referral will expire on <b>${fmt(addDays(t, 30))}</b>, 30 days after submission (day one is tomorrow).`;
   return `This referral will expire on <b>${fmt(addDays(t, 30))}</b>, 30 days after submission. When the confirmed discharge date is recorded, it moves to 30 days after discharge (day one is the day after discharge).`;
 }
@@ -965,14 +971,14 @@ function cartView() {
     <div class="pagehead"><button class="back" data-back="${m ? m.id : ""}" aria-label="Back">${ICONS.back}</button>
       <div><h1>Referrals Summary</h1><div class="sub">${m ? `${esc(m.first)} ${esc(m.last)} | ` : ""}Items: ${S.cart.length}</div></div></div>
     ${S.cart.length ? `<section class="card" style="padding:0;overflow:hidden">${Object.entries(groups).map(([authId, items]) => { const p = CONFIG.programs[items[0].program]; const b = balance(member(items[0].member), authOf(member(items[0].member), Number(authId)));
-      return `${p.plainCart ? "" : `<div class="cart-head">${esc(p.label)}</div>`}<div class="tscroll"><table class="cart-tbl"><thead><tr><th>Service</th><th class="c">Quantity</th><th class="c">Points Each</th><th class="c">Total Points</th><th class="c">Actions</th></tr></thead><tbody>
+      return `${p.plainCart ? "" : `<div class="cart-head">${esc(p.label)}</div>`}<div class="tscroll"><table class="cart-tbl"><thead><tr><th>Service</th><th class="c">Quantity</th><th class="c">${U(p)} Each</th><th class="c">Total ${U(p)}</th><th class="c">Actions</th></tr></thead><tbody>
       ${items.map((it) => `<tr><td><b>${esc(CONFIG.services[it.svc || p.service].name)}</b><div style="color:var(--ink-2);font-size:13px">Added: ${fmt(CONFIG.today)}</div></td>
-        <td class="c num">${it.qty / (it.unit || it.qty) || 1}</td><td class="c num">${(it.unit || it.qty).toFixed(2)} pts</td><td class="c num"><b>${it.qty.toFixed(2)} pts</b></td>
+        <td class="c num">${it.qty / (it.unit || it.qty) || 1}</td><td class="c num">${(it.unit || it.qty).toFixed(2)}</td><td class="c num"><b>${it.qty.toFixed(2)}</b></td>
         <td class="c">${CONFIG.services[it.svc || p.service].sdqs.length ? `<button class="iconbtn" data-sdqview="${it.key}" aria-label="Review SDQ answers" title="Review SDQs">${ICONS.eye}</button>` : ""}<button class="iconbtn" data-remove="${it.key}" aria-label="Remove item">${ICONS.trash}</button></td></tr>`).join("")}
-      </tbody></table></div>${p.plainCart ? "" : `<div class="cart-foot"><span>Available: ${b.remaining.toFixed(2)} pts</span><b>Total: ${items.reduce((x, i) => x + i.qty, 0).toFixed(2)} pts</b></div>`}`; }).join("")}</section>
+      </tbody></table></div>${p.plainCart ? "" : `<div class="cart-foot"><span>Available: ${b.remaining.toFixed(2)} ${UA(p)}</span><b>Total: ${items.reduce((x, i) => x + i.qty, 0).toFixed(2)} ${UA(p)}</b></div>`}`; }).join("")}</section>
       ${closingNotice()}
       <section class="card" style="margin-top:28px"><h2 style="margin-bottom:10px">Service Address</h2><div>${esc(S.cart[0].addr)}<br>${esc(S.cart[0].city)}, ${esc(S.cart[0].state)} ${esc(S.cart[0].zip)}</div></section>
-      <div class="cart-tot"><h3>Total Points: ${total.toFixed(2)}</h3><div class="btns"><button class="btn btn-danger" id="clearCart" type="button">Clear Cart</button><button class="btn btn-outline" data-back="${m.id}" type="button">Continue Shopping</button><button class="btn btn-primary" id="checkout" type="button">Checkout</button></div></div>`
+      <div class="cart-tot"><h3>Total ${U(CONFIG.programs[S.cart[0].program])}: ${total.toFixed(2)}</h3><div class="btns"><button class="btn btn-danger" id="clearCart" type="button">Clear Cart</button><button class="btn btn-outline" data-back="${m.id}" type="button">Continue Shopping</button><button class="btn btn-primary" id="checkout" type="button">Checkout</button></div></div>`
     : `<section class="card c" style="padding:34px 20px"><h2 style="margin-bottom:12px">Your cart is empty</h2><p style="margin:0 0 20px;color:var(--ink-2)">Add items to your cart to create referrals</p><button class="btn btn-primary" data-back="${S.lastMember || ""}" type="button">Continue Shopping</button></section>`}
   </div>`;
 }
@@ -1092,7 +1098,7 @@ function addToCart() {
   const b = balance(m, a);
   const f = S.form;
   const inCart = S.cart.filter((i) => i.auth === a.id).reduce((s, i) => s + i.qty, 0);
-  if (f.qty > b.remaining - inCart) { f.error = `Insufficient points: this referral costs ${f.qty} points and ${b.remaining - inCart} are available.`; return render(); }
+  if (f.qty > b.remaining - inCart) { f.error = `Insufficient allowance: this referral uses ${f.qty} and ${b.remaining - inCart} are available.`; return render(); }
   S.cart.push({ key: `${Date.now()}`, member: m.id, auth: a.id, program: a.program, svc: svcKey(CONFIG.programs[a.program], f.svc), qty: f.qty, unit: f.unit || f.qty, answers: structuredClone(f.answers), narr: f.narr, addr: f.addr, city: f.city, state: f.state, zip: f.zip });
   if (!CONFIG.programs[a.program].uat) toast("Added to cart.");
   go({ name: "cart" });
@@ -1192,7 +1198,7 @@ function bind() {
     app.querySelector("[data-addr]").onclick = () => addressDialog();
   }
   if (S.route.name === "cart") {
-    app.querySelectorAll("[data-remove]").forEach((b) => b.onclick = () => { S.cart = S.cart.filter((i) => i.key !== b.dataset.remove); render(); });
+    app.querySelectorAll("[data-remove]").forEach((b) => b.onclick = () => { const gone = S.cart.find((i) => i.key === b.dataset.remove); S.cart = S.cart.filter((i) => i.key !== b.dataset.remove); toast("Item removed. Start the referral again from the member's home screen.", "info"); go({ name: "member", id: (gone && gone.member) || lastMemberId() }); });
     app.querySelectorAll("[data-sdqview]").forEach((b) => b.onclick = () => { const it = S.cart.find((i) => i.key === b.dataset.sdqview); const svc = CONFIG.services[it.svc || CONFIG.programs[it.program].service]; showSdq(svc, it.answers, `SDQ Answers - ${svc.name}`); });
     const cc = $("#clearCart"); if (cc) cc.onclick = () => { S.cart = []; toast("Cart cleared.", "info"); render(); };
     const co = $("#checkout"); if (co) co.onclick = doCheckout;
@@ -1231,7 +1237,7 @@ const SCENARIOS = [
     why: "PHCS gives the member 80 hours. One Personal Care referral uses the full 80.",
     steps: ["Search for Member Test14 by member number Test1414.", "Select the PHCS tile, then Add Referral.", "Choose Personal Care and answer the five Yes/No questions.", "Add to Cart, check the Service Address, then Checkout and Confirm."] },
   { t: "Create a Medicaid Meals referral", who: "TESTIS444", tile: "MEALS_MI",
-    why: "Medicaid Meals is 21 meals a week for 12 weeks (252 points). This member has not used the benefit yet.",
+    why: "Medicaid Meals is 21 meals a week for 12 weeks (252 meals in total). This member has not used the benefit yet.",
     steps: ["Search for Member Test4 by first name, last name and date of birth.", "Select the Medicaid Meals tile, then Add Referral.", "Choose Hive to Table 21 Meals per Week and answer Dietary Meal Type and Allergens.", "Add to Cart, check the Service Address, then Checkout and Confirm."] },
   { t: "Create a Fall Prevention Kit referral", who: "TESTIS444", tile: "FALL_MI",
     why: "One Fall Prevention Kit per lifetime. The service has no questions to answer.",
