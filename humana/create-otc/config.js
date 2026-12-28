@@ -17,7 +17,7 @@
       badge: 'Benefits Hub',
       title: 'Create an Items Referral',
       sub: 'C3A can send items to a member\'s home. In this module you will create an Items referral for a training member, using an incontinence underwear item, from searching for the member to checkout, on the real Benefits Hub screens.',
-      meta: [["~10 minutes", "self-paced"], ["17 points", "Incontinence underwear"]],
+      meta: [["~10 minutes", "self-paced"], ["24 points", "Incontinence brief"]],
       au: 'co_00_cover.mp3',
       say: 'C3A can send over-the-counter items to a member\'s home. In this module, you\'ll create an items referral for a training member, using an incontinence underwear item, from finding the member to checkout, on the real Benefits Hub screens.'
     },
@@ -78,25 +78,25 @@
 
       { id: 'service', au: 'co_08_service.mp3',
         h: 'Choose the service',
-        sub: 'The list now shows only that category. Select <b>Incontinence underwear for men - heavy absorbency Lg/XL</b>.',
-        say: 'Now the services list only shows O-T-C items. Click incontinence underwear for men, heavy absorbency, large and extra large.',
+        sub: 'The list now shows only that category. Select <b>Pull on Disposable Incontinence Brief for Men - Heavy Absorbency - Lg/XL 40"-56"</b>.',
+        say: 'Now the services list only shows O-T-C items. Click the pull-on disposable incontinence brief for men, heavy absorbency, large and extra large.',
         enter: function (H) { K.setCat(H, 'OTC Items'); },
         target: K.pickTarget('UWM'), tag: 'Choose the item',
         done: function (H) { return !!(H.form() && H.form().svc); } },
 
       { id: 'details', au: 'co_09_details.mp3', info: true,
         h: 'Review the selected service',
-        sub: '<b>Selected Service Details</b> shows the <b>Service ID</b>, <b>Service Name</b>, <b>Points</b>: 17.00, and the <b>Status</b>. This service has no service questions, so you can go straight to the order.',
-        say: 'Once you choose the service, Benefits Hub shows its details, including the points. This item is seventeen points. It has no service questions, so you can go straight to the order details.',
+        sub: '<b>Selected Service Details</b> shows the <b>Service ID</b>, <b>Service Name</b>, <b>Points</b>: 24.00, the <b>Status</b>, and a <b>Description</b>. Read the description so you know what the member will receive. This service has no service questions, so you can go straight to the order.',
+        say: 'Once you choose the service, Benefits Hub shows its details, including the points and a description. Read the description, so you know what the member will receive. This item is twenty-four points. It has no service questions, so you can go straight to the order details.',
         enter: function (H) { K.ensureForm(H, -1); },
         target: '.ssd', tag: 'Service details' },
 
       { id: 'order', au: 'co_10_order.mp3', info: true,
         h: 'Check the order details',
-        sub: 'Under <b>Order Details</b>, <b>Quantity</b> is <b>1</b> and <b>Total Points</b> is <b>17</b>. One item uses 17 of the member\'s points.',
-        say: 'Look at order details. The quantity is one, and total points is seventeen, which is what one item costs.',
+        sub: 'Under <b>Order Details</b>, <b>Quantity</b> is <b>1</b> and <b>Total Points</b> is <b>24</b>. One item uses 24 of the member\'s points.',
+        say: 'Look at order details. The quantity is one, and total points is twenty-four, which is what one item costs.',
         enter: function (H) { K.ensureForm(H, 0); },
-        target: function (H, doc) { return doc.querySelector('.order'); }, tag: '1 item, 17 points' },
+        target: function (H, doc) { return doc.querySelector('.order'); }, tag: '1 item, 24 points' },
 
       { id: 'cart', au: 'co_11_cart.mp3',
         h: 'Add it to the cart',
@@ -138,10 +138,10 @@
 
       { id: 'balance', au: 'co_16_balance.mp3', info: true,
         h: 'See how the points changed',
-        sub: '<b>Pending</b> now shows 17.00, and <b>Remaining</b> went down by the same amount. Pending means the points are being held against the benefit while the referral is in progress. They are not available for other referrals.',
-        say: 'Now look at the authorization again. The seventeen points have moved to pending, and remaining went down by seventeen. Pending means those points are being held against the benefit while the referral is in progress, so they can\'t be used for other referrals.',
+        sub: '<b>Pending</b> now shows 24.00, and <b>Remaining</b> went down by the same amount. Pending means the points are being held against the benefit while the referral is in progress. They are not available for other referrals.',
+        say: 'Now look at the authorization again. The twenty-four points have moved to pending, and remaining went down by twenty-four. Pending means those points are being held against the benefit while the referral is in progress, so they can\'t be used for other referrals.',
         enter: function (H) { K.showRow(H); },
-        target: '.authrow', tag: '17 Pending' }
+        target: '.authrow', tag: '24 Pending' }
     ],
 
     outro: {

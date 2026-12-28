@@ -121,8 +121,8 @@
 
       { id: 's1-service', blind: true, label: 'Scenario 1 of 2 · Task 2 of 3', kicker: 'Scenario 1 · Items', au: 'ck_04_s1_service.mp3',
         h: 'Choose the service',
-        sub: 'Use the <b>Service Category</b> list to find the right category, then choose the <b>incontinence underwear for men</b> item (heavy absorbency, Lg/XL).',
-        say: 'Use the service category list to find the right category, and then choose the incontinence underwear for men, large or extra large.',
+        sub: 'Use the <b>Service Category</b> list to find the right category, then choose the <b>Pull on Disposable Incontinence Brief for Men</b> item (heavy absorbency, Lg/XL).',
+        say: 'Use the service category list to find the right category, and then choose the pull-on disposable incontinence brief for men, heavy absorbency, large or extra large.',
         enter: function (H) { U.ensureAdd(H, false); },
         target: function (H, doc) { return svcHint(H, doc, 'UWM'); }, tag: svcTag,
         done: function (H) { var f = H.form(); return !!(f && f.svc === 'UWM'); } },

@@ -72,8 +72,8 @@
 
       { id: 'expand', au: 'cm_03_expand.mp3', kicker: 'Part 1 · Read a referral',
         h: 'Open the referral',
-        sub: 'The table lists each referral with its <b>Received</b> date, <b>Status</b>, <b>Service</b>, <b>Provider</b>, and the number of <b>Notes</b> and <b>Encounters</b>. Select the <b>arrow</b> at the end of the first row, <b>Incontinence underwear for men</b>, to expand the details.',
-        say: 'The referrals are listed under the authorization. This member has two training referrals. To see everything about the incontinence underwear referral, click the arrow at the end of its row.',
+        sub: 'The table lists each referral with its <b>Received</b> date, <b>Status</b>, <b>Service</b>, <b>Provider</b>, and the number of <b>Notes</b> and <b>Encounters</b>. Select the <b>arrow</b> at the end of the first row, <b>Pull on Disposable Incontinence Brief for Men</b>, to expand the details.',
+        say: 'The referrals are listed under the authorization. This member has two training referrals. To see everything about the incontinence brief referral, click the arrow at the end of its row.',
         enter: function (H) { fresh(H, true, false); },
         target: function (H, doc) { return doc.querySelector('tr[data-expand="' + REF + '"] button[data-expand]') || doc.querySelector('button[data-expand]'); }, tag: 'Expand the referral',
         done: function (H) { return S(H).expanded === REF; } },
