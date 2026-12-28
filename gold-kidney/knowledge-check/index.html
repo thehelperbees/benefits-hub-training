@@ -11,6 +11,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../engine/guide.css">
+<style>
+/* Knowledge check is silent, so the "click Next" prompt must be loud and stay until used */
+.ready-hint{font-size:14px;font-style:normal;font-weight:800;color:#003222;background:#FFD646;padding:9px 16px;border-radius:999px;letter-spacing:.2px;}
+.next.ready{animation:nextpulse 1.2s ease-out infinite;}
+</style>
 </head>
 <body>
 <div id="startOverlay">
@@ -37,7 +42,7 @@
   <div class="bot">
     <button class="nav back" id="back">Back</button>
     <button class="audiobtn" id="audioToggle" hidden></button>
-    <span class="ready-hint" id="readyHint">Ready when you are — select Next to continue.</span>
+    <span class="ready-hint" id="readyHint">✓ Step complete — click Next to continue.</span>
     <button class="nav next" id="next">Next</button>
   </div>
   <audio id="au"></audio>
