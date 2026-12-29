@@ -57,6 +57,23 @@
   .practice-bullets li{display:flex;align-items:baseline;gap:8px;font-size:15px;color:var(--ink);}
   .practice-bullets li span{flex:1;min-width:0;}
   .ix .wrap .practice-bullets{max-width:640px;}
+  .submock{max-width:640px;margin:18px auto 16px;background:#fff;border:1.5px solid var(--sand);border-radius:14px;padding:16px 18px;text-align:left;box-shadow:0 8px 20px -14px rgba(0,50,34,.25);font-size:13px;color:#222;}
+  .submock .sm-svc{font-weight:800;margin-bottom:10px;}
+  .submock .sm-svc span{font-weight:600;color:#6b7d73;margin-left:6px;}
+  .submock .sm-check{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:10px;}
+  .submock .sm-check i{display:inline-block;width:16px;height:16px;border-radius:4px;background:var(--green);color:#fff;font-style:normal;font-size:12px;line-height:16px;text-align:center;}
+  .submock .sm-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px;}
+  .submock .sm-field{border:1.5px solid #c9d3cd;border-radius:8px;padding:6px 10px;min-width:150px;}
+  .submock .sm-field small{display:block;font-size:10px;color:#6b7d73;font-weight:700;}
+  .submock .sm-note{font-size:12px;color:#6b7d73;margin:2px 0 6px;}
+  .submock .sm-math{display:inline-block;background:#d8f0c8;border-radius:4px;padding:1px 6px;font-weight:700;}
+  .submock .sm-lane{display:flex;align-items:center;gap:8px;margin:7px 0;}
+  .submock .sm-lane b{flex:none;width:150px;font-size:12px;}
+  .submock .sm-weeks{display:flex;gap:3px;flex:1;}
+  .submock .sm-weeks span{flex:1;height:22px;border-radius:5px;font-size:10px;font-weight:800;color:#fff;text-align:center;line-height:22px;}
+  .submock .sm-meal span{background:var(--green);} .submock .sm-shake span{background:var(--rasp);} .submock .sm-gap span{background:#e6ece8;color:#8a9b91;}
+  .submock .sm-err{margin-top:12px;background:#d9622b;color:#fff;border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.45;}
+  .submock .sm-err b{display:block;margin-bottom:2px;}
   .practice-bullets li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--rasp);flex:none;}
   .practice-bullets li b{color:var(--green);font-weight:800;min-width:110px;}
 
@@ -407,6 +424,29 @@ var SCREENS = [
       'Each visit is a 2-hour block: <b>12 a year in Illinois, 6 in California</b>.',
       'There are no Service Questions, and unused visits do not roll over.'
     ], au:'15c_ihs_glance.mp3' },
+
+  { t:'info', eyebrow:'Chronic Care shakes', h:'Chronic Care: shakes can ship as a subscription',
+    sub:'For Chronic Care, shake orders can be spread out instead of shipping all at once. Meals schedule weekly on their own, so you only choose these settings for shakes.',
+    mock:'<div class="submock"><div class="sm-svc">Glucerna Protein Smart - 11 fl oz, 12 count - Vanilla<span>14.00 points</span></div>'+
+      '<div class="sm-check"><i>&#10003;</i>Deliver as a subscription</div>'+
+      '<div class="sm-row"><div class="sm-field"><small>Subscription start</small>12/28/2026</div><div class="sm-field"><small>Number of deliveries</small>12</div></div>'+
+      '<div class="sm-note">One delivery every 7 days.</div>'+
+      '<div><span class="sm-math">12 deliveries &times; 14 points = 168 points.</span></div></div>',
+    bullets:[
+      'On the shake order, select <b>Deliver as a subscription</b>.',
+      'Choose the <b>subscription start</b> date and the <b>number of deliveries</b>. Benefits Hub shows the math below, such as 12 deliveries &times; 14 points = 168 points.',
+      'At checkout the cart shows the subscription dates, and the referral lists each scheduled delivery.'
+    ], au:'18_chronic_subscription.mp3' },
+
+  { t:'info', eyebrow:'Chronic Care limit', h:'Stagger your orders to stay within 56 meals',
+    sub:'Chronic Care allows up to 56 meals in a rolling month, and checkout checks four-week windows. When a member gets both meals and shakes, plan the second order after the first one finishes.',
+    mock:'<div class="submock">'+'<div class="sm-lane"><b>Hive to Table meals</b><div class="sm-weeks sm-meal"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span style="background:none"></span><span style="background:none"></span><span style="background:none"></span><span style="background:none"></span><span style="background:none"></span><span style="background:none"></span></div></div>'+'<div class="sm-lane"><b>Shake subscription</b><div class="sm-weeks sm-shake"><span style="background:none"></span><span style="background:none"></span><span style="background:none"></span><span style="background:none"></span><span style="background:none"></span><span style="background:none"></span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div></div>'+'<div class="sm-note">Weeks 1 to 6: meals. Weeks 7 to 12: the shake subscription starts after the last meal delivery.</div></div>',
+    bullets:[
+      'Start the second order <b>after the first order\'s shipments end</b>. Starting too soon fails at checkout.',
+      'A <b>24-count shake box</b> covers two weeks, so add an extra week before the next start date.',
+      'If checkout fails with <b>Over the 56-meal limit</b>, the message shows the earliest start date that fits. Change the start date and check out again.',
+      'This applies to Chronic Care only. Post-Acute is not affected.'
+    ], au:'19_chronic_stagger.mp3' },
 
   { t:'outro', au:'17_outro.mp3' }
 ];
@@ -1088,6 +1128,7 @@ function render(){
       '<div class="eyebrow"><span class="dot"></span>'+s.eyebrow+'</div>'+
       '<h1 class="hl">'+s.h+'</h1>'+
       '<p class="sub">'+s.sub+'</p>'+
+      (s.mock?s.mock:'')+
       '<ul class="practice-bullets">'+s.bullets.map(function(b){ return '<li><span>'+b+'</span></li>'; }).join('')+'</ul>'+
       '</div>';
     stage.appendChild(di);
